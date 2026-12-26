@@ -49,7 +49,7 @@ UI = {
             cta_nav="Hablemos", contact="/contacto/", cta_hero="Pedir propuesta", includes="Qué incluye",
             band_h="¿Tienes un proyecto en mente? Hablemos.", band_p="Cuéntanos qué necesitas y te respondemos en 48 horas con los siguientes pasos.",
             band_btn="Cuéntanos tu proyecto",
-            foot_p="Agencia de diseño y marketing.<br>Diseño con intención y marketing con resultados.<br>Trabajamos en remoto con empresas de toda España.",
+            foot_p="Agencia de diseño y marketing.<br>Diseño con intención y marketing con resultados.<br>Trabajamos en remoto con empresas de cualquier país.",
             foot_svc="Servicios", foot_links=[("/branding/", "Diseño de marca"), ("/diseno-grafico/", "Diseño gráfico"), ("/marketing-digital/", "Marketing digital"), ("/estudios-de-mercado/", "Estudios de mercado")],
             foot_more=[("/agencia/", "La agencia"), ("/blog/", "Blog"), ("/contacto/", "Contacto"), ("/aviso-legal/", "Aviso legal y privacidad")],
             switch="EN", switch_label="Read in English", faq="Dudas",
@@ -60,14 +60,14 @@ UI = {
                    ("Trabajamos por fases", "Ves avances en cada fase y das tu opinión antes de seguir."),
                    ("Entregamos y explicamos", "Archivos finales listos para usar y una guía para que tu equipo los aplique.")],
             cli_eyebrow="Clientes", cli_title="Han confiado en nosotros", cli_lead="Empresas con las que hemos trabajado en marca, diseño, marketing y estudios de mercado.",
-            org_desc="Agencia de branding, diseño gráfico, marketing digital y estudios de mercado para pymes y negocios en crecimiento. Trabajamos en remoto para toda España.",
+            org_desc="Agencia de branding, diseño gráfico, marketing digital y estudios de mercado para pymes y negocios en crecimiento. Trabajamos en remoto.",
             slogan="Diseño con intención y marketing con resultados",
             offers=["Diseño de identidad de marca", "Diseño gráfico", "Marketing digital", "Estudios de mercado"]),
  "en": dict(html="en", locale="en_GB", skip="Skip to content", menu="Menu", home="Trazzo, home", crumbs="Breadcrumb",
             cta_nav="Let's talk", contact="/en/contact/", cta_hero="Request a proposal", includes="What's included",
             band_h="Got a project in mind? Let's talk.", band_p="Tell us what you need and we'll get back to you within 48 hours with the next steps.",
             band_btn="Tell us about your project",
-            foot_p="Design and marketing agency.<br>Design with intent, marketing with results.<br>We work remotely with businesses in Spain and abroad.",
+            foot_p="Design and marketing agency.<br>Design with intent, marketing with results.<br>We work remotely with businesses anywhere.",
             foot_svc="Services", foot_links=[("/en/branding/", "Brand design"), ("/en/graphic-design/", "Graphic design"), ("/en/digital-marketing/", "Digital marketing"), ("/en/market-research/", "Market research")],
             foot_more=[("/en/agency/", "The agency"), ("/en/blog/", "Blog"), ("/en/contact/", "Contact"), ("/en/legal-notice/", "Legal notice and privacy")],
             switch="ES", switch_label="Leer en español", faq="FAQ",
@@ -90,7 +90,7 @@ def org(lang):
     return {"@context": "https://schema.org", "@type": "ProfessionalService", "@id": BASE + "/#trazzo",
             "name": "Trazzo", "url": BASE + ("/en/" if lang == "en" else "/"), "email": MAIL, "logo": BASE + "/img/trazzo-logo.png",
             "image": BASE + "/img/og-trazzo.png", "slogan": u["slogan"], "description": u["org_desc"],
-            "areaServed": {"@type": "Country", "name": "España" if lang == "es" else "Spain"}, "knowsLanguage": ["es", "en"],
+            "knowsLanguage": ["es", "en"],
             "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": n}} for n in u["offers"]]}
 
 def esc(s): return html.escape(s, quote=True)
@@ -197,7 +197,7 @@ def faq_section(title, fh, cls=""):
 
 def service_schema(name, desc, path):
     return {"@context": "https://schema.org", "@type": "Service", "name": name, "description": desc,
-            "provider": {"@id": BASE + "/#trazzo"}, "areaServed": {"@type": "Country", "name": "España" if LANG == "es" else "Spain"}, "url": BASE + path}
+            "provider": {"@id": BASE + "/#trazzo"}, "url": BASE + path}
 
 def page_hero(eyebrow, h1, lead, chips, cta=None):
     u = UI[LANG]
@@ -290,13 +290,13 @@ marquee_items = "".join(f"<span>{t}</span>" for t in ["Branding", "Identidad vis
 
 # ---------- Inicio
 add("/", "Trazzo · Agencia de branding y marketing para pymes",
-    "Agencia de branding y marketing para pymes: diseño de marca, diseño gráfico, marketing digital y estudios de mercado. Proyectos a medida en toda España.",
+    "Agencia de branding y marketing para pymes: diseño de marca, diseño gráfico, marketing digital y estudios de mercado. Proyectos a medida, en remoto.",
     f"""<section class="hero"><div class="wrap grid">
 <div><p class="eyebrow">Agencia de diseño y marketing</p>
 <h1>Marcas con intención para pymes que quieren {hl('crecer')}</h1>
 <p class="lead">En Trazzo creamos marcas, piezas gráficas y estrategias de marketing que tienen un porqué. Primero entendemos tu mercado; después lo convertimos en una imagen y un plan que funcionan.</p>
 <div class="actions"><a class="btn coral" href="/contacto/">Cuéntanos tu proyecto</a><a class="btn ghost" href="#servicios">Ver servicios</a></div>
-<p class="note">Para pymes, negocios que se lanzan y marcas en crecimiento. En remoto, para toda España.</p></div>
+<p class="note">Para pymes, negocios que se lanzan y marcas en crecimiento. Trabajamos en remoto.</p></div>
 {HERO_ART}
 </div></section>
 <div class="marquee" aria-hidden="true"><div class="track">{marquee_items}{marquee_items}</div></div>
@@ -466,7 +466,7 @@ add("/estudios-de-mercado/", "Estudios de mercado a medida para pymes | Trazzo",
 
 # ---------- La agencia
 add("/agencia/", "La agencia: quiénes somos y cómo trabajamos | Trazzo",
-    "Trazzo es una agencia de branding y marketing para pymes que une diseño y análisis del mercado. Trabajamos en remoto para toda España.",
+    "Trazzo es una agencia de branding y marketing para pymes que une diseño y análisis del mercado. Trabajamos en remoto.",
     page_hero("La agencia", "Diseño y análisis, en la misma agencia",
               "Trazzo nació para unir dos cosas que suelen ir por separado: el diseño y el análisis del mercado. Nos gusta que una marca sea bonita, pero sobre todo que funcione.",
               ["Diseño de marca", "Diseño gráfico", "Marketing digital", "Estudios de mercado"], cta="Cuéntanos tu proyecto")
@@ -474,7 +474,7 @@ add("/agencia/", "La agencia: quiénes somos y cómo trabajamos | Trazzo",
 <div class="reveal"><p class="eyebrow">Cómo somos</p><h2>Un equipo cercano, con un método claro</h2></div>
 <div class="reveal"><p class="lead">Trabajamos con pymes y negocios que se lanzan, que están creciendo o que quieren renovar su imagen. Escuchamos, analizamos tu mercado, te proponemos un plan por escrito y, cuando lo apruebas, nos ponemos manos a la obra.</p>
 <p>Cada proyecto tiene una dirección creativa que es tu persona de referencia de principio a fin. Según lo que necesites, coordina a especialistas en SEO, desarrollo web o producción.</p>
-<p>Trabajamos en remoto con empresas de toda España, por videollamada y correo.</p></div>
+<p>Trabajamos en remoto, por videollamada y correo, en español y en inglés.</p></div>
 </div></section>
 <section class="dark"><div class="wrap">
 <div class="sec-head"><div><p class="eyebrow">Valores</p><h2>Lo que nos importa en cada proyecto</h2></div></div>
@@ -497,7 +497,7 @@ add("/contacto/", "Contacto: pide tu propuesta | Trazzo",
 <div class="card" style="color:#111"><h2 style="font-size:clamp(28px,3vw,40px)">Escríbenos</h2>
 <p>Correo electrónico:</p><p class="mail" id="mail" style="font-size:20px">{MAIL}</p>
 <p><a class="btn coral" id="mail-btn" href="#mail">Escribir un correo</a></p>
-<p class="meta">Trabajamos en remoto con empresas de toda España. Las reuniones son por videollamada.</p></div>
+<p class="meta">Trabajamos en remoto, en español y en inglés. Las reuniones son por videollamada.</p></div>
 </div></section>
 <script>{{const m=document.getElementById('mail').textContent.trim();document.getElementById('mail-btn').href='mail'+'to:'+m+'?subject=Proyecto%20para%20Trazzo'}}</script>
 """, crumbs=[("Inicio", "/"), ("Contacto", "/contacto/")], priority="0.7")
