@@ -18,7 +18,7 @@
 
 ## Antes de publicar (3 datos)
 
-1. **Dominio.** Comprueba si puedes recuperar el antiguo. Si no, compra uno nuevo, por ejemplo trazzostudio.es (10–15 €/año en cualquier registrador).
+1. **Dominio.** Comprueba si puedes recuperar el antiguo. Si no, compra uno nuevo, por ejemplo agenciatrazzo.com (10–15 €/año en cualquier registrador).
 2. **Correo de contacto.** Mejor uno con tu dominio (hola@tudominio). Si no, el que uses para Trazzo.
 3. **NIF** para el aviso legal: sustituye «[completar]».
 
