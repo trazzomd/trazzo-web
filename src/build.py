@@ -639,7 +639,7 @@ add("/aviso-legal/", "Aviso legal y privacidad | Trazzo",
     "Aviso legal y política de privacidad de la web de Trazzo.",
     f"""<section><div class="wrap"><div class="article">
 <h1>Aviso legal y privacidad</h1>
-<p><b>Titular:</b> Eva Moreno Castillo, que opera con la marca Trazzo. <b>NIF:</b> [completar]. <b>Correo:</b> {MAIL}.</p>
+<p><b>Titular:</b> Eva Moreno Castillo, que opera con la marca Trazzo. <b>NIF:</b> 47581108L. <b>Correo:</b> {MAIL}.</p>
 <h2>Uso de la web</h2><p>Esta web informa sobre los servicios de Trazzo. Los textos, imágenes y diseños son propiedad de Trazzo y no pueden reproducirse sin permiso.</p>
 <h2>Datos personales</h2><p>Si nos escribes por correo, usamos tus datos solo para responderte y, si llegamos a trabajar juntos, para gestionar el proyecto. No los cedemos a terceros ni los usamos para enviarte publicidad. Puedes pedir que los borremos escribiendo al correo de contacto.</p>
 <h2>Cookies</h2><p>Esta web no usa cookies propias de seguimiento ni publicidad. Las tipografías se cargan desde Google Fonts.</p>
@@ -1058,7 +1058,7 @@ add("/en/legal-notice/", "Legal notice and privacy | Trazzo",
     "Legal notice and privacy policy for the Trazzo website.",
     f"""<section><div class="wrap"><div class="article">
 <h1>Legal notice and privacy</h1>
-<p><b>Owner:</b> Eva Moreno Castillo, trading as Trazzo. <b>Tax ID (NIF):</b> [completar]. <b>Email:</b> {MAIL}.</p>
+<p><b>Owner:</b> Eva Moreno Castillo, trading as Trazzo. <b>Tax ID (NIF):</b> 47581108L. <b>Email:</b> {MAIL}.</p>
 <h2>Use of this website</h2><p>This website provides information about Trazzo's services. Its text, images and designs belong to Trazzo and may not be reproduced without permission.</p>
 <h2>Personal data</h2><p>If you email us, we use your details only to reply and, if we end up working together, to manage the project. We don't share them with third parties or use them to send you advertising. You can ask us to delete them by writing to the contact email.</p>
 <h2>Cookies</h2><p>This website does not use its own tracking or advertising cookies. Fonts are loaded from Google Fonts.</p>
