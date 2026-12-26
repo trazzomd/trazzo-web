@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://trazzo.es/sitemap.xml
+Sitemap: https://trazzostudio.es/sitemap.xml

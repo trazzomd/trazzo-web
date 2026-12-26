@@ -9,7 +9,7 @@ añade una entrada y vuelve a ejecutar el script.
 """
 import json, os, datetime, html
 
-BASE = os.environ.get("BASE_URL", "https://trazzo.es").rstrip("/")
+BASE = os.environ.get("BASE_URL", "https://trazzostudio.es").rstrip("/")
 MAIL = os.environ.get("CONTACT_MAIL", "correo-pendiente")
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs")
 TODAY = datetime.date(2026, 12, 26).isoformat()
