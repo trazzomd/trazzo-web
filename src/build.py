@@ -45,6 +45,7 @@ ALTS = {
  "/blog/estudio-de-mercado-para-abrir-un-negocio/": "/en/blog/market-research-before-opening-a-business/",
  "/blog/cuanto-cuesta-disenar-una-marca/": "/en/blog/how-much-does-brand-design-cost/",
  "/blog/seo-o-google-ads/": "/en/blog/seo-or-google-ads/",
+ "/blog/automatizar-redes-sociales-con-ia/": "/en/blog/automate-social-media-with-ai/",
 }
 import sys; sys.path.insert(0, HERE)
 from subpaginas import SUBS, PARENT_NAMES
@@ -92,12 +93,17 @@ UI = {
 
 def lang_of(path): return "en" if path.startswith("/en/") else "es"
 
+_pf = os.path.join(HERE, "perfiles.txt")
+PERFILES = [l.strip() for l in open(_pf, encoding="utf-8") if l.strip().startswith("https://")] if os.path.exists(_pf) else []
+
 def org(lang):
     u = UI[lang]
     return {"@context": "https://schema.org", "@type": "ProfessionalService", "@id": BASE + "/#trazzo",
             "name": "Trazzo", "url": BASE + ("/en/" if lang == "en" else "/"), "email": MAIL, "logo": BASE + "/img/trazzo-logo.png",
             "image": BASE + "/img/og-trazzo.png", "slogan": u["slogan"], "description": u["org_desc"],
+            "alternateName": ["Agencia Trazzo", "Trazzo Agencia de diseño y marketing"],
             "knowsLanguage": ["es", "en"],
+            **({"sameAs": PERFILES} if PERFILES else {}),
             "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": n}} for n in u["offers"]]}
 
 def esc(s): return html.escape(s, quote=True)
@@ -653,6 +659,35 @@ add("/aviso-legal/", "Aviso legal y privacidad | Trazzo",
 
 # ---------- Blog
 POSTS = [
+ dict(slug="automatizar-redes-sociales-con-ia", title="Cómo automatizar las redes sociales de tu empresa con IA",
+  desc="Qué partes de las redes sociales se pueden automatizar con inteligencia artificial, qué herramientas usar y qué conviene seguir haciendo a mano.",
+  intro="Gestionar las redes de una empresa lleva horas cada semana: pensar ideas, escribir textos, diseñar, publicar, responder y revisar los datos. La inteligencia artificial puede encargarse de buena parte de ese trabajo, siempre que sepas qué automatizar y qué no.",
+  body="""<h2>Qué se puede automatizar</h2>
+<h3>1. Las ideas de contenido</h3><p>Una IA puede analizar qué publicaciones te han funcionado mejor, qué temas preocupan a tus clientes y qué publica tu competencia, y proponerte cada semana una lista de ideas. Tú eliges cuáles se hacen.</p>
+<h3>2. Los primeros borradores de texto</h3><p>Con una buena guía de tono de marca, herramientas como ChatGPT, Claude o Gemini escriben borradores de publicaciones, guiones de reels y variaciones para anuncios. La clave es darles ejemplos de cómo habla tu marca.</p>
+<h3>3. La adaptación a cada red</h3><p>Un mismo contenido puede convertirse automáticamente en un carrusel para Instagram, un texto más largo para LinkedIn y un guion corto para TikTok.</p>
+<h3>4. La programación</h3><p>Las herramientas de programación de Meta, LinkedIn o plataformas como Metricool o Buffer publican a la hora adecuada sin que tengas que estar pendiente.</p>
+<h3>5. Las respuestas frecuentes</h3><p>Los mensajes repetidos, como horarios, precios orientativos o cómo pedir cita, se pueden responder con respuestas sugeridas por IA que una persona revisa.</p>
+<h3>6. La medición</h3><p>Es la parte que más tiempo ahorra. Un <a href="/ia-y-automatizacion/agente-ia-redes-sociales/">agente de IA</a> puede recoger cada día tus métricas, avisarte de cambios y escribirte un resumen con lo que ha funcionado y lo que conviene cambiar.</p>
+<h2>Qué no conviene automatizar</h2>
+<ul><li><b>La estrategia:</b> qué quieres conseguir y con quién quieres hablar lo decides tú.</li>
+<li><b>La revisión final:</b> nada debería publicarse sin que una persona lo lea.</li>
+<li><b>Las conversaciones delicadas:</b> quejas, crisis o mensajes personales necesitan a una persona.</li>
+<li><b>Tu voz:</b> la IA ayuda a escribir, pero el contenido que conecta suele tener experiencias y opiniones reales de tu empresa.</li></ul>
+<h2>Un flujo sencillo para empezar</h2>
+<ol><li>Escribe una guía de tono de marca de una página, con ejemplos de publicaciones que te gusten.</li>
+<li>Pide cada lunes a la IA diez ideas a partir de esa guía y de tus mejores publicaciones del mes.</li>
+<li>Elige tres, genera los borradores y edítalos.</li>
+<li>Diseña con plantillas de tu marca y programa las publicaciones.</li>
+<li>Cada viernes, revisa un resumen automático de resultados y ajusta.</li></ol>
+<h2>Herramientas habituales</h2>
+<ul><li><b>Asistentes de IA:</b> ChatGPT, Claude o Gemini, para ideas y textos.</li>
+<li><b>Diseño:</b> Canva, con sus funciones de IA y tus plantillas de marca.</li>
+<li><b>Programación y métricas:</b> Meta Business Suite, Metricool o Buffer.</li>
+<li><b>Automatización:</b> Make, Zapier o n8n, para conectar todo lo anterior y crear <a href="/ia-y-automatizacion/informes-automaticos/">informes automáticos</a>.</li></ul>
+<h2>Cuidado con los datos</h2>
+<p>Si conectas herramientas de IA a tus cuentas o a datos de clientes, comprueba qué información compartes, usa accesos oficiales y nunca contraseñas, y revisa que cumples el RGPD.</p>
+<p>Si prefieres que lo montemos por ti, mira nuestra página de <a href="/ia-y-automatizacion/">IA y automatización</a> o la de <a href="/marketing-digital/gestion-de-redes-sociales/">gestión de redes sociales</a>, o <a href="/contacto/">escríbenos</a>.</p>"""),
  dict(slug="seo-o-google-ads", title="SEO o Google Ads: qué le conviene a tu pyme",
   desc="Diferencias entre SEO y Google Ads: coste, plazos y resultados. Cuándo conviene cada uno y cómo combinarlos para conseguir clientes desde Google.",
   intro="Las dos formas de aparecer en Google son el SEO, que posiciona tu web en los resultados gratuitos, y Google Ads, que te muestra en los anuncios. No compiten entre sí: resuelven necesidades distintas. Te explicamos cómo elegir.",
@@ -1127,6 +1162,35 @@ add("/en/legal-notice/", "Legal notice and privacy | Trazzo",
 
 # ---------- Blog
 POSTS_EN = [
+ dict(slug="automate-social-media-with-ai", title="How to automate your business's social media with AI",
+  desc="Which parts of social media you can automate with artificial intelligence, which tools to use and what you should still do by hand.",
+  intro="Running a business's social media takes hours every week: coming up with ideas, writing, designing, publishing, replying and reviewing data. Artificial intelligence can handle a good part of that work, as long as you know what to automate and what not to.",
+  body="""<h2>What you can automate</h2>
+<h3>1. Content ideas</h3><p>AI can analyse which posts performed best, what topics your customers care about and what competitors publish, and suggest a list of ideas every week. You choose which ones get made.</p>
+<h3>2. First drafts</h3><p>With a good brand voice guide, tools like ChatGPT, Claude or Gemini write draft posts, reel scripts and ad variations. The key is to give them examples of how your brand speaks.</p>
+<h3>3. Adapting to each network</h3><p>One piece of content can automatically become an Instagram carousel, a longer LinkedIn post and a short TikTok script.</p>
+<h3>4. Scheduling</h3><p>Scheduling tools from Meta and LinkedIn, or platforms like Metricool or Buffer, publish at the right time without you having to be there.</p>
+<h3>5. Frequent replies</h3><p>Repeated messages, such as opening hours, indicative prices or how to book, can be answered with AI-suggested replies that a person reviews.</p>
+<h3>6. Measurement</h3><p>This saves the most time. An <a href="/en/ai-automation/social-media-ai-agent/">AI agent</a> can collect your metrics every day, alert you to changes and write a summary of what worked and what to change.</p>
+<h2>What you shouldn't automate</h2>
+<ul><li><b>Strategy:</b> what you want to achieve and who you're talking to is your call.</li>
+<li><b>Final review:</b> nothing should be published without a person reading it.</li>
+<li><b>Sensitive conversations:</b> complaints, crises or personal messages need a human.</li>
+<li><b>Your voice:</b> AI helps you write, but content that connects usually includes your business's real experiences and opinions.</li></ul>
+<h2>A simple workflow to start</h2>
+<ol><li>Write a one-page brand voice guide with examples of posts you like.</li>
+<li>Every Monday, ask AI for ten ideas based on that guide and your best posts of the month.</li>
+<li>Pick three, generate drafts and edit them.</li>
+<li>Design with your brand templates and schedule the posts.</li>
+<li>Every Friday, review an automatic results summary and adjust.</li></ol>
+<h2>Common tools</h2>
+<ul><li><b>AI assistants:</b> ChatGPT, Claude or Gemini, for ideas and copy.</li>
+<li><b>Design:</b> Canva, with its AI features and your brand templates.</li>
+<li><b>Scheduling and metrics:</b> Meta Business Suite, Metricool or Buffer.</li>
+<li><b>Automation:</b> Make, Zapier or n8n, to connect everything and build <a href="/en/ai-automation/automated-reports/">automated reports</a>.</li></ul>
+<h2>Be careful with data</h2>
+<p>If you connect AI tools to your accounts or customer data, check what information you share, use official access rather than passwords, and make sure you comply with the GDPR.</p>
+<p>If you'd rather we set it up for you, see our <a href="/en/ai-automation/">AI and automation</a> or <a href="/en/digital-marketing/social-media-management/">social media management</a> pages, or <a href="/en/contact/">write to us</a>.</p>"""),
  dict(slug="seo-or-google-ads", title="SEO or Google Ads: which is right for your small business?",
   desc="SEO vs Google Ads: cost, timing and results. When each makes sense and how to combine them to win customers from Google.",
   intro="There are two ways to show up on Google: SEO, which ranks your website in the free results, and Google Ads, which shows you in the ads. They don't compete: they solve different needs. Here's how to choose.",
