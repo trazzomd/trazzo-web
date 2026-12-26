@@ -43,7 +43,11 @@ ALTS = {
  "/blog/como-preparar-un-brief-de-marca/": "/en/blog/how-to-write-a-brand-brief/",
  "/blog/que-incluye-un-manual-de-marca/": "/en/blog/what-brand-guidelines-include/",
  "/blog/estudio-de-mercado-para-abrir-un-negocio/": "/en/blog/market-research-before-opening-a-business/",
+ "/blog/cuanto-cuesta-disenar-una-marca/": "/en/blog/how-much-does-brand-design-cost/",
 }
+import sys; sys.path.insert(0, HERE)
+from subpaginas import SUBS, PARENT_NAMES
+for _sp in SUBS: ALTS[_sp["path"]] = _sp["alt"]
 ALTS.update({v: k for k, v in list(ALTS.items())})
 
 UI = {
@@ -648,6 +652,31 @@ add("/aviso-legal/", "Aviso legal y privacidad | Trazzo",
 
 # ---------- Blog
 POSTS = [
+ dict(slug="cuanto-cuesta-disenar-una-marca", title="Cuánto cuesta diseñar una marca para una pyme",
+  desc="Precios orientativos de un logotipo y de una identidad de marca completa en España, qué incluye cada opción y qué hace subir o bajar el presupuesto.",
+  intro="Es una de las primeras preguntas de cualquier empresa que quiere renovar su imagen. La respuesta corta es «depende», pero hay rangos orientativos y factores claros que explican por qué dos presupuestos pueden ser tan distintos.",
+  body="""<h2>Rangos orientativos de precio</h2>
+<p>Según los comparadores de precios de servicios profesionales en España, estos son los rangos habituales. Son cifras de mercado orientativas, no nuestras tarifas:</p>
+<ul><li><b>Solo logotipo:</b> entre unos 300 y 1.200 €. En la parte baja suelen estar los servicios «low cost», con pocas propuestas y sin aplicaciones.</li>
+<li><b>Identidad completa con freelance junior:</b> entre unos 800 y 1.500 €.</li>
+<li><b>Identidad completa con freelance senior:</b> entre unos 2.000 y 5.000 €.</li>
+<li><b>Identidad completa con agencia:</b> entre unos 3.000 y 15.000 €, según el alcance.</li></ul>
+<h2>Qué incluye cada opción</h2>
+<p>Un logotipo es solo una pieza. Una <b>identidad de marca completa</b> suele incluir el logotipo y sus versiones, la paleta de colores, las tipografías, la papelería básica, las aplicaciones digitales y el <a href="/branding/manual-de-marca/">manual de marca</a>. Cuando compares presupuestos, comprueba qué entra en cada uno: a veces el más barato no incluye el manual ni las aplicaciones.</p>
+<h2>Qué hace subir o bajar el precio</h2>
+<h3>El análisis previo</h3><p>Estudiar tu mercado, tu competencia y a tu cliente lleva tiempo, pero es lo que hace que la marca te diferencie en lugar de parecerse a todas.</p>
+<h3>El número de aplicaciones</h3><p>No es lo mismo diseñar el logotipo y una tarjeta que preparar papelería, plantillas para redes, presentaciones, señalética y packaging.</p>
+<h3>Las propuestas y revisiones</h3><p>Cuantas más propuestas iniciales y rondas de cambios incluya el proyecto, más horas de trabajo supone.</p>
+<h3>Si es una marca nueva o un rediseño</h3><p>Un <a href="/branding/rebranding/">rebranding</a> exige revisar lo que ya existe y planificar la transición; una marca nueva parte de cero.</p>
+<h3>Los derechos y los archivos</h3><p>Comprueba que recibes los archivos en todos los formatos y que la cesión de derechos del logotipo final está incluida.</p>
+<h2>Cómo pedir presupuestos comparables</h2>
+<ul><li>Envía el mismo <a href="/blog/como-preparar-un-brief-de-marca/">brief</a> a todas las agencias o profesionales.</li>
+<li>Pide que detallen entregables, número de propuestas, revisiones y plazos.</li>
+<li>Pregunta si el precio incluye el manual de marca y la cesión de derechos.</li>
+<li>Pide ver un ejemplo de cómo trabajan, no solo el resultado final.</li></ul>
+<h2>Una marca es una inversión</h2>
+<p>Una buena identidad te acompaña durante años y se aplica en todo lo que hace tu empresa. Más que buscar el precio más bajo, compara qué recibes y si el proyecto empieza por entender tu mercado.</p>
+<p>Si quieres una propuesta a medida para tu empresa, <a href="/branding/">mira cómo trabajamos el diseño de marca</a> o <a href="/contacto/">escríbenos</a>.</p>"""),
  dict(slug="como-preparar-un-brief-de-marca", title="Cómo preparar un brief de marca (con plantilla)",
   desc="Qué es un brief de marca, qué preguntas debe responder y una plantilla para preparar el tuyo antes de hablar con una agencia.",
   intro="Un buen brief ahorra semanas de idas y vueltas. Es el documento en el que cuentas quién eres, a quién te diriges y qué necesitas, para que quien diseñe tu marca empiece con buen pie.",
@@ -1068,6 +1097,32 @@ add("/en/legal-notice/", "Legal notice and privacy | Trazzo",
 
 # ---------- Blog
 POSTS_EN = [
+ dict(slug="how-much-does-brand-design-cost", title="How much does brand design cost for a small business?",
+  desc="Indicative prices for a logo and a full brand identity, what each option includes and what makes the budget go up or down.",
+  intro="It's one of the first questions any business asks when refreshing its image. The short answer is “it depends”, but there are indicative ranges and clear factors that explain why two quotes can be so different.",
+  body="""<h2>Indicative price ranges</h2>
+<p>According to price comparison sites for professional services in Spain, these are the usual ranges. They are indicative market figures, not our rates:</p>
+<ul><li><b>Logo only:</b> roughly €300 to €1,200. The lower end tends to be "low-cost" services with few proposals and no applications.</li>
+<li><b>Full identity with a junior freelancer:</b> roughly €800 to €1,500.</li>
+<li><b>Full identity with a senior freelancer:</b> roughly €2,000 to €5,000.</li>
+<li><b>Full identity with an agency:</b> roughly €3,000 to €15,000, depending on scope.</li></ul>
+<p>Prices vary by country and market, so use these figures as a reference rather than a rule.</p>
+<h2>What each option includes</h2>
+<p>A logo is just one piece. A <b>full brand identity</b> usually includes the logo and its versions, colour palette, typography, basic stationery, digital applications and <a href="/en/branding/brand-guidelines/">brand guidelines</a>. When comparing quotes, check what's included: the cheapest sometimes leaves out the guidelines and applications.</p>
+<h2>What makes the price go up or down</h2>
+<h3>Upfront research</h3><p>Studying your market, competitors and customers takes time, but it's what makes your brand stand out instead of looking like everyone else's.</p>
+<h3>Number of applications</h3><p>Designing a logo and a business card is not the same as preparing stationery, social templates, presentations, signage and packaging.</p>
+<h3>Proposals and revisions</h3><p>The more initial proposals and revision rounds a project includes, the more hours it takes.</p>
+<h3>New brand or redesign</h3><p>A <a href="/en/branding/rebranding/">rebrand</a> requires reviewing what exists and planning the transition; a new brand starts from scratch.</p>
+<h3>Rights and files</h3><p>Check that you receive files in every format and that the transfer of rights to the final logo is included.</p>
+<h2>How to get comparable quotes</h2>
+<ul><li>Send the same <a href="/en/blog/how-to-write-a-brand-brief/">brief</a> to every agency or freelancer.</li>
+<li>Ask them to detail deliverables, number of proposals, revisions and timing.</li>
+<li>Ask whether the price includes brand guidelines and transfer of rights.</li>
+<li>Ask to see how they work, not just the final result.</li></ul>
+<h2>A brand is an investment</h2>
+<p>A good identity stays with you for years and shows up in everything your business does. Rather than looking for the lowest price, compare what you get and whether the project starts by understanding your market.</p>
+<p>If you'd like a tailored proposal, <a href="/en/branding/">see how we approach brand design</a> or <a href="/en/contact/">write to us</a>.</p>"""),
  dict(slug="how-to-write-a-brand-brief", title="How to write a brand brief (with template)",
   desc="What a brand brief is, the questions it should answer and a template to prepare yours before talking to an agency.",
   intro="A good brief saves weeks of back and forth. It's the document where you explain who you are, who you're talking to and what you need, so whoever designs your brand starts on the right foot.",
@@ -1142,6 +1197,49 @@ add("/en/blog/", "Branding, design and marketing blog for small businesses | Tra
 
 LANG = "es"
 
+
+# =====================================================================
+# PÁGINAS DE SERVICIO CONCRETAS (definidas en src/subpaginas.py)
+# =====================================================================
+def sub_body(sp, lang):
+    c = sp[lang]
+    parent_es = sp["parent"]; pname_es, parent_en, pname_en = PARENT_NAMES[parent_es]
+    parent, pname = (parent_es, pname_es) if lang == "es" else (parent_en, pname_en)
+    me = sp["path"] if lang == "es" else sp["alt"]
+    inc = "".join(f"<li>{x}</li>" for x in c["inc"])
+    why = "".join(f"<li>{x}</li>" for x in c["why"])
+    fh, fs = faq(c["faq"])
+    sib = [x for x in SUBS if x["parent"] == parent_es and x is not sp][:3]
+    sib_cards = "".join(f'<div class="card reveal"><h3>{x[lang]["eyebrow"]}</h3><p>{x[lang]["desc"]}</p><a class="more" href="{x["path"] if lang == "es" else x["alt"]}">{"Ver servicio" if lang == "es" else "View service"}</a></div>' for x in sib)
+    t = ("Otros servicios de " + pname.lower(), "Volver a " + pname.lower(), "Preguntas frecuentes") if lang == "es" else ("Other " + pname.lower() + " services", "Back to " + pname.lower(), "Frequently asked questions")
+    body = page_hero(c["eyebrow"], c["h1"], c["lead"], c["chips"]) + f"""<section><div class="wrap two">
+<div class="reveal"><h2>{c['inc_t']}</h2><ul class="list">{inc}</ul></div>
+<div class="reveal"><h2>{c['why_t']}</h2><ul class="list">{why}</ul></div>
+</div></section>
+{proceso()}
+{faq_section(t[2], fh)}
+<section class="cream"><div class="wrap">
+<div class="sec-head"><div><h2>{t[0]}</h2></div><p><a class="btn ghost" href="{parent}">{t[1]}</a></p></div>
+<div class="cards">{sib_cards}</div></div></section>"""
+    home = ("Inicio", "/") if lang == "es" else ("Home", "/en/")
+    return me, body, [fs, service_schema(c["eyebrow"], c["desc"], me)], [home, (pname, parent), (c["eyebrow"], me)]
+
+for _lang in ("es", "en"):
+    LANG = _lang
+    for sp in SUBS:
+        me, body, schema, crumbs = sub_body(sp, _lang)
+        add(me, sp[_lang]["title"], sp[_lang]["desc"], body, schema=schema, crumbs=crumbs, priority="0.7")
+LANG = "es"
+
+def subs_section(path):
+    lang = lang_of(path)
+    parent_es = path if lang == "es" else next((k for k, v in PARENT_NAMES.items() if v[1] == path), None)
+    kids = [x for x in SUBS if x["parent"] == parent_es]
+    if not kids: return ""
+    cards = "".join(f'<div class="card reveal"><h3>{x[lang]["eyebrow"]}</h3><p>{x[lang]["desc"]}</p><a class="more" href="{x["path"] if lang == "es" else x["alt"]}">{"Ver servicio" if lang == "es" else "View service"}</a></div>' for x in kids)
+    h = ("Servicios específicos", "Elige el servicio concreto que necesitas o combínalos en un plan.", "Elige lo que necesitas") if lang == "es" else ("Specific services", "Pick the specific service you need or combine them into a plan.", "Choose what you need")
+    return f'<section class="cream"><div class="wrap"><div class="sec-head"><div><p class="eyebrow">{h[0]}</p><h2>{h[2]}</h2></div><p class="lead">{h[1]}</p></div><div class="cards">{cards}</div></div></section>'
+
 NOTFOUND = page("/404.html", "Página no encontrada | Trazzo", "La página que buscas no existe.",
     """<section class="page-hero"><div class="wrap"><h1>Esta página no existe</h1><p class="lead">Puede que el enlace haya cambiado.</p>
 <div class="actions"><a class="btn coral" href="/">Ir al inicio</a></div>
@@ -1156,7 +1254,12 @@ def write(rel, content):
 for p in PAGES:
     assert len(p["title"]) <= 70, (p["path"], len(p["title"]))
     assert len(p["desc"]) <= 160, (p["path"], len(p["desc"]))
-    write(p["path"], page(p["path"], p["title"], p["desc"], p["body"], p["schema"], p["crumbs"], p["kind"]))
+    body = p["body"]
+    extra = subs_section(p["path"])
+    if extra:
+        k = body.index("</section>") + len("</section>")
+        body = body[:k] + extra + body[k:]
+    write(p["path"], page(p["path"], p["title"], p["desc"], body, p["schema"], p["crumbs"], p["kind"]))
 write("/404.html", NOTFOUND)
 def sm_alt(path):
     alt = ALTS.get(path)
