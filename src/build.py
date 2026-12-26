@@ -46,6 +46,8 @@ ALTS = {
  "/blog/cuanto-cuesta-disenar-una-marca/": "/en/blog/how-much-does-brand-design-cost/",
  "/blog/seo-o-google-ads/": "/en/blog/seo-or-google-ads/",
  "/blog/automatizar-redes-sociales-con-ia/": "/en/blog/automate-social-media-with-ai/",
+ "/blog/ia-para-administradores-de-fincas/": "/en/blog/ai-for-property-managers/",
+ "/blog/filtrar-consultas-empresa-de-reformas/": "/en/blog/qualify-renovation-enquiries-with-ai/",
 }
 import sys; sys.path.insert(0, HERE)
 from subpaginas import SUBS, PARENT_NAMES
@@ -68,7 +70,7 @@ UI = {
                    ("Trabajamos por fases", "Ves avances en cada fase y das tu opinión antes de seguir."),
                    ("Entregamos y explicamos", "Archivos finales listos para usar y una guía para que tu equipo los aplique.")],
             cli_eyebrow="Clientes", cli_title="Han confiado en nosotros", cli_lead="Empresas con las que hemos trabajado en marca, diseño, marketing y estudios de mercado.",
-            org_desc="Agencia de branding, diseño gráfico, marketing digital y estudios de mercado para pymes y negocios en crecimiento. Trabajamos en remoto.",
+            org_desc="Agencia de branding, diseño gráfico, marketing digital, estudios de mercado y automatización con IA. Trabajamos en remoto.",
             slogan="Diseño con intención y marketing con resultados",
             offers=["Diseño de identidad de marca", "Diseño gráfico", "Marketing digital", "Estudios de mercado", "Automatización con IA"] + ([] if HIDDEN else ["Cursos de IA"])),
  "en": dict(html="en", locale="en_GB", skip="Skip to content", menu="Menu", home="Trazzo, home", crumbs="Breadcrumb",
@@ -86,7 +88,7 @@ UI = {
                    ("We work in phases", "You see progress at every stage and give feedback before we move on."),
                    ("We deliver and explain", "Final files ready to use and a guide so your team can apply them.")],
             cli_eyebrow="Clients", cli_title="They trusted us", cli_lead="Businesses we have worked with on branding, design, marketing and market research.",
-            org_desc="Branding, graphic design, digital marketing and market research agency for small and medium-sized businesses. We work remotely.",
+            org_desc="Branding, graphic design, digital marketing, market research and AI automation agency. We work remotely.",
             slogan="Design with intent, marketing with results",
             offers=["Brand identity design", "Graphic design", "Digital marketing", "Market research", "AI automation"] + ([] if HIDDEN else ["AI courses"])),
 }
@@ -133,6 +135,8 @@ def page(path, title, desc, body, schema=None, crumbs=None, kind="website"):
     switch = (f'<a class="lang" href="{alt}" hreflang="{other}" lang="{other}" aria-label="{u["switch_label"]}">'
               f'<b>{lang.upper()}</b><span>/</span>{u["switch"]}</a>') if alt else ""
     ld = [org(lang)]
+    if path == "/":
+        ld.append({"@context": "https://schema.org", "@type": "WebSite", "name": "Trazzo", "alternateName": "Agencia Trazzo", "url": BASE + "/"})
     if crumbs:
         ld.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": i + 1, "name": n, "item": BASE + p} for i, (n, p) in enumerate(crumbs)]})
@@ -311,8 +315,8 @@ svc_rows = "".join(f'<li class="reveal"><a href="{u}"><span class="n">0{i+1}</sp
 marquee_items = "".join(f"<span>{t}</span>" for t in ["Branding", "Identidad visual", "Diseño gráfico", "Packaging", "Redes sociales", "SEO", "Google Ads", "Meta Ads", "Email marketing", "Estudios de mercado", "IA", "Automatización"])
 
 # ---------- Inicio
-add("/", "Trazzo · Agencia de branding y marketing para pymes",
-    "Agencia de branding y marketing para pymes: diseño de marca, diseño gráfico, marketing digital y estudios de mercado. Proyectos a medida, en remoto.",
+add("/", "Trazzo · Branding, marketing e IA",
+    "Trazzo es una agencia de diseño de marca, marketing digital, estudios de mercado y automatización con IA. Trabajamos en remoto, con proyectos a medida.",
     f"""<section class="hero"><div class="wrap grid">
 <div><p class="eyebrow">Agencia de diseño y marketing</p>
 <h1>Marcas con intención para pymes que quieren {hl('crecer')}</h1>
@@ -666,6 +670,66 @@ add("/aviso-legal/", "Aviso legal y privacidad | Trazzo",
 
 # ---------- Blog
 POSTS = [
+ dict(slug="ia-para-administradores-de-fincas", title="IA para administradores de fincas: qué puede automatizar",
+  desc="Qué tareas de una administración de fincas puede preparar la inteligencia artificial, cuáles debe decidir una persona y cómo empezar sin cambiar de programa.",
+  intro="Un aviso de humedades por correo, una duda sobre un recibo por WhatsApp y una llamada por el ascensor, todo en la misma mañana. La inteligencia artificial no puede llevar una comunidad, pero sí puede ordenar lo que entra y dejar preparada una parte del trabajo.",
+  body="""<h2>El problema no es solo la cantidad</h2>
+<p>En una <a href="https://xpertix.com/datos-administradores-fincas-la-zorrera-2026/" rel="nofollow noopener" target="_blank">encuesta a 54 despachos</a> hecha en una jornada del sector en septiembre de 2026, la mediana era de 100 entradas al día, y 43 despachos las recibían por cuatro canales o más. La publica un consultor y no representa a todo el sector, pero describe bien la situación: antes de resolver nada, alguien tiene que averiguar de qué comunidad se trata, si es urgente y a quién le toca.</p>
+<h2>Qué puede preparar la IA</h2>
+<h3>1. Ordenar el correo</h3><p>Un asistente puede leer cada mensaje, proponer la comunidad, el tema y la urgencia, y señalar los que no entiende para que los revise una persona.</p>
+<h3>2. Redactar borradores de respuesta</h3><p>Acuses de recibo, peticiones de datos que faltan o respuestas a dudas repetidas. El borrador queda listo y alguien del despacho lo aprueba antes de enviarlo.</p>
+<h3>3. Preparar los partes de incidencias</h3><p>A partir del mensaje del vecino, puede rellenar una ficha con la dirección, la descripción, las fotos recibidas y lo que falta por preguntar.</p>
+<h3>4. Hacer un primer borrador de actas y circulares</h3><p>Con tus notas y tu plantilla, puede dejar un texto inicial. Los acuerdos, las votaciones y los nombres hay que comprobarlos siempre.</p>
+<h3>5. Resumir lo pendiente</h3><p>Un <a href="/ia-y-automatizacion/informes-automaticos/">informe automático</a> cada lunes con las incidencias abiertas ayuda a que ninguna se quede olvidada.</p>
+<h2>Qué debe seguir decidiendo una persona</h2>
+<ul><li><b>Las urgencias:</b> una fuga, un ascensor parado o un riesgo para alguien necesitan un canal directo, no una bandeja automática.</li>
+<li><b>Los conflictos entre vecinos</b> y las reclamaciones.</li>
+<li><b>Las cuestiones legales y económicas:</b> interpretar un estatuto, reclamar una deuda o autorizar un gasto.</li>
+<li><b>El envío final,</b> al menos hasta comprobar durante un tiempo que las propuestas son fiables.</li></ul>
+<h2>Los datos de los vecinos</h2>
+<p>Los mensajes contienen nombres, direcciones, teléfonos y, a veces, información delicada. Antes de usar una herramienta conviene saber qué datos recibe, dónde los guarda, durante cuánto tiempo y si los utiliza para entrenar sus modelos. También hay que revisar con tu asesor de protección de datos qué contratos hacen falta con cada proveedor. Para las primeras pruebas basta con mensajes inventados.</p>
+<h2>Cómo empezar sin cambiar de programa</h2>
+<ol><li><b>Escribe quién se encarga de cada tipo de incidencia.</b> Si no está claro para tu equipo, tampoco lo estará para la IA.</li>
+<li><b>Elige una sola tarea y un solo buzón.</b> Clasificar el correo suele ser un buen comienzo.</li>
+<li><b>Prueba con 20 mensajes ficticios</b> que se parezcan a los de una semana normal.</li>
+<li><b>Mide dos cosas:</b> cuántas propuestas eran correctas y cuánto tiempo ha costado revisarlas.</li>
+<li><b>Amplía solo si compensa.</b> Si revisar lleva lo mismo que hacerlo a mano, hay que ajustar o parar.</li></ol>
+<p>Mira antes lo que ya incluye tu programa de gestión. Si resuelve bien esa tarea, no necesitas pagar otra herramienta.</p>
+<h2>Preguntas frecuentes</h2>
+<h3>¿La IA puede contestar sola a los vecinos?</h3><p>Técnicamente sí, pero no es la mejor forma de empezar. Es más prudente que prepare borradores y que una persona los apruebe.</p>
+<h3>¿Hace falta un despacho grande?</h3><p>No. Lo importante es que haya una tarea repetida con frecuencia y unas reglas claras para resolverla.</p>
+<p>¿Quieres ver cómo funcionaría en tu despacho? <a href="/ia-y-automatizacion/">Mira cómo trabajamos la automatización con IA</a> o <a href="/contacto/">cuéntanos qué tarea te quita más tiempo</a>.</p>"""),
+ dict(slug="filtrar-consultas-empresa-de-reformas", title="Cómo filtrar consultas en una empresa de reformas con IA",
+  desc="Qué preguntar antes de visitar una obra, cómo ordenar las consultas de reformas y qué puede preparar la IA. Incluye una plantilla para tu formulario.",
+  intro="«Hola, quería presupuesto para una reforma». Con ese mensaje no se puede saber si es un baño o un piso entero, si corre prisa o si encaja con lo que haces. Un buen filtro consigue esa información antes de la primera llamada.",
+  body="""<h2>Filtrar no es poner barreras</h2>
+<p>El objetivo no es atender a menos gente, sino llegar a cada conversación con lo necesario para ser útil. También le sirve al cliente: ordena sus ideas y sabe antes si eres la empresa adecuada.</p>
+<h2>Las preguntas que ahorran una visita</h2>
+<ul><li><b>Dónde está la obra.</b> Municipio o zona; la dirección exacta puede esperar.</li>
+<li><b>Qué quiere reformar.</b> Baño, cocina, vivienda completa, local u otro espacio.</li>
+<li><b>Cuántos metros tiene,</b> aunque sean aproximados.</li>
+<li><b>En qué estado está.</b> Aquí ayudan mucho tres o cuatro fotos.</li>
+<li><b>Para cuándo la necesita</b> y si el inmueble estará ocupado durante la obra.</li>
+<li><b>Qué presupuesto ha previsto.</b> Mejor con intervalos y con la opción «todavía no lo sé».</li></ul>
+<h2>Plantilla para tu formulario</h2>
+<div class="tpl"><p><b>¿Qué quieres reformar?</b> Baño / cocina / vivienda completa / local / otro.<br><b>¿Dónde está?</b> Municipio o zona.<br><b>Superficie aproximada:</b> metros cuadrados.<br><b>¿Cuándo te gustaría empezar?</b> Lo antes posible / en 3 meses / en 6 meses / sin fecha.<br><b>Presupuesto previsto:</b> intervalos, o «todavía no lo sé».<br><b>¿Tienes proyecto o planos?</b> Sí / no.<br><b>Fotos:</b> hasta cinco.<br><b>Cuéntanos qué te gustaría cambiar:</b> texto libre.<br><b>Nombre y forma de contacto.</b></p></div>
+<p>Deja como obligatorias solo las preguntas imprescindibles. Un formulario demasiado largo también puede hacerte perder buenas consultas.</p>
+<h2>Qué puede hacer la IA con esas respuestas</h2>
+<h3>1. Resumir la consulta</h3><p>Convierte el texto, los datos y la lista de fotos en una ficha que se lee en un minuto.</p>
+<h3>2. Detectar lo que falta</h3><p>Si no hay metros o fecha, prepara la pregunta para que no tengas que escribirla tú.</p>
+<h3>3. Compararla con tus criterios</h3><p>Tú decides las zonas, los tipos de obra y los plazos que aceptas. La IA señala qué encaja y qué conviene revisar.</p>
+<h3>4. Preparar la respuesta</h3><p>Deja un borrador distinto para proponer una llamada, pedir información o explicar con amabilidad que no es un trabajo que hagáis.</p>
+<h2>Lo que no debería hacer</h2>
+<ul><li><b>Dar un precio cerrado.</b> Una foto no enseña el estado de las instalaciones ni todo lo que puede aparecer al abrir una pared.</li>
+<li><b>Rechazar clientes sin que nadie lo revise.</b> Una consulta mal explicada puede ser una buena obra.</li>
+<li><b>Sustituir la visita.</b> El filtro sirve para decidir cuáles merecen la pena y llegar preparado.</li></ul>
+<h2>Empieza sin tecnología</h2>
+<p>Revisa tus últimas 20 consultas y apunta qué tuviste que preguntar después en cada una. Lo que más se repita debe estar en el formulario. Cuando funcione, tendrá sentido automatizar el resumen y las respuestas. Si recibes pocas consultas al mes, puede que el formulario sea suficiente.</p>
+<p>Recuerda explicar para qué usarás los datos y las fotos, y pedir solo lo que necesites.</p>
+<h2>Preguntas frecuentes</h2>
+<h3>¿Funciona también con WhatsApp?</h3><p>Sí. Lo más sencillo es responder con un enlace al formulario. También se pueden hacer las preguntas dentro del chat, aunque requiere más configuración.</p>
+<h3>¿Preguntar el presupuesto espanta a los clientes?</h3><p>Puede incomodar si parece un examen. Explica que sirve para proponer soluciones realistas y permite responder «todavía no lo sé».</p>
+<p>Si quieres un filtro adaptado a tus obras, <a href="/ia-y-automatizacion/">mira cómo trabajamos la automatización con IA</a> o <a href="/contacto/">cuéntanos cómo recibes ahora las consultas</a>.</p>"""),
  dict(slug="automatizar-redes-sociales-con-ia", title="Cómo automatizar las redes sociales de tu empresa con IA",
   desc="Qué partes de las redes sociales se pueden automatizar con inteligencia artificial, qué herramientas usar y qué conviene seguir haciendo a mano.",
   intro="Gestionar las redes de una empresa lleva horas cada semana: pensar ideas, escribir textos, diseñar, publicar, responder y revisar los datos. La inteligencia artificial puede encargarse de buena parte de ese trabajo, siempre que sepas qué automatizar y qué no.",
@@ -837,8 +901,8 @@ svc_rows_en = "".join(f'<li class="reveal"><a href="{u}"><span class="n">0{i+1}<
 marquee_en = "".join(f"<span>{t}</span>" for t in ["Branding", "Visual identity", "Graphic design", "Packaging", "Social media", "SEO", "Google Ads", "Meta Ads", "Email marketing", "Market research", "AI", "Automation"])
 
 # ---------- Home
-add("/en/", "Trazzo · Branding and marketing agency for small businesses",
-    "Branding and marketing agency for small and medium-sized businesses: brand design, graphic design, digital marketing and market research.",
+add("/en/", "Trazzo · Branding, marketing and AI",
+    "Trazzo is a brand design, digital marketing, market research and AI automation agency. Tailored projects, fully remote.",
     f"""<section class="hero"><div class="wrap grid">
 <div><p class="eyebrow">Design and marketing agency</p>
 <h1>Brands with intent for businesses ready to {hl('grow')}</h1>
@@ -1169,6 +1233,66 @@ add("/en/legal-notice/", "Legal notice and privacy | Trazzo",
 
 # ---------- Blog
 POSTS_EN = [
+ dict(slug="ai-for-property-managers", title="AI for property managers: what you can automate",
+  desc="Which property management tasks artificial intelligence can prepare, which ones a person should decide and how to start without changing your software.",
+  intro="An email about damp, a WhatsApp message about a bill and a call about the lift, all in one morning. Artificial intelligence can't run a residential building, but it can organise what comes in and prepare part of the work.",
+  body="""<h2>Volume is only part of the problem</h2>
+<p>In a <a href="https://xpertix.com/datos-administradores-fincas-la-zorrera-2026/" rel="nofollow noopener" target="_blank">survey of 54 Spanish property management offices</a> (in Spanish), taken at an industry event in September 2026, the median was 100 incoming messages a day, and 43 offices received them through four or more channels. It was published by a consultant and doesn't represent the whole sector, but it describes the situation well: before solving anything, someone has to work out which building it concerns, whether it's urgent and who should handle it.</p>
+<h2>What AI can prepare</h2>
+<h3>1. Sorting email</h3><p>An assistant can read each message, suggest the building, topic and urgency, and flag anything it doesn't understand for a person to review.</p>
+<h3>2. Drafting replies</h3><p>Acknowledgements, requests for missing details or answers to common questions. The draft is ready and someone in the office approves it before it goes out.</p>
+<h3>3. Preparing maintenance requests</h3><p>From a resident's message, it can fill in a form with the address, description, photos received and any questions still to ask.</p>
+<h3>4. First drafts of minutes and notices</h3><p>With your notes and template, it can produce a first version. Decisions, votes and names always need checking.</p>
+<h3>5. Summarising what's pending</h3><p>An <a href="/en/ai-automation/automated-reports/">automated report</a> every Monday with open issues helps make sure none are forgotten.</p>
+<h2>What a person should still decide</h2>
+<ul><li><b>Emergencies:</b> a leak, a stuck lift or a risk to someone needs a direct channel, not an automated inbox.</li>
+<li><b>Disputes between neighbours</b> and complaints.</li>
+<li><b>Legal and financial matters:</b> interpreting building rules, chasing a debt or authorising spending.</li>
+<li><b>Final sending,</b> at least until you've seen over time that the suggestions are reliable.</li></ul>
+<h2>Residents' data</h2>
+<p>Messages contain names, addresses, phone numbers and sometimes sensitive information. Before using a tool, find out what data it receives, where it's stored, for how long and whether it's used to train models. Check with your data protection adviser which agreements you need with each provider. For the first tests, made-up messages are enough.</p>
+<h2>How to start without changing your software</h2>
+<ol><li><b>Write down who handles each type of issue.</b> If it isn't clear to your team, it won't be clear to AI either.</li>
+<li><b>Choose one task and one inbox.</b> Sorting email is often a good start.</li>
+<li><b>Test it with 20 fictional messages</b> that resemble a normal week.</li>
+<li><b>Measure two things:</b> how many suggestions were right and how long it took to review them.</li>
+<li><b>Expand only if it pays off.</b> If reviewing takes as long as doing it by hand, adjust it or stop.</li></ol>
+<p>First, check what your management software already includes. If it handles that task well, you don't need to pay for another tool.</p>
+<h2>Frequently asked questions</h2>
+<h3>Can AI reply to residents on its own?</h3><p>Technically yes, but it isn't the best way to start. It's safer for it to prepare drafts and for a person to approve them.</p>
+<h3>Do you need to be a large office?</h3><p>No. What matters is having a task that comes up often and clear rules for handling it.</p>
+<p>Want to see how it could work in your office? <a href="/en/ai-automation/">See how we approach AI automation</a> or <a href="/en/contact/">tell us which task takes up most of your time</a>.</p>"""),
+ dict(slug="qualify-renovation-enquiries-with-ai", title="How to qualify renovation enquiries with AI",
+  desc="What to ask before a site visit, how to organise renovation enquiries and what AI can prepare for you. Includes a template for your contact form.",
+  intro="\"Hi, I'd like a quote for a renovation.\" That message doesn't tell you whether it's a bathroom or a whole flat, whether it's urgent or whether it suits what you do. A good filter gets you that information before the first call.",
+  body="""<h2>Filtering isn't about putting up barriers</h2>
+<p>The goal isn't to help fewer people, but to start each conversation with what you need to be useful. It helps the customer too: they organise their ideas and find out sooner whether you're the right company.</p>
+<h2>The questions that save a visit</h2>
+<ul><li><b>Where the property is.</b> Town or area; the exact address can wait.</li>
+<li><b>What they want to renovate.</b> Bathroom, kitchen, whole home, commercial space or something else.</li>
+<li><b>How big it is,</b> even roughly.</li>
+<li><b>What condition it's in.</b> Three or four photos help a lot here.</li>
+<li><b>When they need it</b> and whether the property will be occupied during the work.</li>
+<li><b>What budget they have in mind.</b> Ranges work best, with an "I don't know yet" option.</li></ul>
+<h2>A template for your form</h2>
+<div class="tpl"><p><b>What would you like to renovate?</b> Bathroom / kitchen / whole home / commercial space / other.<br><b>Where is it?</b> Town or area.<br><b>Approximate size:</b> square metres.<br><b>When would you like to start?</b> As soon as possible / within 3 months / within 6 months / no date.<br><b>Planned budget:</b> ranges, or "I don't know yet".<br><b>Do you have a design or plans?</b> Yes / no.<br><b>Photos:</b> up to five.<br><b>Tell us what you'd like to change:</b> free text.<br><b>Name and contact details.</b></p></div>
+<p>Make only the essential questions compulsory. A form that's too long can also cost you good enquiries.</p>
+<h2>What AI can do with the answers</h2>
+<h3>1. Summarise the enquiry</h3><p>It turns the text, details and list of photos into a summary you can read in a minute.</p>
+<h3>2. Spot what's missing</h3><p>If there's no size or date, it prepares the question so you don't have to write it.</p>
+<h3>3. Compare it with your criteria</h3><p>You decide which areas, types of work and timings you accept. AI points out what fits and what needs a closer look.</p>
+<h3>4. Prepare the reply</h3><p>It drafts a different message to suggest a call, ask for information or politely explain that it isn't work you do.</p>
+<h2>What it shouldn't do</h2>
+<ul><li><b>Give a fixed price.</b> A photo doesn't show the state of the wiring and plumbing, or everything that may appear when a wall is opened.</li>
+<li><b>Turn customers away without anyone checking.</b> A poorly explained enquiry can be a good project.</li>
+<li><b>Replace the visit.</b> The filter helps you decide which visits are worthwhile and arrive prepared.</li></ul>
+<h2>Start without technology</h2>
+<p>Go through your last 20 enquiries and note what you had to ask afterwards in each one. Whatever comes up most belongs in the form. Once that works, it makes sense to automate summaries and replies. If you only get a few enquiries a month, the form may be enough.</p>
+<p>Remember to explain how you'll use the data and photos, and ask only for what you need.</p>
+<h2>Frequently asked questions</h2>
+<h3>Does it work with WhatsApp too?</h3><p>Yes. The simplest option is to reply with a link to the form. You can also ask the questions in the chat, although that takes more setting up.</p>
+<h3>Does asking about budget put customers off?</h3><p>It can feel awkward if it seems like a test. Explain that it helps you suggest realistic options, and let people answer "I don't know yet".</p>
+<p>If you'd like a filter tailored to your projects, <a href="/en/ai-automation/">see how we approach AI automation</a> or <a href="/en/contact/">tell us how you receive enquiries today</a>.</p>"""),
  dict(slug="automate-social-media-with-ai", title="How to automate your business's social media with AI",
   desc="Which parts of social media you can automate with artificial intelligence, which tools to use and what you should still do by hand.",
   intro="Running a business's social media takes hours every week: coming up with ideas, writing, designing, publishing, replying and reviewing data. Artificial intelligence can handle a good part of that work, as long as you know what to automate and what not to.",
