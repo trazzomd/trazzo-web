@@ -57,13 +57,13 @@ ALTS.update({v: k for k, v in list(ALTS.items())})
 UI = {
  "es": dict(html="es", locale="es_ES", skip="Saltar al contenido", menu="Menú", home="Trazzo, inicio", crumbs="Migas de pan",
             cta_nav="Hablemos", contact="/contacto/", cta_hero="Pedir propuesta", includes="Qué incluye",
-            band_h="¿Tienes un proyecto en mente? Hablemos.", band_p="Cuéntanos qué necesitas y te respondemos en 48 horas con los siguientes pasos.",
+            band_h="¿Tienes un proyecto en mente? Hablemos.", band_p="Cuéntanos qué necesitas y te respondemos en un máximo de 48 horas laborables.",
             band_btn="Cuéntanos tu proyecto",
-            foot_p="Agencia de diseño y marketing.<br>Diseño con intención y marketing con resultados.",
+            foot_p="Agencia de diseño, marketing e IA.<br>Diseño con intención y marketing con resultados.",
             foot_svc="Servicios", foot_links=[("/branding/", "Diseño de marca"), ("/diseno-grafico/", "Diseño gráfico"), ("/marketing-digital/", "Marketing digital"), ("/estudios-de-mercado/", "Estudios de mercado"), ("/ia-y-automatizacion/", "IA y automatización"), ("/academia/", "Academia")],
             foot_more=[("/agencia/", "La agencia"), ("/blog/", "Blog"), ("/contacto/", "Contacto"), ("/aviso-legal/", "Aviso legal y privacidad")],
             switch="EN", switch_label="Read in English", faq="Dudas",
-            proc_eyebrow="Proceso", proc_title="Así trabajamos contigo", proc_lead="Un método claro, con un plan aprobado por escrito antes de empezar. Sin sorpresas.",
+            proc_eyebrow="Proceso", proc_title="Así trabajamos contigo", proc_lead="Un método claro, en cinco pasos y sin sorpresas.",
             steps=[("Nos cuentas tu objetivo", "Qué quieres conseguir, para quién y con qué plazo."),
                    ("Revisamos lo que ya tienes", "Tu marca actual, tus datos, tu competencia y lo que ya funciona."),
                    ("Te proponemos un plan", "Alcance, fases y entregables por escrito. No empezamos hasta que lo apruebas."),
@@ -75,13 +75,13 @@ UI = {
             offers=["Diseño de identidad de marca", "Diseño gráfico", "Marketing digital", "Estudios de mercado", "Automatización con IA"] + ([] if HIDDEN else ["Cursos de IA"])),
  "en": dict(html="en", locale="en_GB", skip="Skip to content", menu="Menu", home="Trazzo, home", crumbs="Breadcrumb",
             cta_nav="Let's talk", contact="/en/contact/", cta_hero="Request a proposal", includes="What's included",
-            band_h="Got a project in mind? Let's talk.", band_p="Tell us what you need and we'll get back to you within 48 hours with the next steps.",
+            band_h="Got a project in mind? Let's talk.", band_p="Tell us what you need and we'll get back to you within two working days.",
             band_btn="Tell us about your project",
-            foot_p="Design and marketing agency.<br>Design with intent, marketing with results.",
+            foot_p="Design, marketing and AI agency.<br>Design with intent, marketing with results.",
             foot_svc="Services", foot_links=[("/en/branding/", "Brand design"), ("/en/graphic-design/", "Graphic design"), ("/en/digital-marketing/", "Digital marketing"), ("/en/market-research/", "Market research"), ("/en/ai-automation/", "AI and automation"), ("/en/academy/", "Academy")],
             foot_more=[("/en/agency/", "The agency"), ("/en/blog/", "Blog"), ("/en/contact/", "Contact"), ("/en/legal-notice/", "Legal notice and privacy")],
             switch="ES", switch_label="Leer en español", faq="FAQ",
-            proc_eyebrow="Process", proc_title="How we work with you", proc_lead="A clear method, with a written plan you approve before we start. No surprises.",
+            proc_eyebrow="Process", proc_title="How we work with you", proc_lead="A clear method in five steps, with no surprises.",
             steps=[("You tell us your goal", "What you want to achieve, for whom and by when."),
                    ("We review what you have", "Your current brand, your data, your competitors and what already works."),
                    ("We propose a plan", "Scope, phases and deliverables in writing. We don't start until you approve it."),
@@ -317,7 +317,7 @@ marquee_items = "".join(f"<span>{t}</span>" for t in ["Branding", "Identidad vis
 add("/", "Trazzo · Branding, marketing e IA",
     "Trazzo es una agencia de diseño de marca, marketing digital, estudios de mercado y automatización con IA. Proyectos a medida, con un plan claro.",
     f"""<section class="hero"><div class="wrap grid">
-<div><p class="eyebrow">Agencia de diseño y marketing</p>
+<div><p class="eyebrow">Agencia de diseño, marketing e IA</p>
 <h1>Marcas con intención para empresas que quieren {hl('crecer')}</h1>
 <p class="lead">En Trazzo creamos marcas, piezas gráficas y estrategias de marketing que tienen un porqué. Primero entendemos tu mercado; después lo convertimos en una imagen y un plan que funcionan.</p>
 <div class="actions"><a class="btn coral" href="/contacto/">Cuéntanos tu proyecto</a><a class="btn ghost" href="#servicios">Ver servicios</a></div>
@@ -334,7 +334,7 @@ add("/", "Trazzo · Branding, marketing e IA",
 <p class="lead">Muchas marcas se diseñan solo por gusto. En Trazzo cada color, mensaje y canal sale de entender a tu cliente y a tu competencia.</p></div>
 <div class="pillars">
 <div class="pillar reveal">{ICONS['analisis']}<h3>Análisis antes de diseñar</h3><p>Estudiamos tu mercado, tu competencia y a tu cliente antes de proponer nada.</p></div>
-<div class="pillar reveal">{ICONS['plan']}<h3>Plan aprobado por escrito</h3><p>Sabes qué vas a recibir, en qué fases y en qué plazo.</p></div>
+<div class="pillar reveal">{ICONS['plan']}<h3>Un plan claro</h3><p>Sabes qué vas a recibir, en qué fases y en qué plazo.</p></div>
 <div class="pillar reveal">{ICONS['persona']}<h3>Una persona de referencia</h3><p>Un único interlocutor de principio a fin, que coordina a los especialistas de cada proyecto.</p></div>
 <div class="pillar reveal">{ICONS['entrega']}<h3>Listo para usar</h3><p>Archivos finales, plantillas y una guía para que tu equipo lo aplique.</p></div>
 </div></div></section>
@@ -351,7 +351,7 @@ f_items = [
 ]
 fh, fs = faq(f_items)
 add("/branding/", "Diseño de identidad de marca para empresas | Trazzo",
-    "Diseño de logotipo, identidad visual y manual de marca para empresas. Analizamos tu mercado antes de diseñar y trabajamos con un plan aprobado.",
+    "Diseño de logotipo, identidad visual y manual de marca para empresas. Analizamos tu mercado y tu competencia antes de diseñar.",
     page_hero("Diseño de marca", "Diseño de identidad de marca para empresas",
               "Una marca no es solo un logotipo: es cómo te reconocen, qué transmites y cómo lo aplica tu equipo cada día. Diseñamos identidades coherentes, basadas en tu mercado y fáciles de usar.",
               ["Análisis de mercado", "Concepto y posicionamiento", "Logotipo y versiones", "Paleta y tipografías", "Tono de comunicación", "Manual de marca"])
@@ -395,7 +395,7 @@ add("/diseno-grafico/", "Diseño gráfico para empresas: packaging, papelería y
 
 # ---------- Marketing digital
 f_items = [
-    ("¿Qué diferencia hay entre SEO y SEM?", "El SEO trabaja para que tu web aparezca en los resultados gratuitos de Google: tarda unos meses, pero los resultados se mantienen. El SEM son los anuncios de pago en buscadores, como Google Ads: dan visibilidad desde el primer día, pero solo mientras pagas. Lo habitual es combinarlos."),
+    ("¿Qué diferencia hay entre SEO y SEM?", "El SEO trabaja para que tu web aparezca en los resultados gratuitos de Google: tarda unos meses, pero los resultados se mantienen. El SEM son los anuncios de pago en buscadores, como Google Ads: dan visibilidad más rápido, pero solo mientras pagas. Lo habitual es combinarlos."),
     ("¿El presupuesto de los anuncios está incluido en vuestros honorarios?", "No. Nuestros honorarios cubren la estrategia, la creación de anuncios, la gestión y los informes. La inversión en anuncios la pagas tú directamente a Google, Meta o LinkedIn, en tu propia cuenta, para que siempre tengas el control y veas cada euro."),
     ("¿Cuánto hay que invertir en publicidad para empezar?", "Depende del sector, de la competencia y del objetivo. Se puede empezar con presupuestos pequeños para probar qué anuncios y públicos funcionan, y subir la inversión en lo que da resultados. En el plan te proponemos una cifra de partida y cómo escalarla."),
     ("¿En qué redes conviene anunciarse?", "En las que usa tu cliente. Instagram y Facebook (Meta Ads) suelen funcionar para producto y público general, LinkedIn Ads para vender a otras empresas y TikTok para públicos jóvenes. Lo decidimos con datos, no por moda."),
@@ -406,7 +406,7 @@ fh, fs = faq(f_items)
 MK_SERVICES = [
  ("Estrategia y plan de marketing", "Objetivos, público, mensajes, canales y presupuesto, en un plan por escrito con calendario y métricas."),
  ("SEO", "Posicionamiento orgánico en Google: estudio de palabras clave, SEO técnico y on-page, contenidos y SEO local con tu ficha de Google Business."),
- ("SEM y Google Ads", "Campañas en buscadores, Display, YouTube y Shopping. Palabras clave, anuncios, pujas y optimización continua para conseguir clientes al menor coste."),
+ ("SEM y Google Ads", "Campañas en buscadores, Display, YouTube y Shopping. Palabras clave, anuncios, pujas y optimización continua para aprovechar mejor tu inversión."),
  ("Publicidad en redes sociales", "Campañas en Meta Ads (Instagram y Facebook), LinkedIn Ads y TikTok Ads, con segmentación, creatividades, pruebas A/B y remarketing."),
  ("Gestión de redes sociales", "Estrategia, calendario editorial, diseño de publicaciones, stories y reels, publicación y gestión de la comunidad."),
  ("Marketing de contenidos", "Artículos de blog, guías, newsletters y piezas que atraen visitas, generan confianza y posicionan tu web."),
@@ -429,7 +429,7 @@ add("/marketing-digital/", "Marketing digital para empresas: SEO, SEM, redes y p
 <div class="cards">{mk_cards}</div></div></section>
 <section class="dark"><div class="wrap two">
 <div class="reveal"><p class="eyebrow">Orgánico y de pago</p><h2>Visibilidad hoy y crecimiento a largo plazo</h2>
-<p class="lead">La publicidad de pago (SEM y redes) trae clientes desde el primer día. El SEO, los contenidos y las redes construyen visibilidad que se mantiene sin pagar por cada clic. Combinamos los dos según tu objetivo y tu presupuesto.</p></div>
+<p class="lead">La publicidad de pago (SEM y redes) te da visibilidad a corto plazo. El SEO, los contenidos y las redes construyen visibilidad que se mantiene sin pagar por cada clic. Combinamos los dos según tu objetivo y tu presupuesto.</p></div>
 <ul class="list reveal">
 <li><b>Tu cuenta, tu control.</b> Las campañas se crean en tus cuentas de Google, Meta o LinkedIn y pagas los anuncios directamente.</li>
 <li><b>Pruebas antes de invertir más.</b> Empezamos con presupuestos pequeños, medimos y escalamos lo que funciona.</li>
@@ -457,7 +457,7 @@ f_items = [
 ]
 fh, fs = faq(f_items)
 add("/estudios-de-mercado/", "Estudios de mercado a medida para empresas | Trazzo",
-    "Estudios de mercado para empresas: competencia, precios, demanda, ubicación y mystery shopping. Metodología aprobada antes de empezar y cada dato con su fuente.",
+    "Estudios de mercado para empresas: competencia, precios, demanda, ubicación y mystery shopping. Informes a medida y cada dato con su fuente.",
     page_hero("Estudios de mercado", "Estudios de mercado para decidir antes de invertir",
               "Antes de abrir un local, lanzar un producto o cambiar tus precios, conviene saber qué hay ahí fuera. Preparamos estudios con datos comprobables, pensados para una decisión concreta.",
               ["Competencia", "Precios", "Demanda y tendencias", "Ubicación", "Mystery shopping", "Benchmark de marca"])
@@ -472,7 +472,7 @@ add("/estudios-de-mercado/", "Estudios de mercado a medida para empresas | Trazz
 <div class="card reveal"><h3>Benchmark y previsión</h3><p>Cómo estás frente a tu competencia y qué volumen de clientes puedes esperar.</p></div>
 </div></div></section>
 <section class="cream"><div class="wrap">
-<div class="sec-head"><div><p class="eyebrow">Metodología</p><h2>Metodologías probadas, informes a medida</h2></div>
+<div class="sec-head"><div><p class="eyebrow">Metodología</p><h2>Un método para cada estudio, un informe a medida</h2></div>
 <p class="lead">Tenemos metodologías ya diseñadas para cada tipo de estudio, pero ningún informe es igual a otro.</p></div>
 <ol class="steps">
 <li class="reveal"><h3>Tu objetivo</h3><p>Qué decisión tienes que tomar.</p></li>
@@ -553,13 +553,13 @@ add("/ia-y-automatizacion/", "Automatización con IA para empresas: agentes a me
               "Diseñamos agentes de inteligencia artificial que trabajan cada día por ti: miden, vigilan, avisan, redactan y te proponen qué hacer. Procesos de cualquier tipo, personalizados para tu forma de trabajar.",
               ["Agentes de IA", "Alertas automáticas", "Informes que se hacen solos", "Redes y campañas", "Ventas y clientes", "Gestión interna"])
     + f"""<section><div class="wrap">
-<div class="sec-head"><div><p class="eyebrow">Qué podemos automatizar</p><h2>Ejemplos reales de lo que hace un agente de IA</h2></div>
+<div class="sec-head"><div><p class="eyebrow">Qué podemos automatizar</p><h2>Qué puede hacer un agente de IA por ti</h2></div>
 <p class="lead">Cada automatización se diseña para tu empresa. Estos son algunos de los procesos que más tiempo ahorran.</p></div>
 {ia_groups_html(IA_GROUPS, "Automatizaciones")}
 </div></section>
 <section class="dark"><div class="wrap">
 <div class="sec-head"><div><p class="eyebrow">Por qué con Trazzo</p><h2>Sabemos de IA y sabemos de marketing</h2></div>
-<p class="lead">Una automatización solo es útil si entiende tu negocio. Unimos el conocimiento técnico de la IA con años de trabajo en marca, marketing y análisis de datos.</p></div>
+<p class="lead">Una automatización solo es útil si entiende tu negocio. Unimos el conocimiento técnico de la IA con el trabajo en marca, marketing y análisis de datos.</p></div>
 <div class="pillars">
 <div class="pillar reveal">{IA_ICON}<h3>A medida</h3><p>Nada de plantillas genéricas: diseñamos cada agente para tus datos, tus herramientas y tu forma de trabajar.</p></div>
 <div class="pillar reveal">{ICONS['analisis']}<h3>Pensado para decidir</h3><p>No solo recoge datos: te dice qué ha pasado, por qué importa y qué te recomendamos hacer.</p></div>
@@ -625,7 +625,7 @@ add("/agencia/", "La agencia: quiénes somos y cómo trabajamos | Trazzo",
               ["Diseño de marca", "Diseño gráfico", "Marketing digital", "Estudios de mercado"], cta="Cuéntanos tu proyecto")
     + """<section><div class="wrap two">
 <div class="reveal"><p class="eyebrow">Cómo somos</p><h2>Un equipo cercano, con un método claro</h2></div>
-<div class="reveal"><p class="lead">Trabajamos con empresas que se lanzan, que están creciendo o que quieren renovar su imagen. Escuchamos, analizamos tu mercado, te proponemos un plan por escrito y, cuando lo apruebas, nos ponemos manos a la obra.</p>
+<div class="reveal"><p class="lead">Trabajamos con empresas que se lanzan, que están creciendo o que quieren renovar su imagen. Escuchamos, analizamos tu mercado, te proponemos un plan y nos ponemos manos a la obra.</p>
 <p>Cada proyecto tiene una dirección creativa que es tu persona de referencia de principio a fin. Según lo que necesites, coordina a especialistas en SEO, desarrollo web o producción.</p></div>
 </div></section>
 <section class="dark"><div class="wrap">
@@ -641,13 +641,13 @@ add("/agencia/", "La agencia: quiénes somos y cómo trabajamos | Trazzo",
 
 # ---------- Contacto (el enlace de correo se arma en el navegador)
 add("/contacto/", "Contacto: pide tu propuesta | Trazzo",
-    "Cuéntanos tu proyecto de marca, diseño, marketing o estudio de mercado y te respondemos en 48 horas con los siguientes pasos.",
+    "Cuéntanos tu proyecto de marca, diseño, marketing, estudio de mercado o IA y te respondemos en un máximo de 48 horas laborables.",
     f"""<section class="page-hero"><div class="wrap two">
 <div><p class="eyebrow">Contacto</p><h1>Cuéntanos tu proyecto</h1>
 <p class="lead">Escríbenos y te respondemos en un máximo de 48 horas laborables. Si nos cuentas estos puntos, la primera respuesta ya será útil:</p>
-<ul class="list"><li>Qué hace tu empresa y a quién vende.</li><li>Qué necesitas: marca, diseño, marketing o un estudio.</li><li>Para cuándo lo necesitas.</li><li>Si ya tienes marca, web o datos de partida.</li></ul></div>
+<ul class="list"><li>Qué hace tu empresa y a quién vende.</li><li>Qué necesitas: marca, diseño, marketing, un estudio de mercado o automatizar un proceso con IA.</li><li>Para cuándo lo necesitas.</li><li>Si ya tienes marca, web o datos de partida.</li></ul></div>
 <div class="card" style="color:#111"><h2 style="font-size:clamp(28px,3vw,40px)">Escríbenos</h2>
-<p>Correo electrónico:</p><p class="mail" id="mail" style="font-size:20px">{MAIL}</p>
+<p class="mail" id="mail" style="font-size:20px">{MAIL}</p>
 <p><a class="btn coral" id="mail-btn" href="#mail">Escribir un correo</a></p></div>
 </div></section>
 <script>{{const m=document.getElementById('mail').textContent.trim();document.getElementById('mail-btn').href='mail'+'to:'+m+'?subject=Proyecto%20para%20Trazzo'}}</script>
@@ -760,9 +760,9 @@ POSTS = [
   desc="Diferencias entre SEO y Google Ads: coste, plazos y resultados. Cuándo conviene cada uno y cómo combinarlos para conseguir clientes desde Google.",
   intro="Las dos formas de aparecer en Google son el SEO, que posiciona tu web en los resultados gratuitos, y Google Ads, que te muestra en los anuncios. No compiten entre sí: resuelven necesidades distintas. Te explicamos cómo elegir.",
   body="""<h2>La diferencia en una frase</h2>
-<p>Con <b>Google Ads</b> pagas por cada clic y apareces desde el primer día; cuando dejas de pagar, desapareces. Con el <b>SEO</b> inviertes en mejorar tu web y tus contenidos; tarda más en dar resultados, pero las visitas no se cortan cuando dejas de invertir.</p>
+<p>Con <b>Google Ads</b> pagas por cada clic y puedes aparecer en poco tiempo; cuando dejas de pagar, desapareces. Con el <b>SEO</b> inviertes en mejorar tu web y tus contenidos; tarda más en dar resultados, pero las visitas no se cortan cuando dejas de invertir.</p>
 <h2>Comparativa rápida</h2>
-<ul><li><b>Velocidad:</b> Google Ads da visitas desde el primer día. El SEO suele necesitar entre 3 y 6 meses para empezar a moverse.</li>
+<ul><li><b>Velocidad:</b> Google Ads puede dar visitas en poco tiempo. El SEO suele necesitar entre 3 y 6 meses para empezar a moverse.</li>
 <li><b>Coste:</b> en Google Ads pagas cada clic, además de la gestión. En SEO pagas el trabajo, no las visitas.</li>
 <li><b>Duración:</b> los anuncios paran cuando se acaba el presupuesto. Una página bien posicionada puede atraer visitas durante años.</li>
 <li><b>Control:</b> en Google Ads eliges palabras clave, textos y presupuesto al momento. En SEO, la posición la decide Google.</li>
@@ -779,7 +779,7 @@ POSTS = [
 <li>Tu negocio tiene una visión de largo plazo y puedes esperar unos meses.</li></ul>
 <p>Más información en nuestra página de <a href="/marketing-digital/seo-para-pymes/">SEO para empresas</a>.</p>
 <h2>La mejor opción suele ser combinarlos</h2>
-<p>Para la mayoría de empresas, la estrategia más sensata es empezar con <b>Google Ads</b> para conseguir clientes desde el principio y, a la vez, trabajar el <b>SEO</b>. Los anuncios además te dicen qué búsquedas convierten mejor, y esas son las que conviene posicionar de forma orgánica. Con el tiempo, a medida que el SEO funciona, puedes reducir la inversión en anuncios.</p>
+<p>Para la mayoría de empresas, la estrategia más sensata es empezar con <b>Google Ads</b> para ganar visibilidad pronto y, a la vez, trabajar el <b>SEO</b>. Los anuncios además te dicen qué búsquedas convierten mejor, y esas son las que conviene posicionar de forma orgánica. Con el tiempo, a medida que el SEO funciona, puedes reducir la inversión en anuncios.</p>
 <h2>Antes de invertir en cualquiera de los dos</h2>
 <ul><li><b>Mide:</b> configura Google Analytics 4 y Search Console para saber de dónde llegan tus clientes.</li>
 <li><b>Revisa tu web:</b> si la página no convence, ni el SEO ni los anuncios darán resultado.</li>
@@ -901,7 +901,7 @@ marquee_en = "".join(f"<span>{t}</span>" for t in ["Branding", "Visual identity"
 add("/en/", "Trazzo · Branding, marketing and AI",
     "Trazzo is a brand design, digital marketing, market research and AI automation agency. Tailored projects with a clear plan.",
     f"""<section class="hero"><div class="wrap grid">
-<div><p class="eyebrow">Design and marketing agency</p>
+<div><p class="eyebrow">Design, marketing and AI agency</p>
 <h1>Brands with intent for businesses ready to {hl('grow')}</h1>
 <p class="lead">At Trazzo we create brands, graphic design and marketing strategies with a reason behind them. First we understand your market; then we turn it into an image and a plan that work.</p>
 <div class="actions"><a class="btn coral" href="/en/contact/">Tell us about your project</a><a class="btn ghost" href="#services">Our services</a></div>
@@ -918,7 +918,7 @@ add("/en/", "Trazzo · Branding, marketing and AI",
 <p class="lead">Many brands are designed on taste alone. At Trazzo every colour, message and channel comes from understanding your customers and your competitors.</p></div>
 <div class="pillars">
 <div class="pillar reveal">{ICONS['analisis']}<h3>Research before design</h3><p>We study your market, your competitors and your customers before proposing anything.</p></div>
-<div class="pillar reveal">{ICONS['plan']}<h3>A written, approved plan</h3><p>You know what you will get, in which phases and by when.</p></div>
+<div class="pillar reveal">{ICONS['plan']}<h3>A clear plan</h3><p>You know what you will get, in which phases and by when.</p></div>
 <div class="pillar reveal">{ICONS['persona']}<h3>One point of contact</h3><p>A single contact from start to finish, who coordinates the specialists on each project.</p></div>
 <div class="pillar reveal">{ICONS['entrega']}<h3>Ready to use</h3><p>Final files, templates and a guide so your team can put it all to work.</p></div>
 </div></div></section>
@@ -935,7 +935,7 @@ f_items = [
 ]
 fh, fs = faq(f_items)
 add("/en/branding/", "Brand identity design for businesses | Trazzo",
-    "Logo design, visual identity and brand guidelines for businesses. We research your market before designing and work to an approved plan.",
+    "Logo design, visual identity and brand guidelines for businesses. We research your market and competitors before designing.",
     page_hero("Brand design", "Brand identity design for businesses",
               "A brand is more than a logo: it's how people recognise you, what you stand for and how your team applies it every day. We design consistent identities, grounded in your market and easy to use.",
               ["Market research", "Concept and positioning", "Logo and versions", "Palette and typography", "Tone of voice", "Brand guidelines"])
@@ -979,7 +979,7 @@ add("/en/graphic-design/", "Graphic design for businesses | Trazzo",
 
 # ---------- Digital marketing
 f_items = [
-    ("What's the difference between SEO and SEM?", "SEO works to get your website into Google's free results: it takes a few months, but the results last. SEM is paid search advertising, such as Google Ads: it gives you visibility from day one, but only while you pay. Most businesses combine both."),
+    ("What's the difference between SEO and SEM?", "SEO works to get your website into Google's free results: it takes a few months, but the results last. SEM is paid search advertising, such as Google Ads: it gives you visibility sooner, but only while you pay. Most businesses combine both."),
     ("Is the ad budget included in your fees?", "No. Our fees cover strategy, ad creation, management and reporting. You pay the ad spend directly to Google, Meta or LinkedIn from your own account, so you're always in control and can see every euro."),
     ("How much do I need to spend on ads to start?", "It depends on your sector, competition and goal. You can start with small budgets to test which ads and audiences work, then increase spend on what delivers results. The plan includes a starting figure and how to scale it."),
     ("Which social networks should I advertise on?", "The ones your customers use. Instagram and Facebook (Meta Ads) usually work for products and general audiences, LinkedIn Ads for selling to other businesses and TikTok for younger audiences. We decide with data, not trends."),
@@ -990,7 +990,7 @@ fh, fs = faq(f_items)
 MK_SERVICES_EN = [
  ("Strategy and marketing plan", "Goals, audience, messages, channels and budget, in a written plan with a calendar and metrics."),
  ("SEO", "Organic Google rankings: keyword research, technical and on-page SEO, content and local SEO with your Google Business Profile."),
- ("SEM and Google Ads", "Search, Display, YouTube and Shopping campaigns. Keywords, ads, bidding and ongoing optimisation to win customers at the lowest cost."),
+ ("SEM and Google Ads", "Search, Display, YouTube and Shopping campaigns. Keywords, ads, bidding and ongoing optimisation to make better use of your budget."),
  ("Paid social advertising", "Campaigns on Meta Ads (Instagram and Facebook), LinkedIn Ads and TikTok Ads, with targeting, creatives, A/B tests and remarketing."),
  ("Social media management", "Strategy, content calendar, post, story and reel design, publishing and community management."),
  ("Content marketing", "Blog articles, guides, newsletters and assets that attract visitors, build trust and help your website rank."),
@@ -1013,7 +1013,7 @@ add("/en/digital-marketing/", "Digital marketing for businesses: SEO, SEM and ad
 <div class="cards">{mk_cards_en}</div></div></section>
 <section class="dark"><div class="wrap two">
 <div class="reveal"><p class="eyebrow">Organic and paid</p><h2>Visibility today, growth in the long run</h2>
-<p class="lead">Paid advertising (search and social) brings customers from day one. SEO, content and social media build visibility that lasts without paying per click. We combine both to fit your goal and budget.</p></div>
+<p class="lead">Paid advertising (search and social) gives you visibility in the short term. SEO, content and social media build visibility that lasts without paying per click. We combine both to fit your goal and budget.</p></div>
 <ul class="list reveal">
 <li><b>Your account, your control.</b> Campaigns run in your own Google, Meta or LinkedIn accounts and you pay for ads directly.</li>
 <li><b>Test before spending more.</b> We start with small budgets, measure and scale what works.</li>
@@ -1041,7 +1041,7 @@ f_items = [
 ]
 fh, fs = faq(f_items)
 add("/en/market-research/", "Bespoke market research for businesses | Trazzo",
-    "Market research for businesses: competitors, pricing, demand, location and mystery shopping. Methodology approved before we start, every figure sourced.",
+    "Market research for businesses: competitors, pricing, demand, location and mystery shopping. Bespoke reports with every figure sourced.",
     page_hero("Market research", "Market research to decide before you invest",
               "Before opening a new location, launching a product or changing your prices, it pays to know what's out there. We prepare studies with verifiable data, built around a specific decision.",
               ["Competitors", "Pricing", "Demand and trends", "Location", "Mystery shopping", "Brand benchmark"])
@@ -1056,7 +1056,7 @@ add("/en/market-research/", "Bespoke market research for businesses | Trazzo",
 <div class="card reveal"><h3>Benchmark and forecast</h3><p>How you compare with competitors and what volume of customers you can expect.</p></div>
 </div></div></section>
 <section class="cream"><div class="wrap">
-<div class="sec-head"><div><p class="eyebrow">Methodology</p><h2>Proven methods, bespoke reports</h2></div>
+<div class="sec-head"><div><p class="eyebrow">Methodology</p><h2>A method for each study, a bespoke report</h2></div>
 <p class="lead">We have ready-made methodologies for each type of study, but no two reports are the same.</p></div>
 {steps_html([("Your goal", "The decision you need to make."), ("Your information", "The data you already have, so nothing is duplicated."), ("Your questions", "What you want to know or compare."), ("Methodology for approval", "We propose sources, methods and deliverables. We don't start without your go-ahead."), ("The report", "Spreadsheet with sources and PDF with conclusions.")], key=3)}
 </div></section>
@@ -1113,7 +1113,7 @@ add("/en/ai-automation/", "AI automation for businesses: custom AI agents | Traz
               "We design artificial intelligence agents that work for you every day: they measure, monitor, alert, write and suggest what to do next. Any kind of process, customised to the way you work.",
               ["AI agents", "Automatic alerts", "Self-updating reports", "Social and campaigns", "Sales and customers", "Operations"])
     + f"""<section><div class="wrap">
-<div class="sec-head"><div><p class="eyebrow">What we can automate</p><h2>Real examples of what an AI agent does</h2></div>
+<div class="sec-head"><div><p class="eyebrow">What we can automate</p><h2>What an AI agent can do for you</h2></div>
 <p class="lead">Every automation is designed for your business. These are some of the processes that save the most time.</p></div>
 {ia_groups_html(IA_GROUPS_EN, "Automations")}
 </div></section>
@@ -1185,7 +1185,7 @@ add("/en/agency/", "The agency: who we are and how we work | Trazzo",
               ["Brand design", "Graphic design", "Digital marketing", "Market research"], cta="Tell us about your project")
     + """<section><div class="wrap two">
 <div class="reveal"><p class="eyebrow">Who we are</p><h2>A close-knit team with a clear method</h2></div>
-<div class="reveal"><p class="lead">We work with businesses that are launching, growing or refreshing their image. We listen, research your market, send you a written plan and, once you approve it, get to work.</p>
+<div class="reveal"><p class="lead">We work with businesses that are launching, growing or refreshing their image. We listen, research your market, suggest a plan and get to work.</p>
 <p>Every project has a creative lead who is your point of contact from start to finish and, depending on what you need, coordinates specialists in SEO, web development or production.</p></div>
 </div></section>
 <section class="dark"><div class="wrap">
@@ -1201,13 +1201,13 @@ add("/en/agency/", "The agency: who we are and how we work | Trazzo",
 
 # ---------- Contact
 add("/en/contact/", "Contact: request a proposal | Trazzo",
-    "Tell us about your branding, design, marketing or market research project and we'll reply within 48 hours with the next steps.",
+    "Tell us about your branding, design, marketing, market research or AI project and we will reply within two working days.",
     f"""<section class="page-hero"><div class="wrap two">
 <div><p class="eyebrow">Contact</p><h1>Tell us about your project</h1>
-<p class="lead">Write to us and we'll reply within 48 working hours. If you include these points, our first reply will already be useful:</p>
-<ul class="list"><li>What your business does and who it sells to.</li><li>What you need: branding, design, marketing or a study.</li><li>When you need it by.</li><li>Whether you already have a brand, website or data.</li></ul></div>
+<p class="lead">Write to us and we'll reply within two working days. If you include these points, our first reply will already be useful:</p>
+<ul class="list"><li>What your business does and who it sells to.</li><li>What you need: branding, design, marketing, market research or automating a process with AI.</li><li>When you need it by.</li><li>Whether you already have a brand, website or data.</li></ul></div>
 <div class="card" style="color:#111"><h2 style="font-size:clamp(28px,3vw,40px)">Write to us</h2>
-<p>Email:</p><p class="mail" id="mail" style="font-size:20px">{MAIL}</p>
+<p class="mail" id="mail" style="font-size:20px">{MAIL}</p>
 <p><a class="btn coral" id="mail-btn" href="#mail">Send an email</a></p></div>
 </div></section>
 <script>{{const m=document.getElementById('mail').textContent.trim();document.getElementById('mail-btn').href='mail'+'to:'+m+'?subject=Project%20for%20Trazzo'}}</script>
@@ -1321,9 +1321,9 @@ POSTS_EN = [
   desc="SEO vs Google Ads: cost, timing and results. When each makes sense and how to combine them to win customers from Google.",
   intro="There are two ways to show up on Google: SEO, which ranks your website in the free results, and Google Ads, which shows you in the ads. They don't compete: they solve different needs. Here's how to choose.",
   body="""<h2>The difference in one sentence</h2>
-<p>With <b>Google Ads</b> you pay for every click and appear from day one; when you stop paying, you disappear. With <b>SEO</b> you invest in improving your website and content; it takes longer to work, but traffic doesn't stop when you stop investing.</p>
+<p>With <b>Google Ads</b> you pay for every click and can appear quickly; when you stop paying, you disappear. With <b>SEO</b> you invest in improving your website and content; it takes longer to work, but traffic doesn't stop when you stop investing.</p>
 <h2>Quick comparison</h2>
-<ul><li><b>Speed:</b> Google Ads brings traffic from day one. SEO usually needs 3 to 6 months to start moving.</li>
+<ul><li><b>Speed:</b> Google Ads can bring traffic quickly. SEO usually needs 3 to 6 months to start moving.</li>
 <li><b>Cost:</b> with Google Ads you pay for each click, plus management. With SEO you pay for the work, not the visits.</li>
 <li><b>Lifespan:</b> ads stop when the budget runs out. A page that ranks well can bring visitors for years.</li>
 <li><b>Control:</b> in Google Ads you choose keywords, copy and budget instantly. In SEO, Google decides your position.</li>
@@ -1340,7 +1340,7 @@ POSTS_EN = [
 <li>Your business has a long-term view and can wait a few months.</li></ul>
 <p>Learn more on our <a href="/en/digital-marketing/seo-for-small-businesses/">SEO for businesses</a> page.</p>
 <h2>The best option is usually to combine them</h2>
-<p>For most businesses, the sensible strategy is to start with <b>Google Ads</b> to win customers from the start while working on <b>SEO</b> at the same time. Ads also show you which searches convert best, and those are the ones worth ranking for organically. Over time, as SEO kicks in, you can reduce ad spend.</p>
+<p>For most businesses, the sensible strategy is to start with <b>Google Ads</b> to gain visibility early while working on <b>SEO</b> at the same time. Ads also show you which searches convert best, and those are the ones worth ranking for organically. Over time, as SEO kicks in, you can reduce ad spend.</p>
 <h2>Before investing in either</h2>
 <ul><li><b>Measure:</b> set up Google Analytics 4 and Search Console to know where your customers come from.</li>
 <li><b>Review your website:</b> if the page doesn't convince, neither SEO nor ads will work.</li>

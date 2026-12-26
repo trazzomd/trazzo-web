@@ -8,7 +8,7 @@ dict(parent="/marketing-digital/", path="/marketing-digital/google-ads/", alt="/
   title="Agencia de Google Ads para empresas: campañas SEM | Trazzo",
   desc="Gestión de campañas de Google Ads para empresas: búsqueda, Display, YouTube y Shopping. Estrategia, anuncios, pujas y optimización con informes claros.",
   eyebrow="Google Ads (SEM)", h1="Campañas de Google Ads para empresas",
-  lead="Aparece en Google justo cuando tu cliente busca lo que vendes. Creamos y gestionamos campañas de Google Ads pensadas para conseguir contactos y ventas al menor coste posible.",
+  lead="Aparece en Google justo cuando tu cliente busca lo que vendes. Creamos y gestionamos campañas de Google Ads pensadas para conseguir contactos y ventas aprovechando bien tu inversión.",
   chips=["Red de búsqueda", "Display", "YouTube", "Shopping", "Remarketing", "Informes"],
   inc_t="Qué incluye la gestión de Google Ads",
   inc=["Estudio de palabras clave y de la competencia", "Estructura de campañas y grupos de anuncios", "Redacción de anuncios y extensiones", "Configuración de conversiones con Google Analytics 4 y Tag Manager", "Ajuste de pujas, presupuesto y palabras negativas", "Informe periódico con resultados y próximos pasos"],
@@ -16,12 +16,12 @@ dict(parent="/marketing-digital/", path="/marketing-digital/google-ads/", alt="/
   why=["Cuando necesitas clientes ya y no puedes esperar a que funcione el SEO.", "Cuando lanzas un producto, un servicio o una promoción con fecha.", "Cuando tu cliente busca activamente en Google lo que ofreces: es publicidad que llega a quien ya tiene la necesidad."],
   faq=[("¿Cuánto hay que invertir en Google Ads?", "Depende de lo que cueste cada clic en tu sector y de tu objetivo. Empezamos con un presupuesto de prueba, medimos qué palabras clave traen clientes y subimos la inversión solo en lo que funciona."),
        ("¿La inversión en anuncios va incluida?", "No. La inversión la pagas directamente a Google desde tu propia cuenta. Nuestros honorarios cubren la estrategia, la creación y la gestión de las campañas."),
-       ("¿Cuándo se ven resultados?", "Los anuncios se muestran desde el primer día. Las primeras semanas sirven para aprender qué funciona; a partir de ahí optimizamos para bajar el coste por cliente.")]),
+       ("¿Cuándo se ven resultados?", "Los anuncios pueden mostrarse poco después de activarlos. Las primeras semanas sirven para aprender qué funciona; a partir de ahí optimizamos para bajar el coste por cliente.")]),
  en=dict(
   title="Google Ads agency for businesses: PPC campaigns | Trazzo",
   desc="Google Ads management for businesses: Search, Display, YouTube and Shopping. Strategy, ads, bidding and optimisation with clear reports.",
   eyebrow="Google Ads (PPC)", h1="Google Ads campaigns for businesses",
-  lead="Show up on Google exactly when customers search for what you sell. We build and manage Google Ads campaigns designed to win leads and sales at the lowest possible cost.",
+  lead="Show up on Google exactly when customers search for what you sell. We build and manage Google Ads campaigns designed to win leads and sales while making good use of your budget.",
   chips=["Search", "Display", "YouTube", "Shopping", "Remarketing", "Reporting"],
   inc_t="What Google Ads management includes",
   inc=["Keyword and competitor research", "Campaign and ad group structure", "Ad copy and assets", "Conversion tracking with Google Analytics 4 and Tag Manager", "Bid, budget and negative keyword management", "Regular reports with results and next steps"],
@@ -29,7 +29,7 @@ dict(parent="/marketing-digital/", path="/marketing-digital/google-ads/", alt="/
   why=["When you need customers now and can't wait for SEO to kick in.", "When you're launching a product, service or time-limited offer.", "When customers actively search Google for what you offer: it reaches people who already have the need."],
   faq=[("How much should I spend on Google Ads?", "It depends on the cost per click in your sector and on your goal. We start with a test budget, measure which keywords bring customers and only increase spend on what works."),
        ("Is the ad spend included?", "No. You pay ad spend directly to Google from your own account. Our fees cover strategy, campaign creation and management."),
-       ("When will I see results?", "Ads show from day one. The first weeks are for learning what works; from there we optimise to lower your cost per customer.")])),
+       ("When will I see results?", "Ads can start showing soon after launch. The first weeks are for learning what works; from there we optimise to lower your cost per customer.")])),
 
 dict(parent="/marketing-digital/", path="/marketing-digital/publicidad-en-redes-sociales/", alt="/en/digital-marketing/social-media-advertising/",
  es=dict(
