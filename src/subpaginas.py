@@ -5,9 +5,9 @@ SUBS = [
 # ------------------------------------------------------------------ MARKETING
 dict(parent="/marketing-digital/", path="/marketing-digital/google-ads/", alt="/en/digital-marketing/google-ads/",
  es=dict(
-  title="Agencia de Google Ads para pymes: campañas SEM | Trazzo",
-  desc="Gestión de campañas de Google Ads para pymes: búsqueda, Display, YouTube y Shopping. Estrategia, anuncios, pujas y optimización con informes claros.",
-  eyebrow="Google Ads (SEM)", h1="Campañas de Google Ads para pymes",
+  title="Agencia de Google Ads para empresas: campañas SEM | Trazzo",
+  desc="Gestión de campañas de Google Ads para empresas: búsqueda, Display, YouTube y Shopping. Estrategia, anuncios, pujas y optimización con informes claros.",
+  eyebrow="Google Ads (SEM)", h1="Campañas de Google Ads para empresas",
   lead="Aparece en Google justo cuando tu cliente busca lo que vendes. Creamos y gestionamos campañas de Google Ads pensadas para conseguir contactos y ventas al menor coste posible.",
   chips=["Red de búsqueda", "Display", "YouTube", "Shopping", "Remarketing", "Informes"],
   inc_t="Qué incluye la gestión de Google Ads",
@@ -18,9 +18,9 @@ dict(parent="/marketing-digital/", path="/marketing-digital/google-ads/", alt="/
        ("¿La inversión en anuncios va incluida?", "No. La inversión la pagas directamente a Google desde tu propia cuenta. Nuestros honorarios cubren la estrategia, la creación y la gestión de las campañas."),
        ("¿Cuándo se ven resultados?", "Los anuncios se muestran desde el primer día. Las primeras semanas sirven para aprender qué funciona; a partir de ahí optimizamos para bajar el coste por cliente.")]),
  en=dict(
-  title="Google Ads agency for small businesses: PPC campaigns | Trazzo",
-  desc="Google Ads management for small businesses: Search, Display, YouTube and Shopping. Strategy, ads, bidding and optimisation with clear reports.",
-  eyebrow="Google Ads (PPC)", h1="Google Ads campaigns for small businesses",
+  title="Google Ads agency for businesses: PPC campaigns | Trazzo",
+  desc="Google Ads management for businesses: Search, Display, YouTube and Shopping. Strategy, ads, bidding and optimisation with clear reports.",
+  eyebrow="Google Ads (PPC)", h1="Google Ads campaigns for businesses",
   lead="Show up on Google exactly when customers search for what you sell. We build and manage Google Ads campaigns designed to win leads and sales at the lowest possible cost.",
   chips=["Search", "Display", "YouTube", "Shopping", "Remarketing", "Reporting"],
   inc_t="What Google Ads management includes",
@@ -34,7 +34,7 @@ dict(parent="/marketing-digital/", path="/marketing-digital/google-ads/", alt="/
 dict(parent="/marketing-digital/", path="/marketing-digital/publicidad-en-redes-sociales/", alt="/en/digital-marketing/social-media-advertising/",
  es=dict(
   title="Publicidad en redes sociales: Meta Ads y TikTok Ads | Trazzo",
-  desc="Campañas de publicidad en Instagram, Facebook y TikTok para pymes: públicos, creatividades, pruebas A/B y remarketing, con resultados medibles.",
+  desc="Campañas de publicidad en Instagram, Facebook y TikTok para empresas: públicos, creatividades, pruebas A/B y remarketing, con resultados medibles.",
   eyebrow="Publicidad en redes", h1="Publicidad en Instagram, Facebook y TikTok",
   lead="Llega a las personas que encajan con tu cliente ideal, aunque todavía no te conozcan. Diseñamos y gestionamos campañas en Meta Ads y TikTok Ads con creatividades propias y objetivos medibles.",
   chips=["Meta Ads", "Instagram", "Facebook", "TikTok Ads", "Remarketing", "Pruebas A/B"],
@@ -47,7 +47,7 @@ dict(parent="/marketing-digital/", path="/marketing-digital/publicidad-en-redes-
        ("¿La inversión está incluida?", "No. La inversión en anuncios la pagas directamente a Meta o TikTok desde tu cuenta; nuestros honorarios cubren la estrategia, el diseño y la gestión.")]),
  en=dict(
   title="Social media advertising: Meta Ads and TikTok Ads | Trazzo",
-  desc="Instagram, Facebook and TikTok ad campaigns for small businesses: audiences, creatives, A/B tests and remarketing, with measurable results.",
+  desc="Instagram, Facebook and TikTok ad campaigns for businesses: audiences, creatives, A/B tests and remarketing, with measurable results.",
   eyebrow="Paid social", h1="Advertising on Instagram, Facebook and TikTok",
   lead="Reach people who match your ideal customer, even if they don't know you yet. We design and manage Meta Ads and TikTok Ads campaigns with in-house creatives and measurable goals.",
   chips=["Meta Ads", "Instagram", "Facebook", "TikTok Ads", "Remarketing", "A/B tests"],
@@ -89,9 +89,9 @@ dict(parent="/marketing-digital/", path="/marketing-digital/linkedin-ads/", alt=
 
 dict(parent="/marketing-digital/", path="/marketing-digital/seo-para-pymes/", alt="/en/digital-marketing/seo-for-small-businesses/",
  es=dict(
-  title="SEO para pymes: posicionamiento web en Google | Trazzo",
-  desc="Posicionamiento SEO para pymes: estudio de palabras clave, SEO técnico y on-page, contenidos y SEO local para que tus clientes te encuentren en Google.",
-  eyebrow="SEO", h1="SEO para pymes: que te encuentren en Google",
+  title="SEO para empresas: posicionamiento web en Google | Trazzo",
+  desc="Posicionamiento SEO para empresas: estudio de palabras clave, SEO técnico y on-page, contenidos y SEO local para que tus clientes te encuentren en Google.",
+  eyebrow="SEO", h1="SEO para empresas: que te encuentren en Google",
   lead="El SEO hace que tu web aparezca en los resultados de Google sin pagar por cada clic. Es una inversión a medio plazo que sigue trayendo clientes durante años.",
   chips=["Palabras clave", "SEO técnico", "SEO on-page", "Contenidos", "SEO local", "Search Console"],
   inc_t="Qué incluye",
@@ -102,9 +102,9 @@ dict(parent="/marketing-digital/", path="/marketing-digital/seo-para-pymes/", al
        ("¿Hacéis SEO técnico?", "Sí, trabajamos la parte técnica habitual y, en proyectos complejos, contamos con especialistas en SEO técnico."),
        ("¿Necesito un blog?", "No siempre, pero ayuda mucho. Los artículos responden a las preguntas de tus clientes y atraen visitas que después llegan a tus páginas de servicio.")]),
  en=dict(
-  title="SEO for small businesses: rank on Google | Trazzo",
-  desc="SEO for small businesses: keyword research, technical and on-page SEO, content and local SEO so your customers can find you on Google.",
-  eyebrow="SEO", h1="SEO for small businesses: get found on Google",
+  title="SEO for businesses: rank on Google | Trazzo",
+  desc="SEO for businesses: keyword research, technical and on-page SEO, content and local SEO so your customers can find you on Google.",
+  eyebrow="SEO", h1="SEO for businesses: get found on Google",
   lead="SEO gets your website into Google's results without paying for every click. It's a medium-term investment that keeps bringing customers for years.",
   chips=["Keywords", "Technical SEO", "On-page SEO", "Content", "Local SEO", "Search Console"],
   inc_t="What's included",
@@ -118,7 +118,7 @@ dict(parent="/marketing-digital/", path="/marketing-digital/seo-para-pymes/", al
 dict(parent="/marketing-digital/", path="/marketing-digital/gestion-de-redes-sociales/", alt="/en/digital-marketing/social-media-management/",
  es=dict(
   title="Gestión de redes sociales para empresas | Trazzo",
-  desc="Gestión de redes sociales para pymes: estrategia, calendario de contenidos, diseño de publicaciones, reels y stories, publicación y gestión de la comunidad.",
+  desc="Gestión de redes sociales para empresas: estrategia, calendario de contenidos, diseño de publicaciones, reels y stories, publicación y gestión de la comunidad.",
   eyebrow="Redes sociales", h1="Gestión de redes sociales para empresas",
   lead="Redes con estrategia, con tu identidad de marca y con constancia. Nos encargamos de planificar, diseñar, publicar y medir, o te preparamos todo para que lo publique tu equipo.",
   chips=["Instagram", "LinkedIn", "TikTok", "Facebook", "Calendario", "Comunidad"],
@@ -131,7 +131,7 @@ dict(parent="/marketing-digital/", path="/marketing-digital/gestion-de-redes-soc
        ("¿Respondéis a los comentarios?", "Sí, en la gestión completa respondemos a comentarios y mensajes siguiendo una guía que acordamos contigo.")]),
  en=dict(
   title="Social media management for businesses | Trazzo",
-  desc="Social media management for small businesses: strategy, content calendar, post, reel and story design, publishing and community management.",
+  desc="Social media management for businesses: strategy, content calendar, post, reel and story design, publishing and community management.",
   eyebrow="Social media", h1="Social media management for businesses",
   lead="Social media with a strategy, in your brand identity and with consistency. We plan, design, publish and measure, or prepare everything so your team can post.",
   chips=["Instagram", "LinkedIn", "TikTok", "Facebook", "Calendar", "Community"],
@@ -145,8 +145,8 @@ dict(parent="/marketing-digital/", path="/marketing-digital/gestion-de-redes-soc
 
 dict(parent="/marketing-digital/", path="/marketing-digital/email-marketing/", alt="/en/digital-marketing/email-marketing/",
  es=dict(
-  title="Email marketing y automatización para pymes | Trazzo",
-  desc="Email marketing para pymes: newsletters, campañas y secuencias automáticas para captar, convertir y fidelizar clientes, conectadas con tu CRM.",
+  title="Email marketing y automatización para empresas | Trazzo",
+  desc="Email marketing para empresas: newsletters, campañas y secuencias automáticas para captar, convertir y fidelizar clientes, conectadas con tu CRM.",
   eyebrow="Email marketing", h1="Email marketing que vende y fideliza",
   lead="El email sigue siendo uno de los canales más rentables: llega a personas que ya te conocen. Diseñamos newsletters, campañas y automatizaciones que trabajan solas.",
   chips=["Newsletters", "Automatizaciones", "Bienvenida", "Carritos abandonados", "Segmentación", "CRM"],
@@ -158,8 +158,8 @@ dict(parent="/marketing-digital/", path="/marketing-digital/email-marketing/", a
        ("¿Puedo enviar emails a cualquier contacto?", "Solo a quien haya dado su consentimiento o sea cliente, según el RGPD y la normativa de comunicaciones comerciales. Te ayudamos a hacerlo bien."),
        ("¿Cada cuánto conviene enviar?", "Depende de lo que tengas que contar. Es mejor un envío útil al mes que cuatro sin contenido.")]),
  en=dict(
-  title="Email marketing and automation for small businesses | Trazzo",
-  desc="Email marketing for small businesses: newsletters, campaigns and automated sequences to attract, convert and retain customers, connected to your CRM.",
+  title="Email marketing and automation for businesses | Trazzo",
+  desc="Email marketing for businesses: newsletters, campaigns and automated sequences to attract, convert and retain customers, connected to your CRM.",
   eyebrow="Email marketing", h1="Email marketing that sells and retains",
   lead="Email is still one of the most profitable channels: it reaches people who already know you. We design newsletters, campaigns and automations that work on their own.",
   chips=["Newsletters", "Automations", "Welcome series", "Abandoned carts", "Segmentation", "CRM"],
@@ -175,7 +175,7 @@ dict(parent="/marketing-digital/", path="/marketing-digital/email-marketing/", a
 dict(parent="/branding/", path="/branding/rebranding/", alt="/en/branding/rebranding/",
  es=dict(
   title="Rebranding para empresas: renueva tu marca | Trazzo",
-  desc="Rebranding para pymes: renovamos tu marca conservando lo que tus clientes reconocen. Análisis, nuevo concepto, identidad visual y plan de lanzamiento.",
+  desc="Rebranding para empresas: renovamos tu marca conservando lo que tus clientes reconocen. Análisis, nuevo concepto, identidad visual y plan de lanzamiento.",
   eyebrow="Rebranding", h1="Rebranding: renueva tu marca sin perder lo que funciona",
   lead="Tu empresa ha cambiado, pero tu imagen no. Renovamos tu marca para que refleje lo que eres hoy, conservando lo que tus clientes ya reconocen.",
   chips=["Auditoría de marca", "Nuevo posicionamiento", "Rediseño de logotipo", "Identidad visual", "Manual de marca", "Plan de lanzamiento"],
@@ -188,7 +188,7 @@ dict(parent="/branding/", path="/branding/rebranding/", alt="/en/branding/rebran
        ("¿Cuánto tarda?", "Depende del alcance, pero suele llevar varias semanas entre análisis, diseño y aplicación. Te damos un calendario por fases en la propuesta.")]),
  en=dict(
   title="Rebranding for businesses: refresh your brand | Trazzo",
-  desc="Rebranding for small businesses: we refresh your brand while keeping what customers recognise. Research, new concept, visual identity and launch plan.",
+  desc="Rebranding for businesses: we refresh your brand while keeping what customers recognise. Research, new concept, visual identity and launch plan.",
   eyebrow="Rebranding", h1="Rebranding: refresh your brand without losing what works",
   lead="Your business has changed, but your image hasn't. We refresh your brand so it reflects who you are today, keeping what your customers already recognise.",
   chips=["Brand audit", "New positioning", "Logo redesign", "Visual identity", "Brand guidelines", "Launch plan"],
@@ -203,7 +203,7 @@ dict(parent="/branding/", path="/branding/rebranding/", alt="/en/branding/rebran
 dict(parent="/branding/", path="/branding/diseno-de-logotipo/", alt="/en/branding/logo-design/",
  es=dict(
   title="Diseño de logotipo profesional para empresas | Trazzo",
-  desc="Diseño de logotipo profesional para pymes y negocios nuevos: análisis, propuestas, versiones y archivos en todos los formatos, listos para usar.",
+  desc="Diseño de logotipo profesional para empresas y negocios nuevos: análisis, propuestas, versiones y archivos en todos los formatos, listos para usar.",
   eyebrow="Diseño de logotipo", h1="Diseño de logotipo profesional para tu empresa",
   lead="Tu logotipo es lo primero que ve tu cliente. Diseñamos logotipos con un concepto detrás, que funcionan igual de bien en una tarjeta, en una fachada o en el icono de una app.",
   chips=["Concepto", "Propuestas", "Versiones", "Paleta", "Tipografía", "Todos los formatos"],
@@ -216,7 +216,7 @@ dict(parent="/branding/", path="/branding/diseno-de-logotipo/", alt="/en/brandin
        ("¿Puedo registrar el logotipo como marca?", "Sí, y es recomendable. Te entregamos los archivos que necesitas para el registro en la oficina de marcas.")]),
  en=dict(
   title="Professional logo design for businesses | Trazzo",
-  desc="Professional logo design for small businesses and start-ups: research, concepts, versions and files in every format, ready to use.",
+  desc="Professional logo design for businesses and start-ups: research, concepts, versions and files in every format, ready to use.",
   eyebrow="Logo design", h1="Professional logo design for your business",
   lead="Your logo is the first thing customers see. We design logos with a concept behind them that work just as well on a business card, a shopfront or an app icon.",
   chips=["Concept", "Proposals", "Versions", "Palette", "Typography", "Every format"],

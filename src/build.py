@@ -59,7 +59,7 @@ UI = {
             cta_nav="Hablemos", contact="/contacto/", cta_hero="Pedir propuesta", includes="Qué incluye",
             band_h="¿Tienes un proyecto en mente? Hablemos.", band_p="Cuéntanos qué necesitas y te respondemos en 48 horas con los siguientes pasos.",
             band_btn="Cuéntanos tu proyecto",
-            foot_p="Agencia de diseño y marketing.<br>Diseño con intención y marketing con resultados.<br>Trabajamos en remoto con empresas de cualquier país.",
+            foot_p="Agencia de diseño y marketing.<br>Diseño con intención y marketing con resultados.",
             foot_svc="Servicios", foot_links=[("/branding/", "Diseño de marca"), ("/diseno-grafico/", "Diseño gráfico"), ("/marketing-digital/", "Marketing digital"), ("/estudios-de-mercado/", "Estudios de mercado"), ("/ia-y-automatizacion/", "IA y automatización"), ("/academia/", "Academia")],
             foot_more=[("/agencia/", "La agencia"), ("/blog/", "Blog"), ("/contacto/", "Contacto"), ("/aviso-legal/", "Aviso legal y privacidad")],
             switch="EN", switch_label="Read in English", faq="Dudas",
@@ -70,14 +70,14 @@ UI = {
                    ("Trabajamos por fases", "Ves avances en cada fase y das tu opinión antes de seguir."),
                    ("Entregamos y explicamos", "Archivos finales listos para usar y una guía para que tu equipo los aplique.")],
             cli_eyebrow="Clientes", cli_title="Han confiado en nosotros", cli_lead="Empresas con las que hemos trabajado en marca, diseño, marketing y estudios de mercado.",
-            org_desc="Agencia de branding, diseño gráfico, marketing digital, estudios de mercado y automatización con IA. Trabajamos en remoto.",
+            org_desc="Agencia de branding, diseño gráfico, marketing digital, estudios de mercado y automatización con IA.",
             slogan="Diseño con intención y marketing con resultados",
             offers=["Diseño de identidad de marca", "Diseño gráfico", "Marketing digital", "Estudios de mercado", "Automatización con IA"] + ([] if HIDDEN else ["Cursos de IA"])),
  "en": dict(html="en", locale="en_GB", skip="Skip to content", menu="Menu", home="Trazzo, home", crumbs="Breadcrumb",
             cta_nav="Let's talk", contact="/en/contact/", cta_hero="Request a proposal", includes="What's included",
             band_h="Got a project in mind? Let's talk.", band_p="Tell us what you need and we'll get back to you within 48 hours with the next steps.",
             band_btn="Tell us about your project",
-            foot_p="Design and marketing agency.<br>Design with intent, marketing with results.<br>We work remotely with businesses anywhere.",
+            foot_p="Design and marketing agency.<br>Design with intent, marketing with results.",
             foot_svc="Services", foot_links=[("/en/branding/", "Brand design"), ("/en/graphic-design/", "Graphic design"), ("/en/digital-marketing/", "Digital marketing"), ("/en/market-research/", "Market research"), ("/en/ai-automation/", "AI and automation"), ("/en/academy/", "Academy")],
             foot_more=[("/en/agency/", "The agency"), ("/en/blog/", "Blog"), ("/en/contact/", "Contact"), ("/en/legal-notice/", "Legal notice and privacy")],
             switch="ES", switch_label="Leer en español", faq="FAQ",
@@ -88,7 +88,7 @@ UI = {
                    ("We work in phases", "You see progress at every stage and give feedback before we move on."),
                    ("We deliver and explain", "Final files ready to use and a guide so your team can apply them.")],
             cli_eyebrow="Clients", cli_title="They trusted us", cli_lead="Businesses we have worked with on branding, design, marketing and market research.",
-            org_desc="Branding, graphic design, digital marketing, market research and AI automation agency. We work remotely.",
+            org_desc="Branding, graphic design, digital marketing, market research and AI automation agency.",
             slogan="Design with intent, marketing with results",
             offers=["Brand identity design", "Graphic design", "Digital marketing", "Market research", "AI automation"] + ([] if HIDDEN else ["AI courses"])),
 }
@@ -111,7 +111,6 @@ def org(lang):
             "name": "Trazzo", "url": BASE + ("/en/" if lang == "en" else "/"), "email": MAIL, "logo": BASE + "/img/trazzo-logo.png",
             "image": BASE + "/img/og-trazzo.png", "slogan": u["slogan"], "description": u["org_desc"],
             "alternateName": ["Agencia Trazzo", "Trazzo Agencia de diseño y marketing"],
-            "knowsLanguage": ["es", "en"],
             **({"sameAs": PERFILES} if PERFILES else {}),
             "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": n}} for n in u["offers"]]}
 
@@ -316,13 +315,13 @@ marquee_items = "".join(f"<span>{t}</span>" for t in ["Branding", "Identidad vis
 
 # ---------- Inicio
 add("/", "Trazzo · Branding, marketing e IA",
-    "Trazzo es una agencia de diseño de marca, marketing digital, estudios de mercado y automatización con IA. Trabajamos en remoto, con proyectos a medida.",
+    "Trazzo es una agencia de diseño de marca, marketing digital, estudios de mercado y automatización con IA. Proyectos a medida, con un plan claro.",
     f"""<section class="hero"><div class="wrap grid">
 <div><p class="eyebrow">Agencia de diseño y marketing</p>
-<h1>Marcas con intención para pymes que quieren {hl('crecer')}</h1>
+<h1>Marcas con intención para empresas que quieren {hl('crecer')}</h1>
 <p class="lead">En Trazzo creamos marcas, piezas gráficas y estrategias de marketing que tienen un porqué. Primero entendemos tu mercado; después lo convertimos en una imagen y un plan que funcionan.</p>
 <div class="actions"><a class="btn coral" href="/contacto/">Cuéntanos tu proyecto</a><a class="btn ghost" href="#servicios">Ver servicios</a></div>
-<p class="note">Para pymes, negocios que se lanzan y marcas en crecimiento. Trabajamos en remoto.</p></div>
+<p class="note">Para empresas que empiezan, que crecen o que quieren renovarse.</p></div>
 {HERO_ART}
 </div></section>
 <div class="marquee" aria-hidden="true"><div class="track">{marquee_items}{marquee_items}</div></div>
@@ -351,9 +350,9 @@ f_items = [
     ("¿Qué archivos recibo al final?", "El logotipo en todos los formatos (vectorial, PNG, versiones en color, blanco y negro), la paleta con sus códigos, las tipografías y el manual de marca en PDF."),
 ]
 fh, fs = faq(f_items)
-add("/branding/", "Diseño de identidad de marca para pymes | Trazzo",
-    "Diseño de logotipo, identidad visual y manual de marca para pymes. Analizamos tu mercado antes de diseñar y trabajamos con un plan aprobado.",
-    page_hero("Diseño de marca", "Diseño de identidad de marca para pymes",
+add("/branding/", "Diseño de identidad de marca para empresas | Trazzo",
+    "Diseño de logotipo, identidad visual y manual de marca para empresas. Analizamos tu mercado antes de diseñar y trabajamos con un plan aprobado.",
+    page_hero("Diseño de marca", "Diseño de identidad de marca para empresas",
               "Una marca no es solo un logotipo: es cómo te reconocen, qué transmites y cómo lo aplica tu equipo cada día. Diseñamos identidades coherentes, basadas en tu mercado y fáciles de usar.",
               ["Análisis de mercado", "Concepto y posicionamiento", "Logotipo y versiones", "Paleta y tipografías", "Tono de comunicación", "Manual de marca"])
     + f"""<section><div class="wrap two">
@@ -376,8 +375,8 @@ f_items = [
     ("¿Diseñáis plantillas que pueda editar yo?", "Sí. Preparamos plantillas editables para redes, presentaciones o documentos, para que tu equipo cree contenido nuevo sin perder la imagen."),
 ]
 fh, fs = faq(f_items)
-add("/diseno-grafico/", "Diseño gráfico para pymes: packaging, papelería y redes | Trazzo",
-    "Diseño gráfico para pymes: papelería, packaging, presentaciones, catálogos y plantillas para redes, coherentes con tu marca y listos para imprenta.",
+add("/diseno-grafico/", "Diseño gráfico para empresas: packaging, papelería y redes | Trazzo",
+    "Diseño gráfico para empresas: papelería, packaging, presentaciones, catálogos y plantillas para redes, coherentes con tu marca y listos para imprenta.",
     page_hero("Diseño gráfico", "Diseño gráfico que cuida cada detalle",
               "Cada pieza que ve tu cliente habla de tu marca. Diseñamos materiales coherentes, claros y preparados para imprimir o publicar.",
               ["Papelería", "Packaging y etiquetas", "Presentaciones", "Catálogos y folletos", "Cartelería", "Plantillas para redes"])
@@ -419,9 +418,9 @@ MK_SERVICES = [
  ("Campañas de lanzamiento", "Planificación de lanzamientos de producto, servicio o marca combinando todos los canales."),
 ]
 mk_cards = "".join(f'<div class="card reveal"><h3>{t}</h3><p>{d}</p></div>' for t, d in MK_SERVICES)
-add("/marketing-digital/", "Marketing digital para pymes: SEO, SEM, redes y publicidad | Trazzo",
-    "Marketing digital para pymes: estrategia, SEO, SEM y Google Ads, publicidad en redes, gestión de redes, email marketing y analítica. Con objetivos medibles.",
-    page_hero("Marketing digital", "Marketing digital para pymes, con un plan y con datos",
+add("/marketing-digital/", "Marketing digital para empresas: SEO, SEM, redes y publicidad | Trazzo",
+    "Marketing digital para empresas: estrategia, SEO, SEM y Google Ads, publicidad en redes, gestión de redes, email marketing y analítica. Con objetivos medibles.",
+    page_hero("Marketing digital", "Marketing digital para empresas, con un plan y con datos",
               "Publicar sin estrategia cansa y no vende. Te ayudamos a decidir a quién hablar, en qué canales y con qué mensajes, a invertir bien en publicidad y a medir si funciona.",
               ["Estrategia", "SEO", "SEM y Google Ads", "Meta Ads", "LinkedIn y TikTok Ads", "Redes sociales", "Email marketing", "Analítica"])
     + f"""<section><div class="wrap">
@@ -457,8 +456,8 @@ f_items = [
     ("¿Qué es el mystery shopping?", "Es contactar con la competencia como lo haría un cliente real, para conocer su precio, su atención y su proceso de venta. Se hace con un guion igual para todos y se registran los resultados."),
 ]
 fh, fs = faq(f_items)
-add("/estudios-de-mercado/", "Estudios de mercado a medida para pymes | Trazzo",
-    "Estudios de mercado para pymes: competencia, precios, demanda, ubicación y mystery shopping. Metodología aprobada antes de empezar y cada dato con su fuente.",
+add("/estudios-de-mercado/", "Estudios de mercado a medida para empresas | Trazzo",
+    "Estudios de mercado para empresas: competencia, precios, demanda, ubicación y mystery shopping. Metodología aprobada antes de empezar y cada dato con su fuente.",
     page_hero("Estudios de mercado", "Estudios de mercado para decidir antes de invertir",
               "Antes de abrir un local, lanzar un producto o cambiar tus precios, conviene saber qué hay ahí fuera. Preparamos estudios con datos comprobables, pensados para una decisión concreta.",
               ["Competencia", "Precios", "Demanda y tendencias", "Ubicación", "Mystery shopping", "Benchmark de marca"])
@@ -606,7 +605,7 @@ add("/academia/", "Academia Trazzo: cursos de IA para marketing y empresas",
 <div class="pillar reveal">{IA_ICON}<h3>Vídeos cortos</h3><p>Lecciones breves que van al grano, para verlas cuando quieras.</p></div>
 <div class="pillar reveal">{ICONS['plan']}<h3>Guía en PDF</h3><p>El proceso completo por escrito, para tenerlo a mano mientras lo aplicas.</p></div>
 <div class="pillar reveal">{ICONS['entrega']}<h3>Plantillas e instrucciones</h3><p>Instrucciones para la IA, hojas de cálculo y plantillas listas para copiar.</p></div>
-<div class="pillar reveal">{ICONS['analisis']}<h3>Casos prácticos</h3><p>Ejemplos aplicados a pequeñas empresas, para que lo pongas en marcha el mismo día.</p></div>
+<div class="pillar reveal">{ICONS['analisis']}<h3>Casos prácticos</h3><p>Ejemplos aplicados a empresas, para que lo pongas en marcha el mismo día.</p></div>
 </div></div></section>
 <section class="cream"><div class="wrap two">
 <div><p class="eyebrow">Lista de espera</p><h2>Sé de los primeros en saberlo</h2>
@@ -620,15 +619,14 @@ add("/academia/", "Academia Trazzo: cursos de IA para marketing y empresas",
 
 # ---------- La agencia
 add("/agencia/", "La agencia: quiénes somos y cómo trabajamos | Trazzo",
-    "Trazzo es una agencia de branding y marketing para pymes que une diseño y análisis del mercado. Trabajamos en remoto.",
+    "Trazzo es una agencia de branding, marketing e IA que une diseño y análisis del mercado. Conoce cómo trabajamos.",
     page_hero("La agencia", "Diseño y análisis, en la misma agencia",
               "Trazzo nació para unir dos cosas que suelen ir por separado: el diseño y el análisis del mercado. Nos gusta que una marca sea bonita, pero sobre todo que funcione.",
               ["Diseño de marca", "Diseño gráfico", "Marketing digital", "Estudios de mercado"], cta="Cuéntanos tu proyecto")
     + """<section><div class="wrap two">
 <div class="reveal"><p class="eyebrow">Cómo somos</p><h2>Un equipo cercano, con un método claro</h2></div>
-<div class="reveal"><p class="lead">Trabajamos con pymes y negocios que se lanzan, que están creciendo o que quieren renovar su imagen. Escuchamos, analizamos tu mercado, te proponemos un plan por escrito y, cuando lo apruebas, nos ponemos manos a la obra.</p>
-<p>Cada proyecto tiene una dirección creativa que es tu persona de referencia de principio a fin. Según lo que necesites, coordina a especialistas en SEO, desarrollo web o producción.</p>
-<p>Trabajamos en remoto, por videollamada y correo, en español y en inglés.</p></div>
+<div class="reveal"><p class="lead">Trabajamos con empresas que se lanzan, que están creciendo o que quieren renovar su imagen. Escuchamos, analizamos tu mercado, te proponemos un plan por escrito y, cuando lo apruebas, nos ponemos manos a la obra.</p>
+<p>Cada proyecto tiene una dirección creativa que es tu persona de referencia de principio a fin. Según lo que necesites, coordina a especialistas en SEO, desarrollo web o producción.</p></div>
 </div></section>
 <section class="dark"><div class="wrap">
 <div class="sec-head"><div><p class="eyebrow">Valores</p><h2>Lo que nos importa en cada proyecto</h2></div></div>
@@ -650,8 +648,7 @@ add("/contacto/", "Contacto: pide tu propuesta | Trazzo",
 <ul class="list"><li>Qué hace tu empresa y a quién vende.</li><li>Qué necesitas: marca, diseño, marketing o un estudio.</li><li>Para cuándo lo necesitas.</li><li>Si ya tienes marca, web o datos de partida.</li></ul></div>
 <div class="card" style="color:#111"><h2 style="font-size:clamp(28px,3vw,40px)">Escríbenos</h2>
 <p>Correo electrónico:</p><p class="mail" id="mail" style="font-size:20px">{MAIL}</p>
-<p><a class="btn coral" id="mail-btn" href="#mail">Escribir un correo</a></p>
-<p class="meta">Trabajamos en remoto, en español y en inglés. Las reuniones son por videollamada.</p></div>
+<p><a class="btn coral" id="mail-btn" href="#mail">Escribir un correo</a></p></div>
 </div></section>
 <script>{{const m=document.getElementById('mail').textContent.trim();document.getElementById('mail-btn').href='mail'+'to:'+m+'?subject=Proyecto%20para%20Trazzo'}}</script>
 """, crumbs=[("Inicio", "/"), ("Contacto", "/contacto/")], priority="0.7")
@@ -759,7 +756,7 @@ POSTS = [
 <h2>Cuidado con los datos</h2>
 <p>Si conectas herramientas de IA a tus cuentas o a datos de clientes, comprueba qué información compartes, usa accesos oficiales y nunca contraseñas, y revisa que cumples el RGPD.</p>
 <p>Si prefieres que lo montemos por ti, mira nuestra página de <a href="/ia-y-automatizacion/">IA y automatización</a> o la de <a href="/marketing-digital/gestion-de-redes-sociales/">gestión de redes sociales</a>, o <a href="/contacto/">escríbenos</a>.</p>"""),
- dict(slug="seo-o-google-ads", title="SEO o Google Ads: qué le conviene a tu pyme",
+ dict(slug="seo-o-google-ads", title="SEO o Google Ads: qué le conviene a tu empresa",
   desc="Diferencias entre SEO y Google Ads: coste, plazos y resultados. Cuándo conviene cada uno y cómo combinarlos para conseguir clientes desde Google.",
   intro="Las dos formas de aparecer en Google son el SEO, que posiciona tu web en los resultados gratuitos, y Google Ads, que te muestra en los anuncios. No compiten entre sí: resuelven necesidades distintas. Te explicamos cómo elegir.",
   body="""<h2>La diferencia en una frase</h2>
@@ -780,15 +777,15 @@ POSTS = [
 <ul><li>Quieres reducir lo que dependes de la publicidad a medio plazo.</li>
 <li>Tus clientes buscan información antes de comprar y puedes responder a sus preguntas con contenidos.</li>
 <li>Tu negocio tiene una visión de largo plazo y puedes esperar unos meses.</li></ul>
-<p>Más información en nuestra página de <a href="/marketing-digital/seo-para-pymes/">SEO para pymes</a>.</p>
+<p>Más información en nuestra página de <a href="/marketing-digital/seo-para-pymes/">SEO para empresas</a>.</p>
 <h2>La mejor opción suele ser combinarlos</h2>
-<p>Para la mayoría de pymes, la estrategia más sensata es empezar con <b>Google Ads</b> para conseguir clientes desde el principio y, a la vez, trabajar el <b>SEO</b>. Los anuncios además te dicen qué búsquedas convierten mejor, y esas son las que conviene posicionar de forma orgánica. Con el tiempo, a medida que el SEO funciona, puedes reducir la inversión en anuncios.</p>
+<p>Para la mayoría de empresas, la estrategia más sensata es empezar con <b>Google Ads</b> para conseguir clientes desde el principio y, a la vez, trabajar el <b>SEO</b>. Los anuncios además te dicen qué búsquedas convierten mejor, y esas son las que conviene posicionar de forma orgánica. Con el tiempo, a medida que el SEO funciona, puedes reducir la inversión en anuncios.</p>
 <h2>Antes de invertir en cualquiera de los dos</h2>
 <ul><li><b>Mide:</b> configura Google Analytics 4 y Search Console para saber de dónde llegan tus clientes.</li>
 <li><b>Revisa tu web:</b> si la página no convence, ni el SEO ni los anuncios darán resultado.</li>
 <li><b>Define tu objetivo:</b> llamadas, formularios o ventas. Sin un objetivo claro no se puede saber si funciona.</li></ul>
 <p>Si no sabes por dónde empezar, <a href="/contacto/">cuéntanos tu caso</a> y te proponemos un plan de <a href="/marketing-digital/">marketing digital</a> a tu medida.</p>"""),
- dict(slug="cuanto-cuesta-disenar-una-marca", title="Cuánto cuesta diseñar una marca para una pyme",
+ dict(slug="cuanto-cuesta-disenar-una-marca", title="Cuánto cuesta diseñar una marca para tu empresa",
   desc="Precios orientativos de un logotipo y de una identidad de marca completa en España, qué incluye cada opción y qué hace subir o bajar el presupuesto.",
   intro="Es una de las primeras preguntas de cualquier empresa que quiere renovar su imagen. La respuesta corta es «depende», pero hay rangos orientativos y factores claros que explican por qué dos presupuestos pueden ser tan distintos.",
   body="""<h2>Rangos orientativos de precio</h2>
@@ -845,7 +842,7 @@ POSTS = [
 <h2>¿Cuándo lo necesitas?</h2>
 <ul><li>Cuando más de una persona crea contenido con tu marca.</li><li>Cuando trabajas con proveedores externos.</li><li>Cuando abres nuevas sedes o puntos de venta.</li><li>Después de un rediseño, para que el cambio se aplique bien.</li></ul>
 <h2>Manual básico o completo</h2>
-<p>Un negocio pequeño puede empezar con un manual básico: logotipo, colores, tipografías y unas pocas aplicaciones. Una empresa con varios equipos o sedes necesita un manual completo con todas las aplicaciones y plantillas.</p>
+<p>Un negocio que empieza puede tener suficiente con un manual básico: logotipo, colores, tipografías y unas pocas aplicaciones. Una empresa con varios equipos o sedes necesita un manual completo con todas las aplicaciones y plantillas.</p>
 <p>Si quieres uno para tu empresa, <a href="/branding/">mira cómo trabajamos el diseño de marca</a>.</p>"""),
  dict(slug="estudio-de-mercado-para-abrir-un-negocio", title="Estudio de mercado para abrir un negocio: qué datos mirar",
   desc="Los datos que conviene analizar antes de abrir un negocio o un nuevo local: población, renta, demanda, competencia y precios.",
@@ -877,8 +874,8 @@ for p in POSTS:
 <p class="lead">{p['intro']}</p>{p['body']}</div></div></section>""",
         schema=[art], crumbs=[("Inicio", "/"), ("Blog", "/blog/"), (p["title"], path)], kind="article", priority="0.6")
     cards += f'<div class="card reveal"><h3>{p["title"]}</h3><p>{p["desc"]}</p><a class="more" href="{path}">Leer</a></div>'
-add("/blog/", "Blog de marca, diseño y marketing para pymes | Trazzo",
-    "Guías prácticas sobre diseño de marca, manual de marca, marketing digital y estudios de mercado para pymes.",
+add("/blog/", "Blog de marca, diseño, marketing e IA | Trazzo",
+    "Guías prácticas sobre diseño de marca, marketing digital, estudios de mercado e inteligencia artificial para empresas.",
     page_hero("Blog", "Guías prácticas de marca y marketing",
               "Artículos para tomar mejores decisiones sobre tu marca, tu comunicación y tu mercado.",
               ["Branding", "Diseño", "Marketing", "Estudios de mercado"], cta="Cuéntanos tu proyecto")
@@ -902,13 +899,13 @@ marquee_en = "".join(f"<span>{t}</span>" for t in ["Branding", "Visual identity"
 
 # ---------- Home
 add("/en/", "Trazzo · Branding, marketing and AI",
-    "Trazzo is a brand design, digital marketing, market research and AI automation agency. Tailored projects, fully remote.",
+    "Trazzo is a brand design, digital marketing, market research and AI automation agency. Tailored projects with a clear plan.",
     f"""<section class="hero"><div class="wrap grid">
 <div><p class="eyebrow">Design and marketing agency</p>
 <h1>Brands with intent for businesses ready to {hl('grow')}</h1>
 <p class="lead">At Trazzo we create brands, graphic design and marketing strategies with a reason behind them. First we understand your market; then we turn it into an image and a plan that work.</p>
 <div class="actions"><a class="btn coral" href="/en/contact/">Tell us about your project</a><a class="btn ghost" href="#services">Our services</a></div>
-<p class="note">For small businesses, start-ups and growing brands. Fully remote.</p></div>
+<p class="note">For businesses starting out, growing or ready for a fresh look.</p></div>
 {HERO_ART}
 </div></section>
 <div class="marquee" aria-hidden="true"><div class="track">{marquee_en}{marquee_en}</div></div>
@@ -937,9 +934,9 @@ f_items = [
     ("Which files do I get at the end?", "Your logo in every format (vector, PNG, colour and black-and-white versions), the palette with its codes, the typefaces and the brand guidelines as a PDF."),
 ]
 fh, fs = faq(f_items)
-add("/en/branding/", "Brand identity design for small businesses | Trazzo",
-    "Logo design, visual identity and brand guidelines for small businesses. We research your market before designing and work to an approved plan.",
-    page_hero("Brand design", "Brand identity design for small businesses",
+add("/en/branding/", "Brand identity design for businesses | Trazzo",
+    "Logo design, visual identity and brand guidelines for businesses. We research your market before designing and work to an approved plan.",
+    page_hero("Brand design", "Brand identity design for businesses",
               "A brand is more than a logo: it's how people recognise you, what you stand for and how your team applies it every day. We design consistent identities, grounded in your market and easy to use.",
               ["Market research", "Concept and positioning", "Logo and versions", "Palette and typography", "Tone of voice", "Brand guidelines"])
     + f"""<section><div class="wrap two">
@@ -962,8 +959,8 @@ f_items = [
     ("Can you design templates I can edit myself?", "Yes. We prepare editable templates for social media, presentations or documents, so your team can create new content without losing the look."),
 ]
 fh, fs = faq(f_items)
-add("/en/graphic-design/", "Graphic design for small businesses | Trazzo",
-    "Graphic design for small businesses: stationery, packaging, presentations, catalogues and social media templates, consistent with your brand.",
+add("/en/graphic-design/", "Graphic design for businesses | Trazzo",
+    "Graphic design for businesses: stationery, packaging, presentations, catalogues and social media templates, consistent with your brand.",
     page_hero("Graphic design", "Graphic design that gets the details right",
               "Every piece your customers see speaks for your brand. We design clear, consistent materials ready for print or online.",
               ["Stationery", "Packaging and labels", "Presentations", "Catalogues and brochures", "Signage", "Social media templates"])
@@ -1005,9 +1002,9 @@ MK_SERVICES_EN = [
  ("Launch campaigns", "Planning product, service or brand launches across every channel."),
 ]
 mk_cards_en = "".join(f'<div class="card reveal"><h3>{t}</h3><p>{d}</p></div>' for t, d in MK_SERVICES_EN)
-add("/en/digital-marketing/", "Digital marketing for small businesses: SEO, SEM and ads | Trazzo",
-    "Digital marketing for small businesses: strategy, SEO, SEM and Google Ads, paid social, social media management, email marketing and analytics.",
-    page_hero("Digital marketing", "Digital marketing for small businesses, with a plan and with data",
+add("/en/digital-marketing/", "Digital marketing for businesses: SEO, SEM and ads | Trazzo",
+    "Digital marketing for businesses: strategy, SEO, SEM and Google Ads, paid social, social media management, email marketing and analytics.",
+    page_hero("Digital marketing", "Digital marketing for businesses, with a plan and with data",
               "Posting without a strategy is exhausting and doesn't sell. We help you decide who to talk to, on which channels and with which messages, invest wisely in advertising and measure whether it works.",
               ["Strategy", "SEO", "SEM and Google Ads", "Meta Ads", "LinkedIn and TikTok Ads", "Social media", "Email marketing", "Analytics"])
     + f"""<section><div class="wrap">
@@ -1043,8 +1040,8 @@ f_items = [
     ("What is mystery shopping?", "Contacting competitors the way a real customer would, to learn about their pricing, service and sales process. It follows the same script for everyone and the results are recorded."),
 ]
 fh, fs = faq(f_items)
-add("/en/market-research/", "Bespoke market research for small businesses | Trazzo",
-    "Market research for small businesses: competitors, pricing, demand, location and mystery shopping. Methodology approved before we start, every figure sourced.",
+add("/en/market-research/", "Bespoke market research for businesses | Trazzo",
+    "Market research for businesses: competitors, pricing, demand, location and mystery shopping. Methodology approved before we start, every figure sourced.",
     page_hero("Market research", "Market research to decide before you invest",
               "Before opening a new location, launching a product or changing your prices, it pays to know what's out there. We prepare studies with verifiable data, built around a specific decision.",
               ["Competitors", "Pricing", "Demand and trends", "Location", "Mystery shopping", "Brand benchmark"])
@@ -1168,7 +1165,7 @@ add("/en/academy/", "Trazzo Academy: AI courses for marketing and business",
 <div class="pillar reveal">{IA_ICON}<h3>Short videos</h3><p>Brief lessons that get to the point, to watch whenever you like.</p></div>
 <div class="pillar reveal">{ICONS['plan']}<h3>PDF guide</h3><p>The whole process in writing, to keep at hand while you apply it.</p></div>
 <div class="pillar reveal">{ICONS['entrega']}<h3>Templates and prompts</h3><p>AI prompts, spreadsheets and templates ready to copy.</p></div>
-<div class="pillar reveal">{ICONS['analisis']}<h3>Practical cases</h3><p>Examples for small businesses, so you can put it to work the same day.</p></div>
+<div class="pillar reveal">{ICONS['analisis']}<h3>Practical cases</h3><p>Examples for businesses, so you can put it to work the same day.</p></div>
 </div></div></section>
 <section class="cream"><div class="wrap two">
 <div><p class="eyebrow">Waiting list</p><h2>Be the first to know</h2>
@@ -1182,15 +1179,14 @@ add("/en/academy/", "Trazzo Academy: AI courses for marketing and business",
 
 # ---------- The agency
 add("/en/agency/", "The agency: who we are and how we work | Trazzo",
-    "Trazzo is a branding and marketing agency for small businesses that brings design and market research together. We work remotely.",
+    "Trazzo is a branding, marketing and AI agency that brings design and market research together. See how we work.",
     page_hero("The agency", "Design and research, in one agency",
               "Trazzo was created to bring together two things that usually live apart: design and market research. We like brands to look good, but above all to work.",
               ["Brand design", "Graphic design", "Digital marketing", "Market research"], cta="Tell us about your project")
     + """<section><div class="wrap two">
 <div class="reveal"><p class="eyebrow">Who we are</p><h2>A close-knit team with a clear method</h2></div>
-<div class="reveal"><p class="lead">We work with small businesses that are launching, growing or refreshing their image. We listen, research your market, send you a written plan and, once you approve it, get to work.</p>
-<p>Every project has a creative lead who is your point of contact from start to finish and, depending on what you need, coordinates specialists in SEO, web development or production.</p>
-<p>We work remotely, by video call and email, in Spanish and English.</p></div>
+<div class="reveal"><p class="lead">We work with businesses that are launching, growing or refreshing their image. We listen, research your market, send you a written plan and, once you approve it, get to work.</p>
+<p>Every project has a creative lead who is your point of contact from start to finish and, depending on what you need, coordinates specialists in SEO, web development or production.</p></div>
 </div></section>
 <section class="dark"><div class="wrap">
 <div class="sec-head"><div><p class="eyebrow">Values</p><h2>What matters to us on every project</h2></div></div>
@@ -1212,8 +1208,7 @@ add("/en/contact/", "Contact: request a proposal | Trazzo",
 <ul class="list"><li>What your business does and who it sells to.</li><li>What you need: branding, design, marketing or a study.</li><li>When you need it by.</li><li>Whether you already have a brand, website or data.</li></ul></div>
 <div class="card" style="color:#111"><h2 style="font-size:clamp(28px,3vw,40px)">Write to us</h2>
 <p>Email:</p><p class="mail" id="mail" style="font-size:20px">{MAIL}</p>
-<p><a class="btn coral" id="mail-btn" href="#mail">Send an email</a></p>
-<p class="meta">We work remotely, in Spanish and English. Meetings are held by video call.</p></div>
+<p><a class="btn coral" id="mail-btn" href="#mail">Send an email</a></p></div>
 </div></section>
 <script>{{const m=document.getElementById('mail').textContent.trim();document.getElementById('mail-btn').href='mail'+'to:'+m+'?subject=Project%20for%20Trazzo'}}</script>
 """, crumbs=[("Home", "/en/"), ("Contact", "/en/contact/")], priority="0.6")
@@ -1322,7 +1317,7 @@ POSTS_EN = [
 <h2>Be careful with data</h2>
 <p>If you connect AI tools to your accounts or customer data, check what information you share, use official access rather than passwords, and make sure you comply with the GDPR.</p>
 <p>If you'd rather we set it up for you, see our <a href="/en/ai-automation/">AI and automation</a> or <a href="/en/digital-marketing/social-media-management/">social media management</a> pages, or <a href="/en/contact/">write to us</a>.</p>"""),
- dict(slug="seo-or-google-ads", title="SEO or Google Ads: which is right for your small business?",
+ dict(slug="seo-or-google-ads", title="SEO or Google Ads: which is right for your business?",
   desc="SEO vs Google Ads: cost, timing and results. When each makes sense and how to combine them to win customers from Google.",
   intro="There are two ways to show up on Google: SEO, which ranks your website in the free results, and Google Ads, which shows you in the ads. They don't compete: they solve different needs. Here's how to choose.",
   body="""<h2>The difference in one sentence</h2>
@@ -1343,15 +1338,15 @@ POSTS_EN = [
 <ul><li>You want to depend less on advertising in the medium term.</li>
 <li>Your customers research before buying and you can answer their questions with content.</li>
 <li>Your business has a long-term view and can wait a few months.</li></ul>
-<p>Learn more on our <a href="/en/digital-marketing/seo-for-small-businesses/">SEO for small businesses</a> page.</p>
+<p>Learn more on our <a href="/en/digital-marketing/seo-for-small-businesses/">SEO for businesses</a> page.</p>
 <h2>The best option is usually to combine them</h2>
-<p>For most small businesses, the sensible strategy is to start with <b>Google Ads</b> to win customers from the start while working on <b>SEO</b> at the same time. Ads also show you which searches convert best, and those are the ones worth ranking for organically. Over time, as SEO kicks in, you can reduce ad spend.</p>
+<p>For most businesses, the sensible strategy is to start with <b>Google Ads</b> to win customers from the start while working on <b>SEO</b> at the same time. Ads also show you which searches convert best, and those are the ones worth ranking for organically. Over time, as SEO kicks in, you can reduce ad spend.</p>
 <h2>Before investing in either</h2>
 <ul><li><b>Measure:</b> set up Google Analytics 4 and Search Console to know where your customers come from.</li>
 <li><b>Review your website:</b> if the page doesn't convince, neither SEO nor ads will work.</li>
 <li><b>Define your goal:</b> calls, forms or sales. Without a clear goal you can't tell whether it's working.</li></ul>
 <p>If you're not sure where to start, <a href="/en/contact/">tell us about your business</a> and we'll suggest a <a href="/en/digital-marketing/">digital marketing</a> plan tailored to you.</p>"""),
- dict(slug="how-much-does-brand-design-cost", title="How much does brand design cost for a small business?",
+ dict(slug="how-much-does-brand-design-cost", title="How much does brand design cost for your business?",
   desc="Indicative prices for a logo and a full brand identity, what each option includes and what makes the budget go up or down.",
   intro="It's one of the first questions any business asks when refreshing its image. The short answer is “it depends”, but there are indicative ranges and clear factors that explain why two quotes can be so different.",
   body="""<h2>Indicative price ranges</h2>
@@ -1409,7 +1404,7 @@ POSTS_EN = [
 <h2>When do you need them?</h2>
 <ul><li>When more than one person creates content with your brand.</li><li>When you work with external suppliers.</li><li>When you open new locations or points of sale.</li><li>After a redesign, so the change is applied properly.</li></ul>
 <h2>Basic or complete</h2>
-<p>A small business can start with basic guidelines: logo, colours, typography and a few applications. A company with several teams or locations needs complete guidelines with every application and template.</p>
+<p>A business that is just starting out can begin with basic guidelines: logo, colours, typography and a few applications. A company with several teams or locations needs complete guidelines with every application and template.</p>
 <p>If you'd like guidelines for your business, <a href="/en/branding/">see how we approach brand design</a>.</p>"""),
  dict(slug="market-research-before-opening-a-business", title="Market research before opening a business: what to look at",
   desc="The data worth analysing before opening a business or a new location: population, income, demand, competition and pricing.",
@@ -1441,8 +1436,8 @@ for p in POSTS_EN:
 <p class="lead">{p['intro']}</p>{p['body']}</div></div></section>""",
         schema=[art], crumbs=[("Home", "/en/"), ("Blog", "/en/blog/"), (p["title"], path)], kind="article", priority="0.5")
     cards_en += f'<div class="card reveal"><h3>{p["title"]}</h3><p>{p["desc"]}</p><a class="more" href="{path}">Read</a></div>'
-add("/en/blog/", "Branding, design and marketing blog for small businesses | Trazzo",
-    "Practical guides on brand design, brand guidelines, digital marketing and market research for small businesses.",
+add("/en/blog/", "Branding, design, marketing and AI blog | Trazzo",
+    "Practical guides on brand design, digital marketing, market research and artificial intelligence for businesses.",
     page_hero("Blog", "Practical guides to branding and marketing",
               "Articles to help you make better decisions about your brand, your communication and your market.",
               ["Branding", "Design", "Marketing", "Market research"], cta="Tell us about your project")
