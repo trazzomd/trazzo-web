@@ -96,6 +96,13 @@ def lang_of(path): return "en" if path.startswith("/en/") else "es"
 _pf = os.path.join(HERE, "perfiles.txt")
 PERFILES = [l.strip() for l in open(_pf, encoding="utf-8") if l.strip().startswith("https://")] if os.path.exists(_pf) else []
 
+def _social_name(u):
+    for k, n in (("linkedin.", "LinkedIn"), ("instagram.", "Instagram"), ("behance.", "Behance"), ("sortlist.", "Sortlist"), ("clutch.", "Clutch")):
+        if k in u: return n
+    return None
+SOCIAL = "".join(f'<a href="{u}" rel="me noopener" target="_blank">{_social_name(u)}</a>' for u in PERFILES if _social_name(u) in ("LinkedIn", "Instagram", "Behance"))
+SOCIAL = f'<p class="social">{SOCIAL}</p>' if SOCIAL else ""
+
 def org(lang):
     u = UI[lang]
     return {"@context": "https://schema.org", "@type": "ProfessionalService", "@id": BASE + "/#trazzo",
@@ -186,7 +193,7 @@ def page(path, title, desc, body, schema=None, crumbs=None, kind="website"):
 <div class="cols">
 <div><img src="/img/trazzo-logo-blanco.png" alt="Trazzo" width="600" height="123" loading="lazy">
 <p>{u['foot_p']}</p>
-<p class="mail">{MAIL}</p></div>
+<p class="mail">{MAIL}</p>{SOCIAL}</div>
 <div><h3>{u['foot_svc']}</h3><ul>{flinks}</ul></div>
 <div><h3>Trazzo</h3><ul>{fmore}</ul></div>
 </div>

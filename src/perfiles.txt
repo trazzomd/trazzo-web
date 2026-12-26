@@ -1,2 +1,3 @@
 # Perfiles de Trazzo en otras webs (LinkedIn, Instagram, Behance, Sortlist...).
 # Pega una dirección por línea, empezando por https://. Google los usa para saber que son de Trazzo.
+https://www.linkedin.com/company/agenciatrazzo/
