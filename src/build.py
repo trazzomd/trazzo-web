@@ -10,7 +10,9 @@ añade una entrada y vuelve a ejecutar el script.
 import json, os, datetime, html
 
 BASE = os.environ.get("BASE_URL", "https://agenciatrazzo.com").rstrip("/")
-MAIL = os.environ.get("CONTACT_MAIL", "correo-pendiente")
+_MAIL_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "contacto.txt")
+_mail_from_file = open(_MAIL_FILE, encoding="utf-8").read().strip() if os.path.exists(_MAIL_FILE) else ""
+MAIL = os.environ.get("CONTACT_MAIL") or _mail_from_file or "correo-pendiente"
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs")
 TODAY = datetime.date(2026, 12, 26).isoformat()
 
