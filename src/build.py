@@ -44,6 +44,7 @@ ALTS = {
  "/blog/que-incluye-un-manual-de-marca/": "/en/blog/what-brand-guidelines-include/",
  "/blog/estudio-de-mercado-para-abrir-un-negocio/": "/en/blog/market-research-before-opening-a-business/",
  "/blog/cuanto-cuesta-disenar-una-marca/": "/en/blog/how-much-does-brand-design-cost/",
+ "/blog/seo-o-google-ads/": "/en/blog/seo-or-google-ads/",
 }
 import sys; sys.path.insert(0, HERE)
 from subpaginas import SUBS, PARENT_NAMES
@@ -652,6 +653,35 @@ add("/aviso-legal/", "Aviso legal y privacidad | Trazzo",
 
 # ---------- Blog
 POSTS = [
+ dict(slug="seo-o-google-ads", title="SEO o Google Ads: qué le conviene a tu pyme",
+  desc="Diferencias entre SEO y Google Ads: coste, plazos y resultados. Cuándo conviene cada uno y cómo combinarlos para conseguir clientes desde Google.",
+  intro="Las dos formas de aparecer en Google son el SEO, que posiciona tu web en los resultados gratuitos, y Google Ads, que te muestra en los anuncios. No compiten entre sí: resuelven necesidades distintas. Te explicamos cómo elegir.",
+  body="""<h2>La diferencia en una frase</h2>
+<p>Con <b>Google Ads</b> pagas por cada clic y apareces desde el primer día; cuando dejas de pagar, desapareces. Con el <b>SEO</b> inviertes en mejorar tu web y tus contenidos; tarda más en dar resultados, pero las visitas no se cortan cuando dejas de invertir.</p>
+<h2>Comparativa rápida</h2>
+<ul><li><b>Velocidad:</b> Google Ads da visitas desde el primer día. El SEO suele necesitar entre 3 y 6 meses para empezar a moverse.</li>
+<li><b>Coste:</b> en Google Ads pagas cada clic, además de la gestión. En SEO pagas el trabajo, no las visitas.</li>
+<li><b>Duración:</b> los anuncios paran cuando se acaba el presupuesto. Una página bien posicionada puede atraer visitas durante años.</li>
+<li><b>Control:</b> en Google Ads eliges palabras clave, textos y presupuesto al momento. En SEO, la posición la decide Google.</li>
+<li><b>Confianza:</b> muchas personas confían más en los resultados que no son anuncios.</li></ul>
+<h2>Cuándo conviene Google Ads</h2>
+<ul><li>Necesitas clientes ya, por ejemplo al abrir un negocio o lanzar un servicio.</li>
+<li>Tienes una promoción o una campaña con fecha.</li>
+<li>Quieres probar rápido qué búsquedas y qué mensajes atraen clientes.</li>
+<li>Tu sector es tan competido que posicionarte de forma orgánica llevaría mucho tiempo.</li></ul>
+<p>Más información en nuestra página de <a href="/marketing-digital/google-ads/">gestión de Google Ads</a>.</p>
+<h2>Cuándo conviene el SEO</h2>
+<ul><li>Quieres reducir lo que dependes de la publicidad a medio plazo.</li>
+<li>Tus clientes buscan información antes de comprar y puedes responder a sus preguntas con contenidos.</li>
+<li>Tu negocio tiene una visión de largo plazo y puedes esperar unos meses.</li></ul>
+<p>Más información en nuestra página de <a href="/marketing-digital/seo-para-pymes/">SEO para pymes</a>.</p>
+<h2>La mejor opción suele ser combinarlos</h2>
+<p>Para la mayoría de pymes, la estrategia más sensata es empezar con <b>Google Ads</b> para conseguir clientes desde el principio y, a la vez, trabajar el <b>SEO</b>. Los anuncios además te dicen qué búsquedas convierten mejor, y esas son las que conviene posicionar de forma orgánica. Con el tiempo, a medida que el SEO funciona, puedes reducir la inversión en anuncios.</p>
+<h2>Antes de invertir en cualquiera de los dos</h2>
+<ul><li><b>Mide:</b> configura Google Analytics 4 y Search Console para saber de dónde llegan tus clientes.</li>
+<li><b>Revisa tu web:</b> si la página no convence, ni el SEO ni los anuncios darán resultado.</li>
+<li><b>Define tu objetivo:</b> llamadas, formularios o ventas. Sin un objetivo claro no se puede saber si funciona.</li></ul>
+<p>Si no sabes por dónde empezar, <a href="/contacto/">cuéntanos tu caso</a> y te proponemos un plan de <a href="/marketing-digital/">marketing digital</a> a tu medida.</p>"""),
  dict(slug="cuanto-cuesta-disenar-una-marca", title="Cuánto cuesta diseñar una marca para una pyme",
   desc="Precios orientativos de un logotipo y de una identidad de marca completa en España, qué incluye cada opción y qué hace subir o bajar el presupuesto.",
   intro="Es una de las primeras preguntas de cualquier empresa que quiere renovar su imagen. La respuesta corta es «depende», pero hay rangos orientativos y factores claros que explican por qué dos presupuestos pueden ser tan distintos.",
@@ -1097,6 +1127,35 @@ add("/en/legal-notice/", "Legal notice and privacy | Trazzo",
 
 # ---------- Blog
 POSTS_EN = [
+ dict(slug="seo-or-google-ads", title="SEO or Google Ads: which is right for your small business?",
+  desc="SEO vs Google Ads: cost, timing and results. When each makes sense and how to combine them to win customers from Google.",
+  intro="There are two ways to show up on Google: SEO, which ranks your website in the free results, and Google Ads, which shows you in the ads. They don't compete: they solve different needs. Here's how to choose.",
+  body="""<h2>The difference in one sentence</h2>
+<p>With <b>Google Ads</b> you pay for every click and appear from day one; when you stop paying, you disappear. With <b>SEO</b> you invest in improving your website and content; it takes longer to work, but traffic doesn't stop when you stop investing.</p>
+<h2>Quick comparison</h2>
+<ul><li><b>Speed:</b> Google Ads brings traffic from day one. SEO usually needs 3 to 6 months to start moving.</li>
+<li><b>Cost:</b> with Google Ads you pay for each click, plus management. With SEO you pay for the work, not the visits.</li>
+<li><b>Lifespan:</b> ads stop when the budget runs out. A page that ranks well can bring visitors for years.</li>
+<li><b>Control:</b> in Google Ads you choose keywords, copy and budget instantly. In SEO, Google decides your position.</li>
+<li><b>Trust:</b> many people trust non-ad results more.</li></ul>
+<h2>When Google Ads makes sense</h2>
+<ul><li>You need customers now, for example when opening a business or launching a service.</li>
+<li>You have a time-limited offer or campaign.</li>
+<li>You want to quickly test which searches and messages bring customers.</li>
+<li>Your sector is so competitive that ranking organically would take a long time.</li></ul>
+<p>Learn more on our <a href="/en/digital-marketing/google-ads/">Google Ads management</a> page.</p>
+<h2>When SEO makes sense</h2>
+<ul><li>You want to depend less on advertising in the medium term.</li>
+<li>Your customers research before buying and you can answer their questions with content.</li>
+<li>Your business has a long-term view and can wait a few months.</li></ul>
+<p>Learn more on our <a href="/en/digital-marketing/seo-for-small-businesses/">SEO for small businesses</a> page.</p>
+<h2>The best option is usually to combine them</h2>
+<p>For most small businesses, the sensible strategy is to start with <b>Google Ads</b> to win customers from the start while working on <b>SEO</b> at the same time. Ads also show you which searches convert best, and those are the ones worth ranking for organically. Over time, as SEO kicks in, you can reduce ad spend.</p>
+<h2>Before investing in either</h2>
+<ul><li><b>Measure:</b> set up Google Analytics 4 and Search Console to know where your customers come from.</li>
+<li><b>Review your website:</b> if the page doesn't convince, neither SEO nor ads will work.</li>
+<li><b>Define your goal:</b> calls, forms or sales. Without a clear goal you can't tell whether it's working.</li></ul>
+<p>If you're not sure where to start, <a href="/en/contact/">tell us about your business</a> and we'll suggest a <a href="/en/digital-marketing/">digital marketing</a> plan tailored to you.</p>"""),
  dict(slug="how-much-does-brand-design-cost", title="How much does brand design cost for a small business?",
   desc="Indicative prices for a logo and a full brand identity, what each option includes and what makes the budget go up or down.",
   intro="It's one of the first questions any business asks when refreshing its image. The short answer is “it depends”, but there are indicative ranges and clear factors that explain why two quotes can be so different.",
