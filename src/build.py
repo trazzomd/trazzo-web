@@ -281,12 +281,12 @@ ICONS = {
 SERVICIOS = [
  ("/branding/", "Diseño de marca", "Logotipo, paleta, tipografías, tono y manual. Una identidad coherente que tu equipo sabe aplicar."),
  ("/diseno-grafico/", "Diseño gráfico", "Papelería, packaging, presentaciones, catálogos y plantillas para redes con tu identidad."),
- ("/marketing-digital/", "Marketing digital", "Estrategia, redes sociales, contenidos y SEO para que te encuentren los clientes que buscas."),
+ ("/marketing-digital/", "Marketing digital", "Estrategia, SEO, Google Ads, publicidad y gestión de redes, email marketing y analítica para conseguir clientes."),
  ("/estudios-de-mercado/", "Estudios de mercado", "Competencia, precios, demanda y mystery shopping antes de lanzar, abrir o cambiar."),
 ]
 svc_rows = "".join(f'<li class="reveal"><a href="{u}"><span class="n">0{i+1}</span><h3>{t}</h3><p>{d}</p><span class="go" aria-hidden="true">→</span></a></li>'
                    for i, (u, t, d) in enumerate(SERVICIOS))
-marquee_items = "".join(f"<span>{t}</span>" for t in ["Branding", "Identidad visual", "Diseño gráfico", "Packaging", "Redes sociales", "SEO", "Estrategia", "Estudios de mercado"])
+marquee_items = "".join(f"<span>{t}</span>" for t in ["Branding", "Identidad visual", "Diseño gráfico", "Packaging", "Redes sociales", "SEO", "Google Ads", "Meta Ads", "Email marketing", "Estudios de mercado"])
 
 # ---------- Inicio
 add("/", "Trazzo · Agencia de branding y marketing para pymes",
@@ -370,17 +370,48 @@ add("/diseno-grafico/", "Diseño gráfico para pymes: packaging, papelería y re
 
 # ---------- Marketing digital
 f_items = [
-    ("¿Os encargáis de las redes sociales cada mes?", "Podemos preparar la estrategia, el calendario y las plantillas para que tu equipo publique, o encargarnos de la creación de contenido. Lo definimos según tu tiempo y tu presupuesto."),
-    ("¿Hacéis SEO?", "Sí. Trabajamos la estructura de la web, los textos y los contenidos pensando en lo que busca tu cliente, y contamos con especialistas en SEO técnico para los proyectos que lo necesitan."),
-    ("¿Cuándo se ven resultados?", "Las campañas pueden dar resultados en semanas; el SEO y la marca en redes suelen necesitar varios meses de trabajo constante. En el plan te decimos qué esperar y cómo lo vamos a medir."),
+    ("¿Qué diferencia hay entre SEO y SEM?", "El SEO trabaja para que tu web aparezca en los resultados gratuitos de Google: tarda unos meses, pero los resultados se mantienen. El SEM son los anuncios de pago en buscadores, como Google Ads: dan visibilidad desde el primer día, pero solo mientras pagas. Lo habitual es combinarlos."),
+    ("¿El presupuesto de los anuncios está incluido en vuestros honorarios?", "No. Nuestros honorarios cubren la estrategia, la creación de anuncios, la gestión y los informes. La inversión en anuncios la pagas tú directamente a Google, Meta o LinkedIn, en tu propia cuenta, para que siempre tengas el control y veas cada euro."),
+    ("¿Cuánto hay que invertir en publicidad para empezar?", "Depende del sector, de la competencia y del objetivo. Se puede empezar con presupuestos pequeños para probar qué anuncios y públicos funcionan, y subir la inversión en lo que da resultados. En el plan te proponemos una cifra de partida y cómo escalarla."),
+    ("¿En qué redes conviene anunciarse?", "En las que usa tu cliente. Instagram y Facebook (Meta Ads) suelen funcionar para producto y público general, LinkedIn Ads para vender a otras empresas y TikTok para públicos jóvenes. Lo decidimos con datos, no por moda."),
+    ("¿Os encargáis de las redes sociales cada mes?", "Sí. Podemos llevar la gestión completa (calendario, diseño, textos, publicación y respuesta a comentarios) o preparar la estrategia y las plantillas para que tu equipo publique."),
+    ("¿Cómo sé si el marketing está funcionando?", "Antes de empezar fijamos objetivos y cómo medirlos: contactos, ventas, coste por cliente, visitas. Configuramos la analítica y te enviamos un informe periódico con los resultados y lo que vamos a mejorar."),
 ]
 fh, fs = faq(f_items)
-add("/marketing-digital/", "Marketing digital para pymes: estrategia, redes y SEO | Trazzo",
-    "Marketing digital para pymes: plan de marketing, redes sociales, contenidos y SEO. Estrategia basada en tu cliente y tu competencia, con objetivos medibles.",
+MK_SERVICES = [
+ ("Estrategia y plan de marketing", "Objetivos, público, mensajes, canales y presupuesto, en un plan por escrito con calendario y métricas."),
+ ("SEO", "Posicionamiento orgánico en Google: estudio de palabras clave, SEO técnico y on-page, contenidos y SEO local con tu ficha de Google Business."),
+ ("SEM y Google Ads", "Campañas en buscadores, Display, YouTube y Shopping. Palabras clave, anuncios, pujas y optimización continua para conseguir clientes al menor coste."),
+ ("Publicidad en redes sociales", "Campañas en Meta Ads (Instagram y Facebook), LinkedIn Ads y TikTok Ads, con segmentación, creatividades, pruebas A/B y remarketing."),
+ ("Gestión de redes sociales", "Estrategia, calendario editorial, diseño de publicaciones, stories y reels, publicación y gestión de la comunidad."),
+ ("Marketing de contenidos", "Artículos de blog, guías, newsletters y piezas que atraen visitas, generan confianza y posicionan tu web."),
+ ("Email marketing y automatización", "Newsletters, campañas y secuencias automáticas para captar, convertir y fidelizar clientes, conectadas con tu CRM."),
+ ("Landing pages y conversión (CRO)", "Páginas de aterrizaje para tus campañas y mejoras en tu web para que más visitas se conviertan en contactos y ventas."),
+ ("Analítica y medición", "Configuración de Google Analytics 4, Tag Manager, píxeles y conversiones, con informes claros de resultados."),
+ ("Reputación online", "Gestión de reseñas, ficha de Google Business y respuesta a opiniones para que tu marca transmita confianza."),
+ ("Influencers y colaboraciones", "Búsqueda de perfiles afines a tu marca, propuesta de colaboración y medición de resultados."),
+ ("Campañas de lanzamiento", "Planificación de lanzamientos de producto, servicio o marca combinando todos los canales."),
+]
+mk_cards = "".join(f'<div class="card reveal"><h3>{t}</h3><p>{d}</p></div>' for t, d in MK_SERVICES)
+add("/marketing-digital/", "Marketing digital para pymes: SEO, SEM, redes y publicidad | Trazzo",
+    "Marketing digital para pymes: estrategia, SEO, SEM y Google Ads, publicidad en redes, gestión de redes, email marketing y analítica. Con objetivos medibles.",
     page_hero("Marketing digital", "Marketing digital para pymes, con un plan y con datos",
-              "Publicar sin estrategia cansa y no vende. Te ayudamos a decidir a quién hablar, en qué canales y con qué mensajes, y a medir si funciona.",
-              ["Plan de marketing", "Estrategia de redes", "Creación de contenidos", "SEO", "Campañas de lanzamiento", "Medición y mejora"])
-    + f"""<section><div class="wrap two">
+              "Publicar sin estrategia cansa y no vende. Te ayudamos a decidir a quién hablar, en qué canales y con qué mensajes, a invertir bien en publicidad y a medir si funciona.",
+              ["Estrategia", "SEO", "SEM y Google Ads", "Meta Ads", "LinkedIn y TikTok Ads", "Redes sociales", "Email marketing", "Analítica"])
+    + f"""<section><div class="wrap">
+<div class="sec-head"><div><p class="eyebrow">Servicios</p><h2>Todo el marketing digital, en un mismo equipo</h2></div>
+<p class="lead">Contrata un canal concreto o un plan completo. Siempre partimos de una estrategia y de objetivos medibles.</p></div>
+<div class="cards">{mk_cards}</div></div></section>
+<section class="dark"><div class="wrap two">
+<div class="reveal"><p class="eyebrow">Orgánico y de pago</p><h2>Visibilidad hoy y crecimiento a largo plazo</h2>
+<p class="lead">La publicidad de pago (SEM y redes) trae clientes desde el primer día. El SEO, los contenidos y las redes construyen visibilidad que se mantiene sin pagar por cada clic. Combinamos los dos según tu objetivo y tu presupuesto.</p></div>
+<ul class="list reveal">
+<li><b>Tu cuenta, tu control.</b> Las campañas se crean en tus cuentas de Google, Meta o LinkedIn y pagas los anuncios directamente.</li>
+<li><b>Pruebas antes de invertir más.</b> Empezamos con presupuestos pequeños, medimos y escalamos lo que funciona.</li>
+<li><b>Informes que se entienden.</b> Cuánto has invertido, cuántos contactos o ventas has conseguido y a qué coste.</li>
+<li><b>Diseño propio.</b> Creamos las piezas de tus anuncios y publicaciones con tu identidad de marca.</li>
+</ul></div></section>
+<section><div class="wrap two">
 <div class="reveal"><h2>Primero la estrategia, después los canales</h2>
 <p>Empezamos por entender a tu cliente: qué busca, dónde está y qué le convence. Con eso, y con lo que hace tu competencia, definimos los canales que tienen sentido para ti y los que no.</p></div>
 <div class="reveal"><h2>Contenido que trabaja para ti</h2>
@@ -389,7 +420,7 @@ add("/marketing-digital/", "Marketing digital para pymes: estrategia, redes y SE
 </div></section>
 {proceso()}
 {faq_section("Preguntas frecuentes sobre marketing digital", fh)}
-""", schema=[fs, service_schema("Marketing digital", "Plan de marketing, redes sociales, contenidos y SEO.", "/marketing-digital/")],
+""", schema=[fs, service_schema("Marketing digital", "Estrategia, SEO, SEM y Google Ads, publicidad en redes sociales, gestión de redes, email marketing y analítica.", "/marketing-digital/")],
     crumbs=[("Inicio", "/"), ("Marketing digital", "/marketing-digital/")])
 
 # ---------- Estudios de mercado
@@ -564,12 +595,12 @@ LANG = "en"
 SERVICES_EN = [
  ("/en/branding/", "Brand design", "Logo, palette, typography, tone of voice and guidelines. A consistent identity your team knows how to use."),
  ("/en/graphic-design/", "Graphic design", "Stationery, packaging, presentations, catalogues and social media templates in your identity."),
- ("/en/digital-marketing/", "Digital marketing", "Strategy, social media, content and SEO so the right customers can find you."),
+ ("/en/digital-marketing/", "Digital marketing", "Strategy, SEO, Google Ads, paid and organic social, email marketing and analytics to win customers."),
  ("/en/market-research/", "Market research", "Competitors, pricing, demand and mystery shopping before you launch, open or change."),
 ]
 svc_rows_en = "".join(f'<li class="reveal"><a href="{u}"><span class="n">0{i+1}</span><h3>{t}</h3><p>{d}</p><span class="go" aria-hidden="true">→</span></a></li>'
                       for i, (u, t, d) in enumerate(SERVICES_EN))
-marquee_en = "".join(f"<span>{t}</span>" for t in ["Branding", "Visual identity", "Graphic design", "Packaging", "Social media", "SEO", "Strategy", "Market research"])
+marquee_en = "".join(f"<span>{t}</span>" for t in ["Branding", "Visual identity", "Graphic design", "Packaging", "Social media", "SEO", "Google Ads", "Meta Ads", "Email marketing", "Market research"])
 
 # ---------- Home
 add("/en/", "Trazzo · Branding and marketing agency for small businesses",
@@ -653,17 +684,48 @@ add("/en/graphic-design/", "Graphic design for small businesses | Trazzo",
 
 # ---------- Digital marketing
 f_items = [
-    ("Can you manage our social media every month?", "We can prepare the strategy, calendar and templates for your team to post, or take care of content creation. We decide based on your time and budget."),
-    ("Do you do SEO?", "Yes. We work on your website structure, copy and content around what your customers search for, and we bring in technical SEO specialists for projects that need them."),
-    ("When will we see results?", "Campaigns can deliver results within weeks; SEO and social media usually need several months of steady work. The plan tells you what to expect and how we'll measure it."),
+    ("What's the difference between SEO and SEM?", "SEO works to get your website into Google's free results: it takes a few months, but the results last. SEM is paid search advertising, such as Google Ads: it gives you visibility from day one, but only while you pay. Most businesses combine both."),
+    ("Is the ad budget included in your fees?", "No. Our fees cover strategy, ad creation, management and reporting. You pay the ad spend directly to Google, Meta or LinkedIn from your own account, so you're always in control and can see every euro."),
+    ("How much do I need to spend on ads to start?", "It depends on your sector, competition and goal. You can start with small budgets to test which ads and audiences work, then increase spend on what delivers results. The plan includes a starting figure and how to scale it."),
+    ("Which social networks should I advertise on?", "The ones your customers use. Instagram and Facebook (Meta Ads) usually work for products and general audiences, LinkedIn Ads for selling to other businesses and TikTok for younger audiences. We decide with data, not trends."),
+    ("Can you manage our social media every month?", "Yes. We can handle everything (calendar, design, copy, posting and replying to comments) or prepare the strategy and templates so your team can post."),
+    ("How will I know if marketing is working?", "Before we start we set goals and how to measure them: leads, sales, cost per customer, visits. We set up analytics and send you regular reports with results and what we'll improve next."),
 ]
 fh, fs = faq(f_items)
-add("/en/digital-marketing/", "Digital marketing for small businesses: social media and SEO | Trazzo",
-    "Digital marketing for small businesses: marketing plan, social media, content and SEO. A strategy built on your customers and competitors, with clear goals.",
+MK_SERVICES_EN = [
+ ("Strategy and marketing plan", "Goals, audience, messages, channels and budget, in a written plan with a calendar and metrics."),
+ ("SEO", "Organic Google rankings: keyword research, technical and on-page SEO, content and local SEO with your Google Business Profile."),
+ ("SEM and Google Ads", "Search, Display, YouTube and Shopping campaigns. Keywords, ads, bidding and ongoing optimisation to win customers at the lowest cost."),
+ ("Paid social advertising", "Campaigns on Meta Ads (Instagram and Facebook), LinkedIn Ads and TikTok Ads, with targeting, creatives, A/B tests and remarketing."),
+ ("Social media management", "Strategy, content calendar, post, story and reel design, publishing and community management."),
+ ("Content marketing", "Blog articles, guides, newsletters and assets that attract visitors, build trust and help your website rank."),
+ ("Email marketing and automation", "Newsletters, campaigns and automated sequences to attract, convert and retain customers, connected to your CRM."),
+ ("Landing pages and conversion (CRO)", "Landing pages for your campaigns and website improvements so more visitors become leads and sales."),
+ ("Analytics and measurement", "Set-up of Google Analytics 4, Tag Manager, pixels and conversions, with clear performance reports."),
+ ("Online reputation", "Review management, Google Business Profile and replies to reviews so your brand inspires trust."),
+ ("Influencers and partnerships", "Finding profiles that fit your brand, proposing collaborations and measuring results."),
+ ("Launch campaigns", "Planning product, service or brand launches across every channel."),
+]
+mk_cards_en = "".join(f'<div class="card reveal"><h3>{t}</h3><p>{d}</p></div>' for t, d in MK_SERVICES_EN)
+add("/en/digital-marketing/", "Digital marketing for small businesses: SEO, SEM and ads | Trazzo",
+    "Digital marketing for small businesses: strategy, SEO, SEM and Google Ads, paid social, social media management, email marketing and analytics.",
     page_hero("Digital marketing", "Digital marketing for small businesses, with a plan and with data",
-              "Posting without a strategy is exhausting and doesn't sell. We help you decide who to talk to, on which channels and with which messages, and measure whether it works.",
-              ["Marketing plan", "Social media strategy", "Content creation", "SEO", "Launch campaigns", "Measurement"])
-    + f"""<section><div class="wrap two">
+              "Posting without a strategy is exhausting and doesn't sell. We help you decide who to talk to, on which channels and with which messages, invest wisely in advertising and measure whether it works.",
+              ["Strategy", "SEO", "SEM and Google Ads", "Meta Ads", "LinkedIn and TikTok Ads", "Social media", "Email marketing", "Analytics"])
+    + f"""<section><div class="wrap">
+<div class="sec-head"><div><p class="eyebrow">Services</p><h2>All of digital marketing, in one team</h2></div>
+<p class="lead">Hire a single channel or a complete plan. We always start from a strategy and measurable goals.</p></div>
+<div class="cards">{mk_cards_en}</div></div></section>
+<section class="dark"><div class="wrap two">
+<div class="reveal"><p class="eyebrow">Organic and paid</p><h2>Visibility today, growth in the long run</h2>
+<p class="lead">Paid advertising (search and social) brings customers from day one. SEO, content and social media build visibility that lasts without paying per click. We combine both to fit your goal and budget.</p></div>
+<ul class="list reveal">
+<li><b>Your account, your control.</b> Campaigns run in your own Google, Meta or LinkedIn accounts and you pay for ads directly.</li>
+<li><b>Test before spending more.</b> We start with small budgets, measure and scale what works.</li>
+<li><b>Reports you can understand.</b> How much you spent, how many leads or sales you got and at what cost.</li>
+<li><b>In-house design.</b> We create your ad and post creatives in your brand identity.</li>
+</ul></div></section>
+<section><div class="wrap two">
 <div class="reveal"><h2>Strategy first, channels second</h2>
 <p>We start by understanding your customers: what they look for, where they are and what convinces them. With that, and with what your competitors do, we choose the channels that make sense for you and the ones that don't.</p></div>
 <div class="reveal"><h2>Content that works for you</h2>
@@ -672,7 +734,7 @@ add("/en/digital-marketing/", "Digital marketing for small businesses: social me
 </div></section>
 {proceso()}
 {faq_section("Digital marketing FAQ", fh)}
-""", schema=[fs, service_schema("Digital marketing", "Marketing plan, social media, content and SEO.", "/en/digital-marketing/")],
+""", schema=[fs, service_schema("Digital marketing", "Strategy, SEO, SEM and Google Ads, paid social, social media management, email marketing and analytics.", "/en/digital-marketing/")],
     crumbs=[("Home", "/en/"), ("Digital marketing", "/en/digital-marketing/")])
 
 # ---------- Market research

@@ -126,7 +126,8 @@ section{padding:clamp(64px,9vw,128px) 0}
 /* Tarjetas */
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
 .card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:clamp(24px,2.6vw,34px);display:flex;flex-direction:column;position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s}
-.card::before{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:var(--coral-l);right:-50px;top:-50px;transition:transform .35s}
+.card::before{content:"";position:absolute;width:76px;height:76px;border-radius:50%;background:var(--coral-l);right:-38px;top:-38px;transition:transform .35s}
+.card h3{padding-right:22px}
 .card>*{position:relative}
 .card:hover{transform:translateY(-4px);box-shadow:0 22px 50px rgba(120,60,20,.12);border-color:transparent}
 .card:hover::before{transform:scale(1.6)}
