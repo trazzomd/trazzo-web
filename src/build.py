@@ -22,6 +22,8 @@ if os.environ.get("PREVIEW_CLIENTES"):  # solo para ver cómo queda la sección 
 OUT = os.path.join(HERE, "..", "docs")
 TODAY = datetime.date(2026, 12, 26).isoformat()
 
+ACADEMIA = False  # pon True para publicar la Academia (cursos)
+HIDDEN = set() if ACADEMIA else {"/academia/", "/en/academy/"}
 LANG = "es"  # idioma de las páginas que se están definiendo (se cambia a "en" más abajo)
 
 NAVS = {
@@ -62,7 +64,7 @@ UI = {
             cli_eyebrow="Clientes", cli_title="Han confiado en nosotros", cli_lead="Empresas con las que hemos trabajado en marca, diseño, marketing y estudios de mercado.",
             org_desc="Agencia de branding, diseño gráfico, marketing digital y estudios de mercado para pymes y negocios en crecimiento. Trabajamos en remoto.",
             slogan="Diseño con intención y marketing con resultados",
-            offers=["Diseño de identidad de marca", "Diseño gráfico", "Marketing digital", "Estudios de mercado", "Automatización con IA", "Cursos de IA"]),
+            offers=["Diseño de identidad de marca", "Diseño gráfico", "Marketing digital", "Estudios de mercado", "Automatización con IA"] + ([] if HIDDEN else ["Cursos de IA"])),
  "en": dict(html="en", locale="en_GB", skip="Skip to content", menu="Menu", home="Trazzo, home", crumbs="Breadcrumb",
             cta_nav="Let's talk", contact="/en/contact/", cta_hero="Request a proposal", includes="What's included",
             band_h="Got a project in mind? Let's talk.", band_p="Tell us what you need and we'll get back to you within 48 hours with the next steps.",
@@ -80,7 +82,7 @@ UI = {
             cli_eyebrow="Clients", cli_title="They trusted us", cli_lead="Businesses we have worked with on branding, design, marketing and market research.",
             org_desc="Branding, graphic design, digital marketing and market research agency for small and medium-sized businesses. We work remotely.",
             slogan="Design with intent, marketing with results",
-            offers=["Brand identity design", "Graphic design", "Digital marketing", "Market research", "AI automation", "AI courses"]),
+            offers=["Brand identity design", "Graphic design", "Digital marketing", "Market research", "AI automation"] + ([] if HIDDEN else ["AI courses"])),
 }
 
 def lang_of(path): return "en" if path.startswith("/en/") else "es"
@@ -102,7 +104,7 @@ def hl(word): return f'<span class="hl">{word}{BRUSH}</span>'
 def page(path, title, desc, body, schema=None, crumbs=None, kind="website"):
     lang = lang_of(path); u = UI[lang]
     url = BASE + path
-    nav = "".join(f'<li><a href="{h}"{" aria-current=page" if h == path else ""}>{t}</a></li>' for h, t in NAVS[lang])
+    nav = "".join(f'<li><a href="{h}"{" aria-current=page" if h == path else ""}>{t}</a></li>' for h, t in NAVS[lang] if h not in HIDDEN)
     alt = ALTS.get(path)
     hreflang = ""
     if alt:
@@ -122,7 +124,7 @@ def page(path, title, desc, body, schema=None, crumbs=None, kind="website"):
         crumb_html = f'<div class="crumbbar"><nav class="crumbs wrap" aria-label="{u["crumbs"]}">' + " › ".join(
             f'<a href="{p}">{n}</a>' if i < len(crumbs) - 1 else n for i, (n, p) in enumerate(crumbs)) + "</nav></div>"
     home = "/en/" if lang == "en" else "/"
-    flinks = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in u["foot_links"])
+    flinks = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in u["foot_links"] if h not in HIDDEN)
     fmore = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in u["foot_more"])
     return f"""<!DOCTYPE html>
 <html lang="{u['html']}">
@@ -236,6 +238,7 @@ def clientes_section(cls="cream"):
 
 PAGES = []
 def add(path, title, desc, body, schema=None, crumbs=None, kind="website", lastmod=TODAY, priority="0.8"):
+    if path in HIDDEN: return
     PAGES.append(dict(path=path, title=title, desc=desc, body=body, schema=schema, crumbs=crumbs, kind=kind, lastmod=lastmod, priority=priority))
 
 # ---------- Ilustraciones (SVG con la paleta de la marca)
@@ -466,6 +469,18 @@ add("/estudios-de-mercado/", "Estudios de mercado a medida para pymes | Trazzo",
     crumbs=[("Inicio", "/"), ("Estudios de mercado", "/estudios-de-mercado/")])
 
 # ---------- IA y automatización
+IA_SIDE_ES = ('<div class="reveal"><p class="eyebrow">Aprende a hacerlo</p><h2>¿Prefieres aprender a hacerlo tú?</h2>'
+  '<p class="lead">En la Academia Trazzo preparamos cursos cortos y prácticos para que tu equipo use la IA en marketing, redes y estudios de mercado.</p>'
+  '<p><a class="btn ghost" href="/academia/">Ver la Academia</a></p></div>') if ACADEMIA else (
+  '<div class="reveal"><p class="eyebrow">Dudas</p><h2>Preguntas frecuentes sobre automatización con IA</h2>'
+  '<p class="lead">Si tienes un proceso que te quita tiempo, cuéntanoslo y te decimos si se puede automatizar.</p>'
+  '<p><a class="btn coral" href="/contacto/">Cuéntanos tu proceso</a></p></div>')
+IA_SIDE_EN = ('<div class="reveal"><p class="eyebrow">Learn how</p><h2>Would you rather learn to do it yourself?</h2>'
+  '<p class="lead">At Trazzo Academy we prepare short, practical courses so your team can use AI for marketing, social media and market research.</p>'
+  '<p><a class="btn ghost" href="/en/academy/">Visit the Academy</a></p></div>') if ACADEMIA else (
+  '<div class="reveal"><p class="eyebrow">FAQ</p><h2>AI automation FAQ</h2>'
+  '<p class="lead">If a process is eating up your time, tell us about it and we will tell you whether it can be automated.</p>'
+  '<p><a class="btn coral" href="/en/contact/">Tell us about your process</a></p></div>')
 IA_ICON = '<svg class="ico" viewBox="0 0 56 56" aria-hidden="true"><rect x="10" y="14" width="36" height="28" rx="10" fill="none" stroke="#FFF3EC" stroke-width="4"/><circle cx="22" cy="28" r="4" fill="#FF915F"/><circle cx="34" cy="28" r="4" fill="#FF915F"/><path d="M28 6v8M18 42l-4 8M38 42l4 8" stroke="#FFF3EC" stroke-width="4" stroke-linecap="round"/></svg>'
 IA_GROUPS = [
  ("Marketing y redes sociales", [
@@ -536,9 +551,7 @@ add("/ia-y-automatizacion/", "Automatización con IA para empresas: agentes a me
 {steps_html([("Diagnóstico", "Revisamos tus tareas repetitivas y elegimos las que más tiempo te pueden ahorrar."), ("Propuesta", "Qué hará el agente, con qué herramientas, cuánto cuesta y qué datos usa."), ("Prototipo", "Lo construimos y lo probamos con tus datos reales."), ("Puesta en marcha", "Lo conectamos a tus herramientas y formamos a tu equipo."), ("Seguimiento", "Lo revisamos y mejoramos con el uso.")], key=1)}
 </div></section>
 <section><div class="wrap two">
-<div class="reveal"><p class="eyebrow">Aprende a hacerlo</p><h2>¿Prefieres aprender a hacerlo tú?</h2>
-<p class="lead">En la Academia Trazzo preparamos cursos cortos y prácticos para que tu equipo use la IA en marketing, redes y estudios de mercado.</p>
-<p><a class="btn ghost" href="/academia/">Ver la Academia</a></p></div>
+{IA_SIDE_ES}
 <div class="reveal">{fh}</div>
 </div></section>
 """, schema=[fs, service_schema("Automatización con inteligencia artificial", "Agentes de IA y automatización de procesos a medida para empresas.", "/ia-y-automatizacion/")],
@@ -957,9 +970,7 @@ add("/en/ai-automation/", "AI automation for businesses: custom AI agents | Traz
 {steps_html([("Review", "We look at your repetitive tasks and pick the ones that can save you the most time."), ("Proposal", "What the agent will do, which tools, how much it costs and which data it uses."), ("Prototype", "We build it and test it with your real data."), ("Launch", "We connect it to your tools and train your team."), ("Follow-up", "We review and improve it as you use it.")], key=1)}
 </div></section>
 <section><div class="wrap two">
-<div class="reveal"><p class="eyebrow">Learn how</p><h2>Would you rather learn to do it yourself?</h2>
-<p class="lead">At Trazzo Academy we prepare short, practical courses so your team can use AI for marketing, social media and market research.</p>
-<p><a class="btn ghost" href="/en/academy/">Visit the Academy</a></p></div>
+{IA_SIDE_EN}
 <div class="reveal">{fh}</div>
 </div></section>
 """, schema=[fs, service_schema("AI automation", "Custom AI agents and process automation for businesses.", "/en/ai-automation/")],
