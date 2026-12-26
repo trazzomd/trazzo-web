@@ -31,7 +31,7 @@ ORG = {
     "name": "Trazzo", "url": BASE + "/", "email": MAIL, "logo": BASE + "/img/trazzo-logo.png",
     "image": BASE + "/img/og-trazzo.png",
     "slogan": "Diseño con intención y marketing con resultados",
-    "description": "Agencia de diseño de marca, diseño gráfico, marketing digital y estudios de mercado. Trabajamos en remoto con empresas de toda España.",
+    "description": "Agencia de branding, diseño gráfico, marketing digital y estudios de mercado para pymes y negocios en crecimiento. Trabajamos en remoto para toda España.",
     "areaServed": {"@type": "Country", "name": "España"}, "knowsLanguage": ["es", "en"],
     "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": n}} for n in
                    ["Diseño de identidad de marca", "Diseño gráfico", "Marketing digital", "Estudios de mercado"]],
@@ -224,14 +224,14 @@ svc_rows = "".join(f'<li class="reveal"><a href="{u}"><span class="n">0{i+1}</sp
 marquee_items = "".join(f"<span>{t}</span>" for t in ["Branding", "Identidad visual", "Diseño gráfico", "Packaging", "Redes sociales", "SEO", "Estrategia", "Estudios de mercado"])
 
 # ---------- Inicio
-add("/", "Trazzo · Agencia de diseño de marca y marketing",
-    "Agencia de diseño de marca, diseño gráfico, marketing digital y estudios de mercado para empresas de toda España. Proyectos a medida y por fases.",
+add("/", "Trazzo · Agencia de branding y marketing para pymes",
+    "Agencia de branding y marketing para pymes: diseño de marca, diseño gráfico, marketing digital y estudios de mercado. Proyectos a medida en toda España.",
     f"""<section class="hero"><div class="wrap grid">
 <div><p class="eyebrow">Agencia de diseño y marketing</p>
-<h1>Marcas con intención para empresas que quieren {hl('crecer')}</h1>
+<h1>Marcas con intención para pymes que quieren {hl('crecer')}</h1>
 <p class="lead">En Trazzo creamos marcas, piezas gráficas y estrategias de marketing que tienen un porqué. Primero entendemos tu mercado; después lo convertimos en una imagen y un plan que funcionan.</p>
 <div class="actions"><a class="btn coral" href="/contacto/">Cuéntanos tu proyecto</a><a class="btn ghost" href="#servicios">Ver servicios</a></div>
-<p class="note">Trabajamos en remoto con empresas de toda España.</p></div>
+<p class="note">Para pymes, negocios que se lanzan y marcas en crecimiento. En remoto, para toda España.</p></div>
 {HERO_ART}
 </div></section>
 <div class="marquee" aria-hidden="true"><div class="track">{marquee_items}{marquee_items}</div></div>
@@ -260,9 +260,9 @@ f_items = [
     ("¿Qué archivos recibo al final?", "El logotipo en todos los formatos (vectorial, PNG, versiones en color, blanco y negro), la paleta con sus códigos, las tipografías y el manual de marca en PDF."),
 ]
 fh, fs = faq(f_items)
-add("/branding/", "Diseño de identidad de marca para empresas | Trazzo",
-    "Diseño de logotipo, identidad visual y manual de marca. Analizamos tu mercado antes de diseñar y trabajamos con un plan aprobado. Toda España.",
-    page_hero("Diseño de marca", "Diseño de identidad de marca",
+add("/branding/", "Diseño de identidad de marca para pymes | Trazzo",
+    "Diseño de logotipo, identidad visual y manual de marca para pymes. Analizamos tu mercado antes de diseñar y trabajamos con un plan aprobado.",
+    page_hero("Diseño de marca", "Diseño de identidad de marca para pymes",
               "Una marca no es solo un logotipo: es cómo te reconocen, qué transmites y cómo lo aplica tu equipo cada día. Diseñamos identidades coherentes, basadas en tu mercado y fáciles de usar.",
               ["Análisis de mercado", "Concepto y posicionamiento", "Logotipo y versiones", "Paleta y tipografías", "Tono de comunicación", "Manual de marca"])
     + f"""<section><div class="wrap two">
@@ -285,8 +285,8 @@ f_items = [
     ("¿Diseñáis plantillas que pueda editar yo?", "Sí. Preparamos plantillas editables para redes, presentaciones o documentos, para que tu equipo cree contenido nuevo sin perder la imagen."),
 ]
 fh, fs = faq(f_items)
-add("/diseno-grafico/", "Diseño gráfico para empresas: packaging, papelería y redes | Trazzo",
-    "Diseño gráfico para empresas: papelería, packaging, presentaciones, catálogos y plantillas para redes, coherentes con tu marca y listos para imprenta.",
+add("/diseno-grafico/", "Diseño gráfico para pymes: packaging, papelería y redes | Trazzo",
+    "Diseño gráfico para pymes: papelería, packaging, presentaciones, catálogos y plantillas para redes, coherentes con tu marca y listos para imprenta.",
     page_hero("Diseño gráfico", "Diseño gráfico que cuida cada detalle",
               "Cada pieza que ve tu cliente habla de tu marca. Diseñamos materiales coherentes, claros y preparados para imprimir o publicar.",
               ["Papelería", "Packaging y etiquetas", "Presentaciones", "Catálogos y folletos", "Cartelería", "Plantillas para redes"])
@@ -310,9 +310,9 @@ f_items = [
     ("¿Cuándo se ven resultados?", "Las campañas pueden dar resultados en semanas; el SEO y la marca en redes suelen necesitar varios meses de trabajo constante. En el plan te decimos qué esperar y cómo lo vamos a medir."),
 ]
 fh, fs = faq(f_items)
-add("/marketing-digital/", "Marketing digital: estrategia, redes y SEO | Trazzo",
-    "Marketing digital para empresas: plan de marketing, redes sociales, contenidos y SEO. Estrategia basada en tu cliente y tu competencia, con objetivos medibles.",
-    page_hero("Marketing digital", "Marketing digital con un plan y con datos",
+add("/marketing-digital/", "Marketing digital para pymes: estrategia, redes y SEO | Trazzo",
+    "Marketing digital para pymes: plan de marketing, redes sociales, contenidos y SEO. Estrategia basada en tu cliente y tu competencia, con objetivos medibles.",
+    page_hero("Marketing digital", "Marketing digital para pymes, con un plan y con datos",
               "Publicar sin estrategia cansa y no vende. Te ayudamos a decidir a quién hablar, en qué canales y con qué mensajes, y a medir si funciona.",
               ["Plan de marketing", "Estrategia de redes", "Creación de contenidos", "SEO", "Campañas de lanzamiento", "Medición y mejora"])
     + f"""<section><div class="wrap two">
@@ -335,8 +335,8 @@ f_items = [
     ("¿Qué es el mystery shopping?", "Es contactar con la competencia como lo haría un cliente real, para conocer su precio, su atención y su proceso de venta. Se hace con un guion igual para todos y se registran los resultados."),
 ]
 fh, fs = faq(f_items)
-add("/estudios-de-mercado/", "Estudios de mercado a medida para empresas | Trazzo",
-    "Estudios de mercado a medida: competencia, precios, demanda, ubicación y mystery shopping. Metodología aprobada antes de empezar y cada dato con su fuente.",
+add("/estudios-de-mercado/", "Estudios de mercado a medida para pymes | Trazzo",
+    "Estudios de mercado para pymes: competencia, precios, demanda, ubicación y mystery shopping. Metodología aprobada antes de empezar y cada dato con su fuente.",
     page_hero("Estudios de mercado", "Estudios de mercado para decidir antes de invertir",
               "Antes de abrir un local, lanzar un producto o cambiar tus precios, conviene saber qué hay ahí fuera. Preparamos estudios con datos comprobables, pensados para una decisión concreta.",
               ["Competencia", "Precios", "Demanda y tendencias", "Ubicación", "Mystery shopping", "Benchmark de marca"])
@@ -370,13 +370,13 @@ add("/estudios-de-mercado/", "Estudios de mercado a medida para empresas | Trazz
 
 # ---------- La agencia
 add("/agencia/", "La agencia: quiénes somos y cómo trabajamos | Trazzo",
-    "Trazzo es una agencia de diseño de marca y marketing que une diseño y análisis del mercado. Trabajamos en remoto con empresas de toda España.",
+    "Trazzo es una agencia de branding y marketing para pymes que une diseño y análisis del mercado. Trabajamos en remoto para toda España.",
     page_hero("La agencia", "Diseño y análisis, en la misma agencia",
               "Trazzo nació para unir dos cosas que suelen ir por separado: el diseño y el análisis del mercado. Nos gusta que una marca sea bonita, pero sobre todo que funcione.",
               ["Diseño de marca", "Diseño gráfico", "Marketing digital", "Estudios de mercado"], cta="Cuéntanos tu proyecto")
     + """<section><div class="wrap two">
 <div class="reveal"><p class="eyebrow">Cómo somos</p><h2>Un equipo cercano, con un método claro</h2></div>
-<div class="reveal"><p class="lead">Trabajamos con empresas que se lanzan, que están creciendo o que quieren renovar su imagen. Escuchamos, analizamos tu mercado, te proponemos un plan por escrito y, cuando lo apruebas, nos ponemos manos a la obra.</p>
+<div class="reveal"><p class="lead">Trabajamos con pymes y negocios que se lanzan, que están creciendo o que quieren renovar su imagen. Escuchamos, analizamos tu mercado, te proponemos un plan por escrito y, cuando lo apruebas, nos ponemos manos a la obra.</p>
 <p>Cada proyecto tiene una dirección creativa que es tu persona de referencia de principio a fin. Según lo que necesites, coordina a especialistas en SEO, desarrollo web o producción.</p>
 <p>Trabajamos en remoto con empresas de toda España, por videollamada y correo.</p></div>
 </div></section>
@@ -484,8 +484,8 @@ for p in POSTS:
 <p class="lead">{p['intro']}</p>{p['body']}</div></div></section>""",
         schema=[art], crumbs=[("Inicio", "/"), ("Blog", "/blog/"), (p["title"], path)], kind="article", priority="0.6")
     cards += f'<div class="card reveal"><h3>{p["title"]}</h3><p>{p["desc"]}</p><a class="more" href="{path}">Leer</a></div>'
-add("/blog/", "Blog de marca, diseño y marketing | Trazzo",
-    "Guías prácticas sobre diseño de marca, manual de marca, marketing digital y estudios de mercado para empresas.",
+add("/blog/", "Blog de marca, diseño y marketing para pymes | Trazzo",
+    "Guías prácticas sobre diseño de marca, manual de marca, marketing digital y estudios de mercado para pymes.",
     page_hero("Blog", "Guías prácticas de marca y marketing",
               "Artículos para tomar mejores decisiones sobre tu marca, tu comunicación y tu mercado.",
               ["Branding", "Diseño", "Marketing", "Estudios de mercado"], cta="Cuéntanos tu proyecto")
