@@ -22,20 +22,76 @@ if os.environ.get("PREVIEW_CLIENTES"):  # solo para ver cómo queda la sección 
 OUT = os.path.join(HERE, "..", "docs")
 TODAY = datetime.date(2026, 12, 26).isoformat()
 
-NAV = [("/branding/", "Branding"), ("/diseno-grafico/", "Diseño gráfico"),
-       ("/marketing-digital/", "Marketing digital"), ("/estudios-de-mercado/", "Estudios de mercado"),
-       ("/agencia/", "La agencia"), ("/blog/", "Blog")]
+LANG = "es"  # idioma de las páginas que se están definiendo (se cambia a "en" más abajo)
 
-ORG = {
-    "@context": "https://schema.org", "@type": "ProfessionalService", "@id": BASE + "/#trazzo",
-    "name": "Trazzo", "url": BASE + "/", "email": MAIL, "logo": BASE + "/img/trazzo-logo.png",
-    "image": BASE + "/img/og-trazzo.png",
-    "slogan": "Diseño con intención y marketing con resultados",
-    "description": "Agencia de branding, diseño gráfico, marketing digital y estudios de mercado para pymes y negocios en crecimiento. Trabajamos en remoto para toda España.",
-    "areaServed": {"@type": "Country", "name": "España"}, "knowsLanguage": ["es", "en"],
-    "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": n}} for n in
-                   ["Diseño de identidad de marca", "Diseño gráfico", "Marketing digital", "Estudios de mercado"]],
+NAVS = {
+ "es": [("/branding/", "Branding"), ("/diseno-grafico/", "Diseño gráfico"),
+        ("/marketing-digital/", "Marketing digital"), ("/estudios-de-mercado/", "Estudios de mercado"),
+        ("/agencia/", "La agencia"), ("/blog/", "Blog")],
+ "en": [("/en/branding/", "Branding"), ("/en/graphic-design/", "Graphic design"),
+        ("/en/digital-marketing/", "Digital marketing"), ("/en/market-research/", "Market research"),
+        ("/en/agency/", "The agency"), ("/en/blog/", "Blog")],
 }
+
+# Equivalencias entre páginas en español e inglés (para el selector de idioma y Google)
+ALTS = {
+ "/": "/en/", "/branding/": "/en/branding/", "/diseno-grafico/": "/en/graphic-design/",
+ "/marketing-digital/": "/en/digital-marketing/", "/estudios-de-mercado/": "/en/market-research/",
+ "/agencia/": "/en/agency/", "/contacto/": "/en/contact/", "/aviso-legal/": "/en/legal-notice/", "/blog/": "/en/blog/",
+ "/blog/como-preparar-un-brief-de-marca/": "/en/blog/how-to-write-a-brand-brief/",
+ "/blog/que-incluye-un-manual-de-marca/": "/en/blog/what-brand-guidelines-include/",
+ "/blog/estudio-de-mercado-para-abrir-un-negocio/": "/en/blog/market-research-before-opening-a-business/",
+}
+ALTS.update({v: k for k, v in list(ALTS.items())})
+
+UI = {
+ "es": dict(html="es", locale="es_ES", skip="Saltar al contenido", menu="Menú", home="Trazzo, inicio", crumbs="Migas de pan",
+            cta_nav="Hablemos", contact="/contacto/", cta_hero="Pedir propuesta", includes="Qué incluye",
+            band_h="¿Tienes un proyecto en mente? Hablemos.", band_p="Cuéntanos qué necesitas y te respondemos en 48 horas con los siguientes pasos.",
+            band_btn="Cuéntanos tu proyecto",
+            foot_p="Agencia de diseño y marketing.<br>Diseño con intención y marketing con resultados.<br>Trabajamos en remoto con empresas de toda España.",
+            foot_svc="Servicios", foot_links=[("/branding/", "Diseño de marca"), ("/diseno-grafico/", "Diseño gráfico"), ("/marketing-digital/", "Marketing digital"), ("/estudios-de-mercado/", "Estudios de mercado")],
+            foot_more=[("/agencia/", "La agencia"), ("/blog/", "Blog"), ("/contacto/", "Contacto"), ("/aviso-legal/", "Aviso legal y privacidad")],
+            switch="EN", switch_label="Read in English", faq="Dudas",
+            proc_eyebrow="Proceso", proc_title="Así trabajamos contigo", proc_lead="Un método claro, con un plan aprobado por escrito antes de empezar. Sin sorpresas.",
+            steps=[("Nos cuentas tu objetivo", "Qué quieres conseguir, para quién y con qué plazo."),
+                   ("Revisamos lo que ya tienes", "Tu marca actual, tus datos, tu competencia y lo que ya funciona."),
+                   ("Te proponemos un plan", "Alcance, fases y entregables por escrito. No empezamos hasta que lo apruebas."),
+                   ("Trabajamos por fases", "Ves avances en cada fase y das tu opinión antes de seguir."),
+                   ("Entregamos y explicamos", "Archivos finales listos para usar y una guía para que tu equipo los aplique.")],
+            cli_eyebrow="Clientes", cli_title="Han confiado en nosotros", cli_lead="Empresas con las que hemos trabajado en marca, diseño, marketing y estudios de mercado.",
+            org_desc="Agencia de branding, diseño gráfico, marketing digital y estudios de mercado para pymes y negocios en crecimiento. Trabajamos en remoto para toda España.",
+            slogan="Diseño con intención y marketing con resultados",
+            offers=["Diseño de identidad de marca", "Diseño gráfico", "Marketing digital", "Estudios de mercado"]),
+ "en": dict(html="en", locale="en_GB", skip="Skip to content", menu="Menu", home="Trazzo, home", crumbs="Breadcrumb",
+            cta_nav="Let's talk", contact="/en/contact/", cta_hero="Request a proposal", includes="What's included",
+            band_h="Got a project in mind? Let's talk.", band_p="Tell us what you need and we'll get back to you within 48 hours with the next steps.",
+            band_btn="Tell us about your project",
+            foot_p="Design and marketing agency.<br>Design with intent, marketing with results.<br>We work remotely with businesses in Spain and abroad.",
+            foot_svc="Services", foot_links=[("/en/branding/", "Brand design"), ("/en/graphic-design/", "Graphic design"), ("/en/digital-marketing/", "Digital marketing"), ("/en/market-research/", "Market research")],
+            foot_more=[("/en/agency/", "The agency"), ("/en/blog/", "Blog"), ("/en/contact/", "Contact"), ("/en/legal-notice/", "Legal notice and privacy")],
+            switch="ES", switch_label="Leer en español", faq="FAQ",
+            proc_eyebrow="Process", proc_title="How we work with you", proc_lead="A clear method, with a written plan you approve before we start. No surprises.",
+            steps=[("You tell us your goal", "What you want to achieve, for whom and by when."),
+                   ("We review what you have", "Your current brand, your data, your competitors and what already works."),
+                   ("We propose a plan", "Scope, phases and deliverables in writing. We don't start until you approve it."),
+                   ("We work in phases", "You see progress at every stage and give feedback before we move on."),
+                   ("We deliver and explain", "Final files ready to use and a guide so your team can apply them.")],
+            cli_eyebrow="Clients", cli_title="They trusted us", cli_lead="Businesses we have worked with on branding, design, marketing and market research.",
+            org_desc="Branding, graphic design, digital marketing and market research agency for small and medium-sized businesses. We work remotely.",
+            slogan="Design with intent, marketing with results",
+            offers=["Brand identity design", "Graphic design", "Digital marketing", "Market research"]),
+}
+
+def lang_of(path): return "en" if path.startswith("/en/") else "es"
+
+def org(lang):
+    u = UI[lang]
+    return {"@context": "https://schema.org", "@type": "ProfessionalService", "@id": BASE + "/#trazzo",
+            "name": "Trazzo", "url": BASE + ("/en/" if lang == "en" else "/"), "email": MAIL, "logo": BASE + "/img/trazzo-logo.png",
+            "image": BASE + "/img/og-trazzo.png", "slogan": u["slogan"], "description": u["org_desc"],
+            "areaServed": {"@type": "Country", "name": "España" if lang == "es" else "Spain"}, "knowsLanguage": ["es", "en"],
+            "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": n}} for n in u["offers"]]}
 
 def esc(s): return html.escape(s, quote=True)
 
@@ -44,26 +100,39 @@ BRUSH = '<svg viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"
 def hl(word): return f'<span class="hl">{word}{BRUSH}</span>'
 
 def page(path, title, desc, body, schema=None, crumbs=None, kind="website"):
+    lang = lang_of(path); u = UI[lang]
     url = BASE + path
-    nav = "".join(f'<li><a href="{h}"{" aria-current=page" if h == path else ""}>{t}</a></li>' for h, t in NAV)
-    ld = [ORG]
+    nav = "".join(f'<li><a href="{h}"{" aria-current=page" if h == path else ""}>{t}</a></li>' for h, t in NAVS[lang])
+    alt = ALTS.get(path)
+    hreflang = ""
+    if alt:
+        es_p, en_p = (path, alt) if lang == "es" else (alt, path)
+        hreflang = (f'<link rel="alternate" hreflang="es" href="{BASE}{es_p}">\n<link rel="alternate" hreflang="en" href="{BASE}{en_p}">\n'
+                    f'<link rel="alternate" hreflang="x-default" href="{BASE}{es_p}">\n')
+    other = "en" if lang == "es" else "es"
+    switch = (f'<a class="lang" href="{alt}" hreflang="{other}" lang="{other}" aria-label="{u["switch_label"]}">'
+              f'<b>{lang.upper()}</b><span>/</span>{u["switch"]}</a>') if alt else ""
+    ld = [org(lang)]
     if crumbs:
         ld.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-            {"@type": "ListItem", "position": i + 1, "name": n, "item": BASE + u} for i, (n, u) in enumerate(crumbs)]})
+            {"@type": "ListItem", "position": i + 1, "name": n, "item": BASE + p} for i, (n, p) in enumerate(crumbs)]})
     if schema: ld += schema
     crumb_html = ""
     if crumbs and len(crumbs) > 1:
-        crumb_html = '<div class="crumbbar"><nav class="crumbs wrap" aria-label="Migas de pan">' + " › ".join(
-            f'<a href="{u}">{n}</a>' if i < len(crumbs) - 1 else n for i, (n, u) in enumerate(crumbs)) + "</nav></div>"
+        crumb_html = f'<div class="crumbbar"><nav class="crumbs wrap" aria-label="{u["crumbs"]}">' + " › ".join(
+            f'<a href="{p}">{n}</a>' if i < len(crumbs) - 1 else n for i, (n, p) in enumerate(crumbs)) + "</nav></div>"
+    home = "/en/" if lang == "en" else "/"
+    flinks = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in u["foot_links"])
+    fmore = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in u["foot_more"])
     return f"""<!DOCTYPE html>
-<html lang="es">
+<html lang="{u['html']}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{url}">
-<meta name="robots" content="index,follow">
+{hreflang}<meta name="robots" content="index,follow">
 <meta name="theme-color" content="#111111">
 <meta property="og:type" content="{kind}">
 <meta property="og:site_name" content="Trazzo">
@@ -71,7 +140,7 @@ def page(path, title, desc, body, schema=None, crumbs=None, kind="website"):
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{BASE}/img/og-trazzo.png">
-<meta property="og:locale" content="es_ES">
+<meta property="og:locale" content="{u['locale']}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/img/favicon.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
@@ -83,33 +152,30 @@ def page(path, title, desc, body, schema=None, crumbs=None, kind="website"):
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body>
-<a class="skip" href="#main">Saltar al contenido</a>
+<a class="skip" href="#main">{u['skip']}</a>
 <header class="top"><div class="wrap nav" id="nav">
-<a class="logo" href="/" aria-label="Trazzo, inicio"><img src="/img/trazzo-logo-blanco.png" alt="Trazzo" width="600" height="123"></a>
-<button class="menu-btn" aria-expanded="false" aria-controls="menu" id="menu-btn">Menú</button>
+<a class="logo" href="{home}" aria-label="{u['home']}"><img src="/img/trazzo-logo-blanco.png" alt="Trazzo" width="600" height="123"></a>
 <ul id="menu">{nav}</ul>
-<a class="btn coral cta" href="/contacto/">Hablemos</a>
+{switch}
+<a class="btn coral cta" href="{u['contact']}">{u['cta_nav']}</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="menu" id="menu-btn">{u['menu']}</button>
 </div></header>
 <main id="main">
 {crumb_html}
 {body}
 </main>
 <section class="cta-band"><div class="wrap row">
-<h2>¿Tienes un proyecto en mente? Hablemos.</h2>
-<div><p style="max-width:34ch;font-size:18px">Cuéntanos qué necesitas y te respondemos en 48 horas con los siguientes pasos.</p>
-<a class="btn" href="/contacto/">Cuéntanos tu proyecto</a></div>
+<h2>{u['band_h']}</h2>
+<div><p style="max-width:34ch;font-size:18px">{u['band_p']}</p>
+<a class="btn" href="{u['contact']}">{u['band_btn']}</a></div>
 </div></section>
 <footer><div class="wrap">
 <div class="cols">
 <div><img src="/img/trazzo-logo-blanco.png" alt="Trazzo" width="600" height="123" loading="lazy">
-<p>Agencia de diseño y marketing.<br>Diseño con intención y marketing con resultados.<br>Trabajamos en remoto con empresas de toda España.</p>
+<p>{u['foot_p']}</p>
 <p class="mail">{MAIL}</p></div>
-<div><h3>Servicios</h3><ul>
-<li><a href="/branding/">Diseño de marca</a></li><li><a href="/diseno-grafico/">Diseño gráfico</a></li>
-<li><a href="/marketing-digital/">Marketing digital</a></li><li><a href="/estudios-de-mercado/">Estudios de mercado</a></li></ul></div>
-<div><h3>Trazzo</h3><ul>
-<li><a href="/agencia/">La agencia</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contacto/">Contacto</a></li>
-<li><a href="/aviso-legal/">Aviso legal y privacidad</a></li></ul></div>
+<div><h3>{u['foot_svc']}</h3><ul>{flinks}</ul></div>
+<div><h3>Trazzo</h3><ul>{fmore}</ul></div>
 </div>
 <p class="legal">© 2026 Trazzo</p>
 </div></footer>
@@ -127,46 +193,45 @@ def faq(items):
     return h, s
 
 def faq_section(title, fh, cls=""):
-    return f'<section class="{cls}"><div class="wrap two"><div><p class="eyebrow">Dudas</p><h2>{title}</h2></div><div class="reveal">{fh}</div></div></section>'
+    return f'<section class="{cls}"><div class="wrap two"><div><p class="eyebrow">{UI[LANG]["faq"]}</p><h2>{title}</h2></div><div class="reveal">{fh}</div></div></section>'
 
 def service_schema(name, desc, path):
     return {"@context": "https://schema.org", "@type": "Service", "name": name, "description": desc,
-            "provider": {"@id": BASE + "/#trazzo"}, "areaServed": {"@type": "Country", "name": "España"}, "url": BASE + path}
+            "provider": {"@id": BASE + "/#trazzo"}, "areaServed": {"@type": "Country", "name": "España" if LANG == "es" else "Spain"}, "url": BASE + path}
 
-def page_hero(eyebrow, h1, lead, chips, cta="Pedir propuesta"):
+def page_hero(eyebrow, h1, lead, chips, cta=None):
+    u = UI[LANG]
     ch = "".join(f'<span class="chip">{c}</span>' for c in chips)
     return f"""<section class="page-hero"><div class="wrap two">
 <div><p class="eyebrow">{eyebrow}</p><h1>{h1}</h1>
 <p class="lead">{lead}</p>
-<div class="actions"><a class="btn coral" href="/contacto/">{cta}</a></div></div>
-<div class="chips" aria-label="Qué incluye">{ch}</div>
+<div class="actions"><a class="btn coral" href="{u['contact']}">{cta or u['cta_hero']}</a></div></div>
+<div class="chips" aria-label="{u['includes']}">{ch}</div>
 </div></section>"""
 
-PROCESS = """<ol class="steps">
-<li class="reveal"><h3>Nos cuentas tu objetivo</h3><p>Qué quieres conseguir, para quién y con qué plazo.</p></li>
-<li class="reveal"><h3>Revisamos lo que ya tienes</h3><p>Tu marca actual, tus datos, tu competencia y lo que ya funciona.</p></li>
-<li class="key reveal"><h3>Te proponemos un plan</h3><p>Alcance, fases y entregables por escrito. No empezamos hasta que lo apruebas.</p></li>
-<li class="reveal"><h3>Trabajamos por fases</h3><p>Ves avances en cada fase y das tu opinión antes de seguir.</p></li>
-<li class="reveal"><h3>Entregamos y explicamos</h3><p>Archivos finales listos para usar y una guía para que tu equipo los aplique.</p></li>
-</ol>"""
+def steps_html(steps, key=2):
+    return '<ol class="steps">' + "".join(
+        f'<li class="{"key " if i == key else ""}reveal"><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(steps)) + "</ol>"
 
-def proceso(title="Así trabajamos contigo"):
+def proceso(title=None):
+    u = UI[LANG]
     return f'''<section class="cream"><div class="wrap">
-<div class="sec-head"><div><p class="eyebrow">Proceso</p><h2>{title}</h2></div>
-<p class="lead">Un método claro, con un plan aprobado por escrito antes de empezar. Sin sorpresas.</p></div>
-{PROCESS}</div></section>'''
+<div class="sec-head"><div><p class="eyebrow">{u['proc_eyebrow']}</p><h2>{title or u['proc_title']}</h2></div>
+<p class="lead">{u['proc_lead']}</p></div>
+{steps_html(u['steps'])}</div></section>'''
 
 def clientes_section(cls="cream"):
     if not CLIENTES:
         return ""
+    u = UI[LANG]
     items = ""
     for c in CLIENTES:
         inner = (f'<img src="{c["logo"]}" alt="{esc(c["nombre"])}" loading="lazy">' if c.get("logo")
                  else f'<span class="word">{esc(c["nombre"])}</span>')
         items += f'<div class="client reveal">{inner}</div>'
     return f'''<section class="{cls}"><div class="wrap">
-<div class="sec-head"><div><p class="eyebrow">Clientes</p><h2>Han confiado en nosotros</h2></div>
-<p class="lead">Empresas con las que hemos trabajado en marca, diseño, marketing y estudios de mercado.</p></div>
+<div class="sec-head"><div><p class="eyebrow">{u['cli_eyebrow']}</p><h2>{u['cli_title']}</h2></div>
+<p class="lead">{u['cli_lead']}</p></div>
 <div class="clients">{items}</div></div></section>'''
 
 PAGES = []
@@ -492,9 +557,291 @@ add("/blog/", "Blog de marca, diseño y marketing para pymes | Trazzo",
     + f"""<section><div class="wrap"><div class="cards">{cards}</div></div></section>""",
     crumbs=[("Inicio", "/"), ("Blog", "/blog/")], priority="0.7")
 
+# =====================================================================
+# VERSIÓN EN INGLÉS (/en/)
+# =====================================================================
+LANG = "en"
+SERVICES_EN = [
+ ("/en/branding/", "Brand design", "Logo, palette, typography, tone of voice and guidelines. A consistent identity your team knows how to use."),
+ ("/en/graphic-design/", "Graphic design", "Stationery, packaging, presentations, catalogues and social media templates in your identity."),
+ ("/en/digital-marketing/", "Digital marketing", "Strategy, social media, content and SEO so the right customers can find you."),
+ ("/en/market-research/", "Market research", "Competitors, pricing, demand and mystery shopping before you launch, open or change."),
+]
+svc_rows_en = "".join(f'<li class="reveal"><a href="{u}"><span class="n">0{i+1}</span><h3>{t}</h3><p>{d}</p><span class="go" aria-hidden="true">→</span></a></li>'
+                      for i, (u, t, d) in enumerate(SERVICES_EN))
+marquee_en = "".join(f"<span>{t}</span>" for t in ["Branding", "Visual identity", "Graphic design", "Packaging", "Social media", "SEO", "Strategy", "Market research"])
+
+# ---------- Home
+add("/en/", "Trazzo · Branding and marketing agency for small businesses",
+    "Branding and marketing agency for small and medium-sized businesses: brand design, graphic design, digital marketing and market research.",
+    f"""<section class="hero"><div class="wrap grid">
+<div><p class="eyebrow">Design and marketing agency</p>
+<h1>Brands with intent for businesses ready to {hl('grow')}</h1>
+<p class="lead">At Trazzo we create brands, graphic design and marketing strategies with a reason behind them. First we understand your market; then we turn it into an image and a plan that work.</p>
+<div class="actions"><a class="btn coral" href="/en/contact/">Tell us about your project</a><a class="btn ghost" href="#services">Our services</a></div>
+<p class="note">For small businesses, start-ups and growing brands. Fully remote.</p></div>
+{HERO_ART}
+</div></section>
+<div class="marquee" aria-hidden="true"><div class="track">{marquee_en}{marquee_en}</div></div>
+<section id="services"><div class="wrap">
+<div class="sec-head"><div><p class="eyebrow">Services</p><h2>Everything your brand needs</h2></div>
+<p class="lead">From research to launch, in one team. Hire a single service or the whole project.</p></div>
+<ul class="svc">{svc_rows_en}</ul></div></section>
+<section class="dark"><div class="wrap">
+<div class="sec-head"><div><p class="eyebrow">Why Trazzo</p><h2>Design with intent: every decision has a reason</h2></div>
+<p class="lead">Many brands are designed on taste alone. At Trazzo every colour, message and channel comes from understanding your customers and your competitors.</p></div>
+<div class="pillars">
+<div class="pillar reveal">{ICONS['analisis']}<h3>Research before design</h3><p>We study your market, your competitors and your customers before proposing anything.</p></div>
+<div class="pillar reveal">{ICONS['plan']}<h3>A written, approved plan</h3><p>You know what you will get, in which phases and by when.</p></div>
+<div class="pillar reveal">{ICONS['persona']}<h3>One point of contact</h3><p>A single contact from start to finish, who coordinates the specialists on each project.</p></div>
+<div class="pillar reveal">{ICONS['entrega']}<h3>Ready to use</h3><p>Final files, templates and a guide so your team can put it all to work.</p></div>
+</div></div></section>
+{clientes_section("")}
+{proceso()}
+""", crumbs=None, priority="0.9")
+
+# ---------- Branding
+f_items = [
+    ("What does a brand identity project include?", "Usually: market and competitor research, brand concept, logo and its versions, colour palette, typography, tone of voice and brand guidelines with application examples. We agree the exact scope in the proposal."),
+    ("How long does a branding project take?", "It depends on the scope. A logo with its basic system usually takes a few weeks; a full identity with guidelines takes a little longer. The proposal includes a phased timeline."),
+    ("Can a brand be refreshed without starting from scratch?", "Yes. A redesign can keep what your customers already recognise, such as a colour or a symbol, and modernise the rest. We decide together after reviewing your current brand."),
+    ("Which files do I get at the end?", "Your logo in every format (vector, PNG, colour and black-and-white versions), the palette with its codes, the typefaces and the brand guidelines as a PDF."),
+]
+fh, fs = faq(f_items)
+add("/en/branding/", "Brand identity design for small businesses | Trazzo",
+    "Logo design, visual identity and brand guidelines for small businesses. We research your market before designing and work to an approved plan.",
+    page_hero("Brand design", "Brand identity design for small businesses",
+              "A brand is more than a logo: it's how people recognise you, what you stand for and how your team applies it every day. We design consistent identities, grounded in your market and easy to use.",
+              ["Market research", "Concept and positioning", "Logo and versions", "Palette and typography", "Tone of voice", "Brand guidelines"])
+    + f"""<section><div class="wrap two">
+<div class="reveal"><h2>When should you work on your brand?</h2>
+<p>When you're launching a business, when your image no longer reflects what you do, when you grow and every team applies the brand differently, or when you want to reach a new audience.</p>
+<p>We always start the same way: understanding who you're talking to and how your competitors present themselves. That way your brand isn't just beautiful, it sets you apart.</p></div>
+<div class="reveal"><h2>Guidelines that keep your image consistent</h2>
+<p>Brand guidelines explain how to use the logo, colours, typography and tone, with real examples: social media, stationery, documents, signage. They stop everyone from improvising.</p>
+<p><a class="btn ghost" href="/en/blog/what-brand-guidelines-include/">What brand guidelines include</a></p></div>
+</div></section>
+{proceso("How we design your brand")}
+{faq_section("Brand design FAQ", fh)}
+""", schema=[fs, service_schema("Brand identity design", "Logo, visual identity and brand guidelines.", "/en/branding/")],
+    crumbs=[("Home", "/en/"), ("Brand design", "/en/branding/")])
+
+# ---------- Graphic design
+f_items = [
+    ("Can you design materials if I already have a brand?", "Yes. We work from your brand guidelines, or from your logo and colours if you don't have guidelines, and adapt every piece so it's consistent with the rest."),
+    ("Do you prepare print-ready files?", "Yes. We deliver files with the colour profile, bleed and format your printer asks for, plus a digital version."),
+    ("Can you design templates I can edit myself?", "Yes. We prepare editable templates for social media, presentations or documents, so your team can create new content without losing the look."),
+]
+fh, fs = faq(f_items)
+add("/en/graphic-design/", "Graphic design for small businesses | Trazzo",
+    "Graphic design for small businesses: stationery, packaging, presentations, catalogues and social media templates, consistent with your brand.",
+    page_hero("Graphic design", "Graphic design that gets the details right",
+              "Every piece your customers see speaks for your brand. We design clear, consistent materials ready for print or online.",
+              ["Stationery", "Packaging and labels", "Presentations", "Catalogues and brochures", "Signage", "Social media templates"])
+    + f"""<section><div class="wrap">
+<div class="sec-head"><div><p class="eyebrow">What we design</p><h2>Designed for real-world use</h2></div></div>
+<div class="cards">
+<div class="card reveal"><h3>Packaging and labels</h3><p>Designed for the point of sale: what customers see first, what information they need and how to stand out from competitors.</p></div>
+<div class="card reveal"><h3>Presentations</h3><p>Sales and company presentations that make sense without anyone presenting them, as editable templates.</p></div>
+<div class="card reveal"><h3>Social media</h3><p>Templates and assets that keep your identity intact, whoever on the team posts them.</p></div>
+<div class="card reveal"><h3>Print</h3><p>Catalogues, brochures, signage and stationery with print-ready files.</p></div>
+</div></div></section>
+{proceso()}
+{faq_section("Graphic design FAQ", fh)}
+""", schema=[fs, service_schema("Graphic design", "Stationery, packaging, presentations, catalogues and social media templates.", "/en/graphic-design/")],
+    crumbs=[("Home", "/en/"), ("Graphic design", "/en/graphic-design/")])
+
+# ---------- Digital marketing
+f_items = [
+    ("Can you manage our social media every month?", "We can prepare the strategy, calendar and templates for your team to post, or take care of content creation. We decide based on your time and budget."),
+    ("Do you do SEO?", "Yes. We work on your website structure, copy and content around what your customers search for, and we bring in technical SEO specialists for projects that need them."),
+    ("When will we see results?", "Campaigns can deliver results within weeks; SEO and social media usually need several months of steady work. The plan tells you what to expect and how we'll measure it."),
+]
+fh, fs = faq(f_items)
+add("/en/digital-marketing/", "Digital marketing for small businesses: social media and SEO | Trazzo",
+    "Digital marketing for small businesses: marketing plan, social media, content and SEO. A strategy built on your customers and competitors, with clear goals.",
+    page_hero("Digital marketing", "Digital marketing for small businesses, with a plan and with data",
+              "Posting without a strategy is exhausting and doesn't sell. We help you decide who to talk to, on which channels and with which messages, and measure whether it works.",
+              ["Marketing plan", "Social media strategy", "Content creation", "SEO", "Launch campaigns", "Measurement"])
+    + f"""<section><div class="wrap two">
+<div class="reveal"><h2>Strategy first, channels second</h2>
+<p>We start by understanding your customers: what they look for, where they are and what convinces them. With that, and with what your competitors do, we choose the channels that make sense for you and the ones that don't.</p></div>
+<div class="reveal"><h2>Content that works for you</h2>
+<p>A good article or service page keeps bringing visitors for months. That's why we make sure your website answers what your customers search for on Google.</p>
+<p><a class="btn ghost" href="/en/blog/how-to-write-a-brand-brief/">How to write a brief</a></p></div>
+</div></section>
+{proceso()}
+{faq_section("Digital marketing FAQ", fh)}
+""", schema=[fs, service_schema("Digital marketing", "Marketing plan, social media, content and SEO.", "/en/digital-marketing/")],
+    crumbs=[("Home", "/en/"), ("Digital marketing", "/en/digital-marketing/")])
+
+# ---------- Market research
+f_items = [
+    ("What is a bespoke market research study?", "It's an analysis designed around a specific decision: where to open, what price to set, whether a product or service has demand, or how your brand compares with competitors. We start from your goal and the information you already have."),
+    ("Which sources do you use?", "Official public sources such as national statistics offices, Google search data, public competitor information, reviews and, when needed, mystery shopping. Every figure in the report is sourced."),
+    ("What do I get at the end?", "A spreadsheet with all the data and its sources, so you can check and update it, and a PDF report with conclusions and recommendations."),
+    ("What is mystery shopping?", "Contacting competitors the way a real customer would, to learn about their pricing, service and sales process. It follows the same script for everyone and the results are recorded."),
+]
+fh, fs = faq(f_items)
+add("/en/market-research/", "Bespoke market research for small businesses | Trazzo",
+    "Market research for small businesses: competitors, pricing, demand, location and mystery shopping. Methodology approved before we start, every figure sourced.",
+    page_hero("Market research", "Market research to decide before you invest",
+              "Before opening a new location, launching a product or changing your prices, it pays to know what's out there. We prepare studies with verifiable data, built around a specific decision.",
+              ["Competitors", "Pricing", "Demand and trends", "Location", "Mystery shopping", "Brand benchmark"])
+    + f"""<section><div class="wrap">
+<div class="sec-head"><div><p class="eyebrow">Types of study</p><h2>One question, one study</h2></div>
+<p class="lead">Each study answers a specific decision your business needs to make.</p></div>
+<div class="cards">
+<div class="card reveal"><h3>Where to open</h3><p>We compare areas on the same criteria: population, income, demand and competition, and rank them.</p></div>
+<div class="card reveal"><h3>Product or service viability</h3><p>Demand, existing supply and launch price before you bring something new to market.</p></div>
+<div class="card reveal"><h3>Customer acquisition review</h3><p>Why customers aren't coming in: visibility, reviews and what the first contact with your business is like.</p></div>
+<div class="card reveal"><h3>Pricing and mystery shopping</h3><p>Competitors' prices, terms and service, using the same script for all of them.</p></div>
+<div class="card reveal"><h3>Benchmark and forecast</h3><p>How you compare with competitors and what volume of customers you can expect.</p></div>
+</div></div></section>
+<section class="cream"><div class="wrap">
+<div class="sec-head"><div><p class="eyebrow">Methodology</p><h2>Proven methods, bespoke reports</h2></div>
+<p class="lead">We have ready-made methodologies for each type of study, but no two reports are the same.</p></div>
+{steps_html([("Your goal", "The decision you need to make."), ("Your information", "The data you already have, so nothing is duplicated."), ("Your questions", "What you want to know or compare."), ("Methodology for approval", "We propose sources, methods and deliverables. We don't start without your go-ahead."), ("The report", "Spreadsheet with sources and PDF with conclusions.")], key=3)}
+</div></section>
+<section class="dark"><div class="wrap two">
+<div><p class="eyebrow">Rigour</p><h2>How we handle data</h2></div>
+<ul class="list reveal"><li>Every figure has a source.</li><li>We keep data separate from opinion.</li><li>We flag when a figure is an estimate.</li><li>Your company's data is never used for another client.</li></ul>
+</div></section>
+{faq_section("Market research FAQ", fh)}
+""", schema=[fs, service_schema("Market research", "Competitor, pricing, demand and location analysis and mystery shopping.", "/en/market-research/")],
+    crumbs=[("Home", "/en/"), ("Market research", "/en/market-research/")])
+
+# ---------- The agency
+add("/en/agency/", "The agency: who we are and how we work | Trazzo",
+    "Trazzo is a branding and marketing agency for small businesses that brings design and market research together. We work remotely.",
+    page_hero("The agency", "Design and research, in one agency",
+              "Trazzo was created to bring together two things that usually live apart: design and market research. We like brands to look good, but above all to work.",
+              ["Brand design", "Graphic design", "Digital marketing", "Market research"], cta="Tell us about your project")
+    + """<section><div class="wrap two">
+<div class="reveal"><p class="eyebrow">Who we are</p><h2>A close-knit team with a clear method</h2></div>
+<div class="reveal"><p class="lead">We work with small businesses that are launching, growing or refreshing their image. We listen, research your market, send you a written plan and, once you approve it, get to work.</p>
+<p>Every project has a creative lead who is your point of contact from start to finish and, depending on what you need, coordinates specialists in SEO, web development or production.</p>
+<p>We work remotely, by video call and email, in Spanish and English.</p></div>
+</div></section>
+<section class="dark"><div class="wrap">
+<div class="sec-head"><div><p class="eyebrow">Values</p><h2>What matters to us on every project</h2></div></div>
+<div class="pillars">
+<div class="pillar reveal">""" + ICONS['analisis'] + """<h3>Intent</h3><p>Every design decision has a reason we can explain.</p></div>
+<div class="pillar reveal">""" + ICONS['plan'] + """<h3>Clarity</h3><p>From day one you know what you'll get and when.</p></div>
+<div class="pillar reveal">""" + ICONS['entrega'] + """<h3>Sourced data</h3><p>Anything we state in a study can be checked.</p></div>
+<div class="pillar reveal">""" + ICONS['persona'] + """<h3>Confidentiality</h3><p>Your company's information stays within your project.</p></div>
+</div></div></section>
+""" + clientes_section("cream"),
+    crumbs=[("Home", "/en/"), ("The agency", "/en/agency/")], priority="0.5")
+
+# ---------- Contact
+add("/en/contact/", "Contact: request a proposal | Trazzo",
+    "Tell us about your branding, design, marketing or market research project and we'll reply within 48 hours with the next steps.",
+    f"""<section class="page-hero"><div class="wrap two">
+<div><p class="eyebrow">Contact</p><h1>Tell us about your project</h1>
+<p class="lead">Write to us and we'll reply within 48 working hours. If you include these points, our first reply will already be useful:</p>
+<ul class="list"><li>What your business does and who it sells to.</li><li>What you need: branding, design, marketing or a study.</li><li>When you need it by.</li><li>Whether you already have a brand, website or data.</li></ul></div>
+<div class="card" style="color:#111"><h2 style="font-size:clamp(28px,3vw,40px)">Write to us</h2>
+<p>Email:</p><p class="mail" id="mail" style="font-size:20px">{MAIL}</p>
+<p><a class="btn coral" id="mail-btn" href="#mail">Send an email</a></p>
+<p class="meta">We work remotely, in Spanish and English. Meetings are held by video call.</p></div>
+</div></section>
+<script>{{const m=document.getElementById('mail').textContent.trim();document.getElementById('mail-btn').href='mail'+'to:'+m+'?subject=Project%20for%20Trazzo'}}</script>
+""", crumbs=[("Home", "/en/"), ("Contact", "/en/contact/")], priority="0.6")
+
+# ---------- Legal notice
+add("/en/legal-notice/", "Legal notice and privacy | Trazzo",
+    "Legal notice and privacy policy for the Trazzo website.",
+    f"""<section><div class="wrap"><div class="article">
+<h1>Legal notice and privacy</h1>
+<p><b>Owner:</b> Eva Moreno Castillo, trading as Trazzo. <b>Tax ID (NIF):</b> [completar]. <b>Email:</b> {MAIL}.</p>
+<h2>Use of this website</h2><p>This website provides information about Trazzo's services. Its text, images and designs belong to Trazzo and may not be reproduced without permission.</p>
+<h2>Personal data</h2><p>If you email us, we use your details only to reply and, if we end up working together, to manage the project. We don't share them with third parties or use them to send you advertising. You can ask us to delete them by writing to the contact email.</p>
+<h2>Cookies</h2><p>This website does not use its own tracking or advertising cookies. Fonts are loaded from Google Fonts.</p>
+<p>The Spanish version of this notice is the legally binding one.</p>
+</div></div></section>
+""", crumbs=[("Home", "/en/"), ("Legal notice", "/en/legal-notice/")], priority="0.2")
+
+# ---------- Blog
+POSTS_EN = [
+ dict(slug="how-to-write-a-brand-brief", title="How to write a brand brief (with template)",
+  desc="What a brand brief is, the questions it should answer and a template to prepare yours before talking to an agency.",
+  intro="A good brief saves weeks of back and forth. It's the document where you explain who you are, who you're talking to and what you need, so whoever designs your brand starts on the right foot.",
+  body="""<h2>What is a brand brief?</h2>
+<p>It's a short document, one or two pages, that sums up your business and what you expect from the project. It doesn't need to be perfect: it needs to be honest and specific.</p>
+<h2>The questions it should answer</h2>
+<h3>1. Your business</h3><p>What you do, since when and what makes you different. If you don't know what makes you different, say so: it's one of the things the project will work on.</p>
+<h3>2. Your customer</h3><p>Who you sell to. The more specific, the better: "young families in the north of town looking for a service they can trust" is more useful than "everyone".</p>
+<h3>3. Your competitors</h3><p>Three or four businesses your customers compare you with, and what you like and dislike about how they present themselves.</p>
+<h3>4. The project goal</h3><p>Why now: a launch, a new audience, growth, an image that has aged…</p>
+<h3>5. What to keep</h3><p>If you already have a brand, which elements your customers recognise and you don't want to lose.</p>
+<h3>6. Deliverables, timing and budget</h3><p>What you need to receive, by when and what budget you have in mind. A rough range is enough.</p>
+<h2>Brief template</h2>
+<div class="tpl"><p><b>Company:</b> what we do and since when.<br><b>Ideal customer:</b> who they are, what they want, what worries them.<br><b>Competitors:</b> 3–4 names and what we think of their image.<br><b>Goal:</b> what we want to achieve with this project.<br><b>To keep:</b> current elements that work.<br><b>References:</b> brands we like (from any sector) and why.<br><b>Deliverables:</b> logo, guidelines, stationery, social media, website…<br><b>Timing:</b> deadline and why.<br><b>Budget:</b> rough range.</p></div>
+<h2>Common mistakes</h2>
+<ul><li>Asking for "something modern" without saying who it's for.</li><li>Copying competitors instead of standing out.</li><li>Not saying what to keep from the current brand.</li><li>Keeping the budget secret: without it, the proposal can't be tailored to you.</li></ul>
+<p>Want to go through it together? <a href="/en/contact/">Write to us</a> and we'll use it as a starting point.</p>"""),
+ dict(slug="what-brand-guidelines-include", title="What brand guidelines include and why you need them",
+  desc="The parts of a brand guidelines document (logo, colours, typography, tone of voice and applications), what it's for and when to create one.",
+  intro="Brand guidelines explain how your identity should be used. Without them, everyone applies the brand their own way and your image slowly blurs.",
+  body="""<h2>What they're for</h2>
+<p>They make sure your brand looks the same on a business card, on Instagram, in a shop window or in a presentation, whoever makes it: your team, a printer or an agency.</p>
+<h2>The parts of good brand guidelines</h2>
+<h3>Logo</h3><p>Versions (primary, horizontal, symbol), minimum size, clear space and incorrect uses.</p>
+<h3>Colours</h3><p>The palette with its codes for screen (RGB and hex) and print (CMYK or Pantone), and how much of each colour to use.</p>
+<h3>Typography</h3><p>Which typeface goes in headings and which in body text, with reference sizes and weights.</p>
+<h3>Tone of voice</h3><p>How your brand speaks: formal or informal, short or long sentences, words to use and to avoid.</p>
+<h3>Graphic elements and photography</h3><p>Icons, shapes, textures and photo style.</p>
+<h3>Applications</h3><p>Real examples: stationery, social media, email signature, presentations, signage. It's the most useful part day to day.</p>
+<h2>When do you need them?</h2>
+<ul><li>When more than one person creates content with your brand.</li><li>When you work with external suppliers.</li><li>When you open new locations or points of sale.</li><li>After a redesign, so the change is applied properly.</li></ul>
+<h2>Basic or complete</h2>
+<p>A small business can start with basic guidelines: logo, colours, typography and a few applications. A company with several teams or locations needs complete guidelines with every application and template.</p>
+<p>If you'd like guidelines for your business, <a href="/en/branding/">see how we approach brand design</a>.</p>"""),
+ dict(slug="market-research-before-opening-a-business", title="Market research before opening a business: what to look at",
+  desc="The data worth analysing before opening a business or a new location: population, income, demand, competition and pricing.",
+  intro="Opening a business or a new location is a big investment. Before you sign, compare several areas on the same criteria, using data you can check.",
+  body="""<h2>1. Population and how it's changing</h2>
+<p>How many people live in the area and how that's changing. National statistics offices (in Spain, the INE) publish population figures by town and their evolution. Age matters too: a business for families doesn't target the same people as one for older adults.</p>
+<h2>2. Household income</h2>
+<p>Official income statistics give average household income by town and often by neighbourhood. This is key for higher-priced products and services.</p>
+<h2>3. Demand</h2>
+<p>Google searches show how many people look for what you offer in an area and whether that's growing. Tools such as Google Trends and the Keyword Planner help estimate it.</p>
+<h2>4. Competition</h2>
+<p>How many similar businesses already exist, what they offer and how their customers rate them. Google Maps, reviews and each sector's public registers let you map them.</p>
+<h2>5. Prices and terms</h2>
+<p>What competitors charge for their main products or services and what payment options they offer. Mystery shopping, contacting them as a customer with a common script, reveals information you won't find on their websites.</p>
+<h2>Putting it all together</h2>
+<p>The most useful output is a ranking: each area gets a score on each criterion, and each criterion has a weight agreed before you start. That way the decision doesn't rest on impressions and you can explain it to partners or the bank.</p>
+<p>If you're thinking of opening or launching something new, <a href="/en/market-research/">see how we approach market research</a>.</p>"""),
+]
+cards_en = ""
+for p in POSTS_EN:
+    path = f"/en/blog/{p['slug']}/"
+    art = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": p["desc"],
+           "datePublished": TODAY, "dateModified": TODAY, "inLanguage": "en",
+           "author": {"@type": "Organization", "name": "Trazzo", "url": BASE + "/en/agency/"},
+           "publisher": {"@id": BASE + "/#trazzo"}, "mainEntityOfPage": BASE + path, "image": BASE + "/img/og-trazzo.png"}
+    add(path, p["title"] + " | Trazzo", p["desc"],
+        f"""<section><div class="wrap"><div class="article"><p class="eyebrow">Blog</p><h1>{p['title']}</h1>
+<p class="meta">Trazzo team · {datetime.date.fromisoformat(TODAY).strftime('%d/%m/%Y')}</p>
+<p class="lead">{p['intro']}</p>{p['body']}</div></div></section>""",
+        schema=[art], crumbs=[("Home", "/en/"), ("Blog", "/en/blog/"), (p["title"], path)], kind="article", priority="0.5")
+    cards_en += f'<div class="card reveal"><h3>{p["title"]}</h3><p>{p["desc"]}</p><a class="more" href="{path}">Read</a></div>'
+add("/en/blog/", "Branding, design and marketing blog for small businesses | Trazzo",
+    "Practical guides on brand design, brand guidelines, digital marketing and market research for small businesses.",
+    page_hero("Blog", "Practical guides to branding and marketing",
+              "Articles to help you make better decisions about your brand, your communication and your market.",
+              ["Branding", "Design", "Marketing", "Market research"], cta="Tell us about your project")
+    + f"""<section><div class="wrap"><div class="cards">{cards_en}</div></div></section>""",
+    crumbs=[("Home", "/en/"), ("Blog", "/en/blog/")], priority="0.6")
+
+LANG = "es"
+
 NOTFOUND = page("/404.html", "Página no encontrada | Trazzo", "La página que buscas no existe.",
     """<section class="page-hero"><div class="wrap"><h1>Esta página no existe</h1><p class="lead">Puede que el enlace haya cambiado.</p>
-<div class="actions"><a class="btn coral" href="/">Ir al inicio</a></div></div></section>""").replace('content="index,follow"', 'content="noindex"')
+<div class="actions"><a class="btn coral" href="/">Ir al inicio</a></div>
+<p class="lead" lang="en" style="margin-top:40px">This page doesn't exist. <a href="/en/">Go to the English home page</a>.</p></div></section>""").replace('content="index,follow"', 'content="noindex"')
 
 def write(rel, content):
     full = os.path.join(OUT, rel.lstrip("/"))
@@ -507,8 +854,16 @@ for p in PAGES:
     assert len(p["desc"]) <= 160, (p["path"], len(p["desc"]))
     write(p["path"], page(p["path"], p["title"], p["desc"], p["body"], p["schema"], p["crumbs"], p["kind"]))
 write("/404.html", NOTFOUND)
-sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
-    f"  <url><loc>{BASE}{p['path']}</loc><lastmod>{p['lastmod']}</lastmod><priority>{p['priority']}</priority></url>\n" for p in PAGES) + "</urlset>\n"
+def sm_alt(path):
+    alt = ALTS.get(path)
+    if not alt: return ""
+    es_p, en_p = (path, alt) if lang_of(path) == "es" else (alt, path)
+    return (f'<xhtml:link rel="alternate" hreflang="es" href="{BASE}{es_p}"/>'
+            f'<xhtml:link rel="alternate" hreflang="en" href="{BASE}{en_p}"/>')
+sm = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "".join(
+    f"  <url><loc>{BASE}{p['path']}</loc>{sm_alt(p['path'])}<lastmod>{p['lastmod']}</lastmod><priority>{p['priority']}</priority></url>\n" for p in PAGES) + "</urlset>\n")
+missing = [p["path"] for p in PAGES if p["path"] not in ALTS]
+assert not missing, missing
 write("/sitemap.xml", sm)
 write("/CNAME", BASE.split("//")[1] + "\n")
 write("/robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")

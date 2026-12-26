@@ -198,3 +198,9 @@ footer .legal{border-top:1px solid #2c2c2c;margin-top:40px;padding-top:20px;font
 @keyframes fb{50%{transform:translate(8px,10px) rotate(4deg)}}
 @keyframes fc{50%{transform:scale(1.08)}}
 @keyframes draw{to{stroke-dashoffset:0}}
+
+/* Selector de idioma */
+.lang{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.28);color:#bbb;text-decoration:none;font-size:14px;font-weight:600;letter-spacing:.04em}
+.lang b{color:#fff}.lang span{opacity:.5}
+.lang:hover{border-color:var(--coral);color:var(--coral)}
+@media(max-width:1180px){.nav ul{order:10}.lang{margin-left:auto}.menu-btn{margin-left:0}}
