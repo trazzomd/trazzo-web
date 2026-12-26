@@ -25,19 +25,19 @@ TODAY = datetime.date(2026, 12, 26).isoformat()
 LANG = "es"  # idioma de las páginas que se están definiendo (se cambia a "en" más abajo)
 
 NAVS = {
- "es": [("/branding/", "Branding"), ("/diseno-grafico/", "Diseño gráfico"),
-        ("/marketing-digital/", "Marketing digital"), ("/estudios-de-mercado/", "Estudios de mercado"),
-        ("/agencia/", "La agencia"), ("/blog/", "Blog")],
- "en": [("/en/branding/", "Branding"), ("/en/graphic-design/", "Graphic design"),
-        ("/en/digital-marketing/", "Digital marketing"), ("/en/market-research/", "Market research"),
-        ("/en/agency/", "The agency"), ("/en/blog/", "Blog")],
+ "es": [("/branding/", "Branding"), ("/diseno-grafico/", "Diseño"),
+        ("/marketing-digital/", "Marketing"), ("/estudios-de-mercado/", "Estudios"),
+        ("/ia-y-automatizacion/", "IA"), ("/academia/", "Academia"), ("/agencia/", "Agencia"), ("/blog/", "Blog")],
+ "en": [("/en/branding/", "Branding"), ("/en/graphic-design/", "Design"),
+        ("/en/digital-marketing/", "Marketing"), ("/en/market-research/", "Research"),
+        ("/en/ai-automation/", "AI"), ("/en/academy/", "Academy"), ("/en/agency/", "Agency"), ("/en/blog/", "Blog")],
 }
 
 # Equivalencias entre páginas en español e inglés (para el selector de idioma y Google)
 ALTS = {
  "/": "/en/", "/branding/": "/en/branding/", "/diseno-grafico/": "/en/graphic-design/",
  "/marketing-digital/": "/en/digital-marketing/", "/estudios-de-mercado/": "/en/market-research/",
- "/agencia/": "/en/agency/", "/contacto/": "/en/contact/", "/aviso-legal/": "/en/legal-notice/", "/blog/": "/en/blog/",
+ "/agencia/": "/en/agency/", "/ia-y-automatizacion/": "/en/ai-automation/", "/academia/": "/en/academy/", "/contacto/": "/en/contact/", "/aviso-legal/": "/en/legal-notice/", "/blog/": "/en/blog/",
  "/blog/como-preparar-un-brief-de-marca/": "/en/blog/how-to-write-a-brand-brief/",
  "/blog/que-incluye-un-manual-de-marca/": "/en/blog/what-brand-guidelines-include/",
  "/blog/estudio-de-mercado-para-abrir-un-negocio/": "/en/blog/market-research-before-opening-a-business/",
@@ -50,7 +50,7 @@ UI = {
             band_h="¿Tienes un proyecto en mente? Hablemos.", band_p="Cuéntanos qué necesitas y te respondemos en 48 horas con los siguientes pasos.",
             band_btn="Cuéntanos tu proyecto",
             foot_p="Agencia de diseño y marketing.<br>Diseño con intención y marketing con resultados.<br>Trabajamos en remoto con empresas de cualquier país.",
-            foot_svc="Servicios", foot_links=[("/branding/", "Diseño de marca"), ("/diseno-grafico/", "Diseño gráfico"), ("/marketing-digital/", "Marketing digital"), ("/estudios-de-mercado/", "Estudios de mercado")],
+            foot_svc="Servicios", foot_links=[("/branding/", "Diseño de marca"), ("/diseno-grafico/", "Diseño gráfico"), ("/marketing-digital/", "Marketing digital"), ("/estudios-de-mercado/", "Estudios de mercado"), ("/ia-y-automatizacion/", "IA y automatización"), ("/academia/", "Academia")],
             foot_more=[("/agencia/", "La agencia"), ("/blog/", "Blog"), ("/contacto/", "Contacto"), ("/aviso-legal/", "Aviso legal y privacidad")],
             switch="EN", switch_label="Read in English", faq="Dudas",
             proc_eyebrow="Proceso", proc_title="Así trabajamos contigo", proc_lead="Un método claro, con un plan aprobado por escrito antes de empezar. Sin sorpresas.",
@@ -62,13 +62,13 @@ UI = {
             cli_eyebrow="Clientes", cli_title="Han confiado en nosotros", cli_lead="Empresas con las que hemos trabajado en marca, diseño, marketing y estudios de mercado.",
             org_desc="Agencia de branding, diseño gráfico, marketing digital y estudios de mercado para pymes y negocios en crecimiento. Trabajamos en remoto.",
             slogan="Diseño con intención y marketing con resultados",
-            offers=["Diseño de identidad de marca", "Diseño gráfico", "Marketing digital", "Estudios de mercado"]),
+            offers=["Diseño de identidad de marca", "Diseño gráfico", "Marketing digital", "Estudios de mercado", "Automatización con IA", "Cursos de IA"]),
  "en": dict(html="en", locale="en_GB", skip="Skip to content", menu="Menu", home="Trazzo, home", crumbs="Breadcrumb",
             cta_nav="Let's talk", contact="/en/contact/", cta_hero="Request a proposal", includes="What's included",
             band_h="Got a project in mind? Let's talk.", band_p="Tell us what you need and we'll get back to you within 48 hours with the next steps.",
             band_btn="Tell us about your project",
             foot_p="Design and marketing agency.<br>Design with intent, marketing with results.<br>We work remotely with businesses anywhere.",
-            foot_svc="Services", foot_links=[("/en/branding/", "Brand design"), ("/en/graphic-design/", "Graphic design"), ("/en/digital-marketing/", "Digital marketing"), ("/en/market-research/", "Market research")],
+            foot_svc="Services", foot_links=[("/en/branding/", "Brand design"), ("/en/graphic-design/", "Graphic design"), ("/en/digital-marketing/", "Digital marketing"), ("/en/market-research/", "Market research"), ("/en/ai-automation/", "AI and automation"), ("/en/academy/", "Academy")],
             foot_more=[("/en/agency/", "The agency"), ("/en/blog/", "Blog"), ("/en/contact/", "Contact"), ("/en/legal-notice/", "Legal notice and privacy")],
             switch="ES", switch_label="Leer en español", faq="FAQ",
             proc_eyebrow="Process", proc_title="How we work with you", proc_lead="A clear method, with a written plan you approve before we start. No surprises.",
@@ -80,7 +80,7 @@ UI = {
             cli_eyebrow="Clients", cli_title="They trusted us", cli_lead="Businesses we have worked with on branding, design, marketing and market research.",
             org_desc="Branding, graphic design, digital marketing and market research agency for small and medium-sized businesses. We work remotely.",
             slogan="Design with intent, marketing with results",
-            offers=["Brand identity design", "Graphic design", "Digital marketing", "Market research"]),
+            offers=["Brand identity design", "Graphic design", "Digital marketing", "Market research", "AI automation", "AI courses"]),
 }
 
 def lang_of(path): return "en" if path.startswith("/en/") else "es"
@@ -283,10 +283,11 @@ SERVICIOS = [
  ("/diseno-grafico/", "Diseño gráfico", "Papelería, packaging, presentaciones, catálogos y plantillas para redes con tu identidad."),
  ("/marketing-digital/", "Marketing digital", "Estrategia, SEO, Google Ads, publicidad y gestión de redes, email marketing y analítica para conseguir clientes."),
  ("/estudios-de-mercado/", "Estudios de mercado", "Competencia, precios, demanda y mystery shopping antes de lanzar, abrir o cambiar."),
+ ("/ia-y-automatizacion/", "IA y automatización", "Agentes de IA a medida que miden, vigilan, avisan y te proponen qué hacer cada día."),
 ]
 svc_rows = "".join(f'<li class="reveal"><a href="{u}"><span class="n">0{i+1}</span><h3>{t}</h3><p>{d}</p><span class="go" aria-hidden="true">→</span></a></li>'
                    for i, (u, t, d) in enumerate(SERVICIOS))
-marquee_items = "".join(f"<span>{t}</span>" for t in ["Branding", "Identidad visual", "Diseño gráfico", "Packaging", "Redes sociales", "SEO", "Google Ads", "Meta Ads", "Email marketing", "Estudios de mercado"])
+marquee_items = "".join(f"<span>{t}</span>" for t in ["Branding", "Identidad visual", "Diseño gráfico", "Packaging", "Redes sociales", "SEO", "Google Ads", "Meta Ads", "Email marketing", "Estudios de mercado", "IA", "Automatización"])
 
 # ---------- Inicio
 add("/", "Trazzo · Agencia de branding y marketing para pymes",
@@ -464,6 +465,124 @@ add("/estudios-de-mercado/", "Estudios de mercado a medida para pymes | Trazzo",
 """, schema=[fs, service_schema("Estudios de mercado", "Análisis de competencia, precios, demanda, ubicación y mystery shopping.", "/estudios-de-mercado/")],
     crumbs=[("Inicio", "/"), ("Estudios de mercado", "/estudios-de-mercado/")])
 
+# ---------- IA y automatización
+IA_ICON = '<svg class="ico" viewBox="0 0 56 56" aria-hidden="true"><rect x="10" y="14" width="36" height="28" rx="10" fill="none" stroke="#FFF3EC" stroke-width="4"/><circle cx="22" cy="28" r="4" fill="#FF915F"/><circle cx="34" cy="28" r="4" fill="#FF915F"/><path d="M28 6v8M18 42l-4 8M38 42l4 8" stroke="#FFF3EC" stroke-width="4" stroke-linecap="round"/></svg>'
+IA_GROUPS = [
+ ("Marketing y redes sociales", [
+  ("Agente diario de redes sociales", "Cada mañana mide tus métricas de Instagram, TikTok, LinkedIn o Facebook, te avisa si algo sube o cae, explica qué publicaciones han funcionado y te propone nuevas ideas de contenido."),
+  ("Vigilante de campañas de pago", "Revisa a diario Google Ads y Meta Ads y te alerta de anuncios que gastan sin convertir, costes por cliente que se disparan o presupuestos que se agotan, con la acción recomendada en cada caso."),
+  ("Informe semanal automático", "Junta en un único resumen los datos de tu web, redes, anuncios y email, con lo más importante explicado en dos minutos de lectura."),
+  ("Contenidos con el tono de tu marca", "Borradores de publicaciones, newsletters y artículos SEO entrenados con tu manual de marca, listos para revisar y programar."),
+  ("Vigilancia de la competencia", "Te avisa cuando un competidor cambia precios, lanza un producto, publica una campaña o recibe reseñas negativas."),
+  ("Escucha de marca", "Detecta menciones de tu marca y de tu sector en redes y medios y te resume el sentimiento y los temas del momento."),
+ ]),
+ ("Clientes y ventas", [
+  ("Respuesta a reseñas", "Lee las nuevas reseñas de Google y prepara respuestas en tu tono; tú solo apruebas. Las negativas te llegan como alerta."),
+  ("Asistente para tu web o WhatsApp", "Responde preguntas frecuentes a cualquier hora, recoge los datos de contacto y pasa a tu equipo las conversaciones importantes."),
+  ("Clasificación de correos y contactos", "Detecta qué mensajes son clientes potenciales, los puntúa, los guarda en tu CRM y prepara el primer borrador de respuesta."),
+  ("Propuestas y presupuestos en minutos", "Genera propuestas a partir de tus plantillas y de los datos del cliente, con el formato y los precios de tu empresa."),
+  ("Seguimiento comercial", "Te recuerda a quién contactar, redacta los correos de seguimiento y te avisa de las oportunidades que se están enfriando."),
+ ]),
+ ("Gestión y operaciones", [
+  ("Facturas, tickets y documentos", "Lee facturas, albaranes o formularios, extrae los datos y los pasa a tu hoja de cálculo o programa de gestión."),
+  ("Actas de reuniones", "Transcribe la reunión, resume las decisiones y envía a cada persona sus tareas con fecha."),
+  ("Asistente con tus documentos", "Un buscador inteligente que responde a tu equipo con tus manuales, procedimientos y archivos internos."),
+  ("Informes de dirección", "Cuadro de mando que se actualiza solo con ventas, costes y objetivos, y te explica en lenguaje claro qué ha cambiado."),
+  ("Atención y soporte interno", "Respuestas a las dudas habituales del equipo sobre procesos, vacaciones o herramientas."),
+ ]),
+ ("Datos y mercado", [
+  ("Estudio de mercado vivo", "Actualiza cada mes datos públicos de población, demanda y competencia de tus zonas y te avisa de los cambios."),
+  ("Seguimiento de precios", "Recoge los precios publicados por tu competencia y te muestra cómo evolucionan frente a los tuyos."),
+  ("Análisis de opiniones", "Analiza cientos de reseñas o encuestas y te dice qué valoran tus clientes, qué les molesta y qué piden."),
+ ]),
+]
+def ia_groups_html(groups, eyebrow):
+    out = ""
+    for title, items in groups:
+        cards = "".join(f'<div class="card reveal"><h3>{t}</h3><p>{d}</p></div>' for t, d in items)
+        out += f'<div class="ia-group"><p class="eyebrow">{eyebrow}</p><h2>{title}</h2><div class="cards">{cards}</div></div>'
+    return out
+f_items = [
+    ("¿Necesito saber de inteligencia artificial?", "No. Nosotros diseñamos, configuramos y mantenemos la automatización. Tú recibes los avisos, informes o borradores en el canal que ya usas: correo, WhatsApp, Slack o una hoja de cálculo."),
+    ("¿Qué herramientas utilizáis?", "Elegimos las que mejor encajan en cada caso: modelos de IA como ChatGPT, Claude o Gemini, plataformas de automatización como Make, n8n o Zapier, y las conexiones oficiales de Google, Meta y otras herramientas que ya uses."),
+    ("¿Qué pasa con mis datos?", "Diseñamos cada automatización cumpliendo el RGPD: usamos solo los datos necesarios, con servicios que ofrecen garantías de privacidad, y te explicamos por escrito qué datos se usan y dónde se guardan."),
+    ("¿Se puede automatizar cualquier proceso?", "Casi cualquier tarea repetitiva que siga unas reglas o se base en datos y textos. En el diagnóstico te decimos qué merece la pena automatizar y qué no, y cuánto tiempo puedes ahorrar."),
+    ("¿Tiene costes de mantenimiento?", "Algunas herramientas tienen una cuota mensual o un coste por uso, que pagas directamente al proveedor. En la propuesta te detallamos esos costes antes de empezar."),
+    ("¿La IA toma decisiones por mí?", "No, salvo que tú lo quieras. Lo habitual es que la IA prepare, avise y proponga, y que una persona de tu equipo apruebe lo importante."),
+]
+fh, fs = faq(f_items)
+add("/ia-y-automatizacion/", "Automatización con IA para empresas: agentes a medida | Trazzo",
+    "Automatización de procesos con inteligencia artificial para empresas: agentes que miden tus redes, vigilan tus campañas, responden y preparan informes.",
+    page_hero("IA y automatización", "Automatización con IA, hecha a medida de tu empresa",
+              "Diseñamos agentes de inteligencia artificial que trabajan cada día por ti: miden, vigilan, avisan, redactan y te proponen qué hacer. Procesos de cualquier tipo, personalizados para tu forma de trabajar.",
+              ["Agentes de IA", "Alertas automáticas", "Informes que se hacen solos", "Redes y campañas", "Ventas y clientes", "Gestión interna"])
+    + f"""<section><div class="wrap">
+<div class="sec-head"><div><p class="eyebrow">Qué podemos automatizar</p><h2>Ejemplos reales de lo que hace un agente de IA</h2></div>
+<p class="lead">Cada automatización se diseña para tu empresa. Estos son algunos de los procesos que más tiempo ahorran.</p></div>
+{ia_groups_html(IA_GROUPS, "Automatizaciones")}
+</div></section>
+<section class="dark"><div class="wrap">
+<div class="sec-head"><div><p class="eyebrow">Por qué con Trazzo</p><h2>Sabemos de IA y sabemos de marketing</h2></div>
+<p class="lead">Una automatización solo es útil si entiende tu negocio. Unimos el conocimiento técnico de la IA con años de trabajo en marca, marketing y análisis de datos.</p></div>
+<div class="pillars">
+<div class="pillar reveal">{IA_ICON}<h3>A medida</h3><p>Nada de plantillas genéricas: diseñamos cada agente para tus datos, tus herramientas y tu forma de trabajar.</p></div>
+<div class="pillar reveal">{ICONS['analisis']}<h3>Pensado para decidir</h3><p>No solo recoge datos: te dice qué ha pasado, por qué importa y qué te recomendamos hacer.</p></div>
+<div class="pillar reveal">{ICONS['plan']}<h3>Tú tienes el control</h3><p>La IA prepara y avisa; las decisiones importantes las aprueba tu equipo.</p></div>
+<div class="pillar reveal">{ICONS['persona']}<h3>Datos protegidos</h3><p>Cumplimos el RGPD y te explicamos por escrito qué datos se usan y dónde.</p></div>
+</div></div></section>
+<section class="cream"><div class="wrap">
+<div class="sec-head"><div><p class="eyebrow">Cómo trabajamos</p><h2>De la idea al agente funcionando</h2></div>
+<p class="lead">Empezamos por un proceso, comprobamos que ahorra tiempo y después ampliamos.</p></div>
+{steps_html([("Diagnóstico", "Revisamos tus tareas repetitivas y elegimos las que más tiempo te pueden ahorrar."), ("Propuesta", "Qué hará el agente, con qué herramientas, cuánto cuesta y qué datos usa."), ("Prototipo", "Lo construimos y lo probamos con tus datos reales."), ("Puesta en marcha", "Lo conectamos a tus herramientas y formamos a tu equipo."), ("Seguimiento", "Lo revisamos y mejoramos con el uso.")], key=1)}
+</div></section>
+<section><div class="wrap two">
+<div class="reveal"><p class="eyebrow">Aprende a hacerlo</p><h2>¿Prefieres aprender a hacerlo tú?</h2>
+<p class="lead">En la Academia Trazzo preparamos cursos cortos y prácticos para que tu equipo use la IA en marketing, redes y estudios de mercado.</p>
+<p><a class="btn ghost" href="/academia/">Ver la Academia</a></p></div>
+<div class="reveal">{fh}</div>
+</div></section>
+""", schema=[fs, service_schema("Automatización con inteligencia artificial", "Agentes de IA y automatización de procesos a medida para empresas.", "/ia-y-automatizacion/")],
+    crumbs=[("Inicio", "/"), ("IA y automatización", "/ia-y-automatizacion/")])
+
+# ---------- Academia
+CURSOS = [
+ ("Estudio de mercado en una tarde con IA", "Cómo encontrar datos de población, demanda y competencia, y convertirlos en conclusiones claras con ayuda de la IA."),
+ ("Un mes de contenido para redes con IA", "Planifica el calendario, escribe los textos con el tono de tu marca y prepara las piezas en pocas horas."),
+ ("Analiza a tu competencia con IA", "Un método paso a paso para comparar precios, mensajes, reseñas y presencia online de tus competidores."),
+ ("Textos y SEO de tu web con IA", "Investiga palabras clave, escribe páginas de servicio y artículos que posicionan, sin perder tu tono."),
+ ("Campañas de Google Ads y Meta Ads con IA", "Crea anuncios, públicos y variaciones, y aprende a leer los resultados con la IA como copiloto."),
+ ("Tu primer agente de IA", "Monta, sin programar, un agente que cada semana te envía tus métricas y te avisa de lo importante."),
+ ("Responde reseñas y mensajes con IA", "Plantillas y procesos para contestar rápido y bien a clientes en Google, redes y correo."),
+ ("Tu marca con IA: del brief al manual", "Usa la IA para preparar el brief, explorar conceptos y ordenar tu identidad de marca."),
+]
+curso_cards = "".join(f'<div class="card reveal"><span class="soon">Próximamente</span><h3>{t}</h3><p>{d}</p></div>' for t, d in CURSOS)
+add("/academia/", "Academia Trazzo: cursos de IA para marketing y empresas",
+    "Cursos cortos y prácticos para usar la inteligencia artificial en marketing, redes sociales, SEO y estudios de mercado. Vídeo, guía en PDF y plantillas.",
+    page_hero("Academia Trazzo", "Cursos de IA prácticos para empresas",
+              "Aprende a usar la inteligencia artificial en tu día a día con cursos cortos: un proceso concreto en cada curso, explicado paso a paso, con plantillas listas para usar.",
+              ["Vídeos cortos", "Guía en PDF", "Plantillas", "Paso a paso", "A tu ritmo"], cta="Apuntarme a la lista de espera")
+    + f"""<section><div class="wrap">
+<div class="sec-head"><div><p class="eyebrow">Cursos</p><h2>Un proceso en cada curso</h2></div>
+<p class="lead">Estamos preparando los primeros cursos. Apúntate a la lista de espera y te avisamos en cuanto estén disponibles.</p></div>
+<div class="cards">{curso_cards}</div></div></section>
+<section class="dark"><div class="wrap">
+<div class="sec-head"><div><p class="eyebrow">Formato</p><h2>Qué incluye cada curso</h2></div></div>
+<div class="pillars">
+<div class="pillar reveal">{IA_ICON}<h3>Vídeos cortos</h3><p>Lecciones breves que van al grano, para verlas cuando quieras.</p></div>
+<div class="pillar reveal">{ICONS['plan']}<h3>Guía en PDF</h3><p>El proceso completo por escrito, para tenerlo a mano mientras lo aplicas.</p></div>
+<div class="pillar reveal">{ICONS['entrega']}<h3>Plantillas e instrucciones</h3><p>Instrucciones para la IA, hojas de cálculo y plantillas listas para copiar.</p></div>
+<div class="pillar reveal">{ICONS['analisis']}<h3>Casos prácticos</h3><p>Ejemplos aplicados a pequeñas empresas, para que lo pongas en marcha el mismo día.</p></div>
+</div></div></section>
+<section class="cream"><div class="wrap two">
+<div><p class="eyebrow">Lista de espera</p><h2>Sé de los primeros en saberlo</h2>
+<p class="lead">Escríbenos con el asunto «Lista de espera Academia» y dinos qué curso te interesa más. Te avisaremos cuando se publique.</p>
+<p><a class="btn coral" id="wait-btn" href="/contacto/">Apuntarme por correo</a></p></div>
+<div><h2>¿Formación para tu equipo?</h2><p>También preparamos sesiones de formación en IA a medida para equipos, sobre vuestras propias herramientas y procesos.</p>
+<p><a class="btn ghost" href="/contacto/">Pedir información</a></p></div>
+</div></section>
+<script>{{document.getElementById('wait-btn').href='mail'+'to:'+'{MAIL}'+'?subject=Lista%20de%20espera%20Academia%20Trazzo'}}</script>
+""", crumbs=[("Inicio", "/"), ("Academia", "/academia/")], priority="0.7")
+
 # ---------- La agencia
 add("/agencia/", "La agencia: quiénes somos y cómo trabajamos | Trazzo",
     "Trazzo es una agencia de branding y marketing para pymes que une diseño y análisis del mercado. Trabajamos en remoto.",
@@ -597,10 +716,11 @@ SERVICES_EN = [
  ("/en/graphic-design/", "Graphic design", "Stationery, packaging, presentations, catalogues and social media templates in your identity."),
  ("/en/digital-marketing/", "Digital marketing", "Strategy, SEO, Google Ads, paid and organic social, email marketing and analytics to win customers."),
  ("/en/market-research/", "Market research", "Competitors, pricing, demand and mystery shopping before you launch, open or change."),
+ ("/en/ai-automation/", "AI and automation", "Custom AI agents that measure, monitor, alert and suggest what to do every day."),
 ]
 svc_rows_en = "".join(f'<li class="reveal"><a href="{u}"><span class="n">0{i+1}</span><h3>{t}</h3><p>{d}</p><span class="go" aria-hidden="true">→</span></a></li>'
                       for i, (u, t, d) in enumerate(SERVICES_EN))
-marquee_en = "".join(f"<span>{t}</span>" for t in ["Branding", "Visual identity", "Graphic design", "Packaging", "Social media", "SEO", "Google Ads", "Meta Ads", "Email marketing", "Market research"])
+marquee_en = "".join(f"<span>{t}</span>" for t in ["Branding", "Visual identity", "Graphic design", "Packaging", "Social media", "SEO", "Google Ads", "Meta Ads", "Email marketing", "Market research", "AI", "Automation"])
 
 # ---------- Home
 add("/en/", "Trazzo · Branding and marketing agency for small businesses",
@@ -772,6 +892,117 @@ add("/en/market-research/", "Bespoke market research for small businesses | Traz
 {faq_section("Market research FAQ", fh)}
 """, schema=[fs, service_schema("Market research", "Competitor, pricing, demand and location analysis and mystery shopping.", "/en/market-research/")],
     crumbs=[("Home", "/en/"), ("Market research", "/en/market-research/")])
+
+# ---------- AI and automation
+IA_GROUPS_EN = [
+ ("Marketing and social media", [
+  ("Daily social media agent", "Every morning it measures your Instagram, TikTok, LinkedIn or Facebook metrics, alerts you if something rises or drops, explains which posts worked and suggests new content ideas."),
+  ("Paid campaign watchdog", "Checks Google Ads and Meta Ads daily and alerts you to ads spending without converting, rising cost per customer or budgets running out, with a recommended action for each."),
+  ("Automatic weekly report", "Brings your website, social, ads and email data into one summary, with what matters explained in a two-minute read."),
+  ("Content in your brand voice", "Draft posts, newsletters and SEO articles trained on your brand guidelines, ready to review and schedule."),
+  ("Competitor monitoring", "Alerts you when a competitor changes prices, launches a product, runs a campaign or gets negative reviews."),
+  ("Brand listening", "Spots mentions of your brand and industry across social media and the press, and sums up sentiment and trending topics."),
+ ]),
+ ("Customers and sales", [
+  ("Review replies", "Reads new Google reviews and drafts replies in your tone; you just approve. Negative reviews reach you as alerts."),
+  ("Assistant for your website or WhatsApp", "Answers common questions around the clock, collects contact details and passes important conversations to your team."),
+  ("Email and lead sorting", "Spots which messages are potential customers, scores them, saves them to your CRM and drafts the first reply."),
+  ("Proposals and quotes in minutes", "Generates proposals from your templates and the client's details, in your company's format and pricing."),
+  ("Sales follow-up", "Reminds you who to contact, drafts follow-up emails and flags opportunities that are going cold."),
+ ]),
+ ("Management and operations", [
+  ("Invoices, receipts and documents", "Reads invoices, delivery notes or forms, extracts the data and sends it to your spreadsheet or management software."),
+  ("Meeting notes", "Transcribes the meeting, summarises decisions and sends each person their tasks and deadlines."),
+  ("Assistant for your documents", "A smart search that answers your team using your manuals, procedures and internal files."),
+  ("Management reports", "A dashboard that updates itself with sales, costs and targets, and explains in plain language what has changed."),
+  ("Internal support", "Answers your team's everyday questions about processes, holidays or tools."),
+ ]),
+ ("Data and market", [
+  ("Living market study", "Updates public population, demand and competitor data for your areas every month and alerts you to changes."),
+  ("Price tracking", "Collects your competitors' published prices and shows how they move compared with yours."),
+  ("Review and survey analysis", "Analyses hundreds of reviews or survey answers and tells you what customers value, what bothers them and what they ask for."),
+ ]),
+]
+f_items = [
+    ("Do I need to know about artificial intelligence?", "No. We design, set up and maintain the automation. You receive the alerts, reports or drafts in the channel you already use: email, WhatsApp, Slack or a spreadsheet."),
+    ("Which tools do you use?", "Whichever fits best: AI models such as ChatGPT, Claude or Gemini, automation platforms such as Make, n8n or Zapier, and official integrations with Google, Meta and the other tools you already use."),
+    ("What about my data?", "We design every automation to comply with the GDPR: we only use the data needed, with services that offer privacy guarantees, and we explain in writing which data is used and where it is stored."),
+    ("Can any process be automated?", "Almost any repetitive task that follows rules or relies on data and text. In the review we tell you what's worth automating, what isn't and how much time you can save."),
+    ("Are there running costs?", "Some tools have a monthly fee or a usage cost, which you pay directly to the provider. The proposal lists those costs before we start."),
+    ("Does the AI make decisions for me?", "Not unless you want it to. Usually the AI prepares, alerts and suggests, and someone on your team approves what matters."),
+]
+fh, fs = faq(f_items)
+add("/en/ai-automation/", "AI automation for businesses: custom AI agents | Trazzo",
+    "AI process automation for businesses: agents that measure your social media, watch your campaigns, reply to customers and prepare reports.",
+    page_hero("AI and automation", "AI automation, tailored to your business",
+              "We design artificial intelligence agents that work for you every day: they measure, monitor, alert, write and suggest what to do next. Any kind of process, customised to the way you work.",
+              ["AI agents", "Automatic alerts", "Self-updating reports", "Social and campaigns", "Sales and customers", "Operations"])
+    + f"""<section><div class="wrap">
+<div class="sec-head"><div><p class="eyebrow">What we can automate</p><h2>Real examples of what an AI agent does</h2></div>
+<p class="lead">Every automation is designed for your business. These are some of the processes that save the most time.</p></div>
+{ia_groups_html(IA_GROUPS_EN, "Automations")}
+</div></section>
+<section class="dark"><div class="wrap">
+<div class="sec-head"><div><p class="eyebrow">Why Trazzo</p><h2>We know AI and we know marketing</h2></div>
+<p class="lead">An automation is only useful if it understands your business. We combine technical AI know-how with hands-on experience in branding, marketing and data analysis.</p></div>
+<div class="pillars">
+<div class="pillar reveal">{IA_ICON}<h3>Tailor-made</h3><p>No generic templates: every agent is built around your data, your tools and the way you work.</p></div>
+<div class="pillar reveal">{ICONS['analisis']}<h3>Built for decisions</h3><p>It doesn't just collect data: it tells you what happened, why it matters and what we recommend.</p></div>
+<div class="pillar reveal">{ICONS['plan']}<h3>You stay in control</h3><p>The AI prepares and alerts; your team approves the important decisions.</p></div>
+<div class="pillar reveal">{ICONS['persona']}<h3>Protected data</h3><p>We comply with the GDPR and explain in writing which data is used and where.</p></div>
+</div></div></section>
+<section class="cream"><div class="wrap">
+<div class="sec-head"><div><p class="eyebrow">How we work</p><h2>From idea to a working agent</h2></div>
+<p class="lead">We start with one process, check that it saves time and then expand.</p></div>
+{steps_html([("Review", "We look at your repetitive tasks and pick the ones that can save you the most time."), ("Proposal", "What the agent will do, which tools, how much it costs and which data it uses."), ("Prototype", "We build it and test it with your real data."), ("Launch", "We connect it to your tools and train your team."), ("Follow-up", "We review and improve it as you use it.")], key=1)}
+</div></section>
+<section><div class="wrap two">
+<div class="reveal"><p class="eyebrow">Learn how</p><h2>Would you rather learn to do it yourself?</h2>
+<p class="lead">At Trazzo Academy we prepare short, practical courses so your team can use AI for marketing, social media and market research.</p>
+<p><a class="btn ghost" href="/en/academy/">Visit the Academy</a></p></div>
+<div class="reveal">{fh}</div>
+</div></section>
+""", schema=[fs, service_schema("AI automation", "Custom AI agents and process automation for businesses.", "/en/ai-automation/")],
+    crumbs=[("Home", "/en/"), ("AI and automation", "/en/ai-automation/")])
+
+# ---------- Academy
+COURSES = [
+ ("Market research in an afternoon with AI", "How to find population, demand and competitor data and turn it into clear conclusions with the help of AI."),
+ ("A month of social media content with AI", "Plan the calendar, write copy in your brand voice and prepare your posts in a few hours."),
+ ("Analyse your competitors with AI", "A step-by-step method to compare competitors' prices, messages, reviews and online presence."),
+ ("Website copy and SEO with AI", "Research keywords and write service pages and articles that rank, without losing your voice."),
+ ("Google Ads and Meta Ads campaigns with AI", "Create ads, audiences and variations, and learn to read results with AI as your co-pilot."),
+ ("Your first AI agent", "Build, without coding, an agent that sends you your metrics every week and flags what matters."),
+ ("Reply to reviews and messages with AI", "Templates and processes to answer customers quickly and well on Google, social media and email."),
+ ("Your brand with AI: from brief to guidelines", "Use AI to prepare your brief, explore concepts and organise your brand identity."),
+]
+course_cards = "".join(f'<div class="card reveal"><span class="soon">Coming soon</span><h3>{t}</h3><p>{d}</p></div>' for t, d in COURSES)
+add("/en/academy/", "Trazzo Academy: AI courses for marketing and business",
+    "Short, practical courses on using artificial intelligence for marketing, social media, SEO and market research. Video, PDF guide and templates.",
+    page_hero("Trazzo Academy", "Practical AI courses for businesses",
+              "Learn to use artificial intelligence in your day-to-day work with short courses: one specific process per course, explained step by step, with ready-to-use templates.",
+              ["Short videos", "PDF guide", "Templates", "Step by step", "At your own pace"], cta="Join the waiting list")
+    + f"""<section><div class="wrap">
+<div class="sec-head"><div><p class="eyebrow">Courses</p><h2>One process per course</h2></div>
+<p class="lead">We're preparing the first courses. Join the waiting list and we'll let you know as soon as they're available.</p></div>
+<div class="cards">{course_cards}</div></div></section>
+<section class="dark"><div class="wrap">
+<div class="sec-head"><div><p class="eyebrow">Format</p><h2>What each course includes</h2></div></div>
+<div class="pillars">
+<div class="pillar reveal">{IA_ICON}<h3>Short videos</h3><p>Brief lessons that get to the point, to watch whenever you like.</p></div>
+<div class="pillar reveal">{ICONS['plan']}<h3>PDF guide</h3><p>The whole process in writing, to keep at hand while you apply it.</p></div>
+<div class="pillar reveal">{ICONS['entrega']}<h3>Templates and prompts</h3><p>AI prompts, spreadsheets and templates ready to copy.</p></div>
+<div class="pillar reveal">{ICONS['analisis']}<h3>Practical cases</h3><p>Examples for small businesses, so you can put it to work the same day.</p></div>
+</div></div></section>
+<section class="cream"><div class="wrap two">
+<div><p class="eyebrow">Waiting list</p><h2>Be the first to know</h2>
+<p class="lead">Email us with the subject "Academy waiting list" and tell us which course interests you most. We'll let you know when it's published.</p>
+<p><a class="btn coral" id="wait-btn" href="/en/contact/">Join by email</a></p></div>
+<div><h2>Training for your team?</h2><p>We also run tailored AI training sessions for teams, based on your own tools and processes.</p>
+<p><a class="btn ghost" href="/en/contact/">Ask for details</a></p></div>
+</div></section>
+<script>{{document.getElementById('wait-btn').href='mail'+'to:'+'{MAIL}'+'?subject=Trazzo%20Academy%20waiting%20list'}}</script>
+""", crumbs=[("Home", "/en/"), ("Academy", "/en/academy/")], priority="0.6")
 
 # ---------- The agency
 add("/en/agency/", "The agency: who we are and how we work | Trazzo",

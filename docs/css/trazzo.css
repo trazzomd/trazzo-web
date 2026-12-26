@@ -205,3 +205,10 @@ footer .legal{border-top:1px solid #2c2c2c;margin-top:40px;padding-top:20px;font
 .lang b{color:#fff}.lang span{opacity:.5}
 .lang:hover{border-color:var(--coral);color:var(--coral)}
 @media(max-width:1180px){.nav ul{order:10}.lang{margin-left:auto}.menu-btn{margin-left:0}}
+
+/* IA y Academia */
+.ia-group{margin-top:clamp(40px,5vw,72px)}
+.ia-group:first-child{margin-top:0}
+.ia-group h2{font-size:clamp(24px,2.8vw,36px);margin-bottom:24px}
+.ia-group .eyebrow{margin-bottom:10px}
+.soon{align-self:flex-start;display:inline-block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:#fff;border-radius:999px;padding:5px 12px;margin-bottom:16px}
