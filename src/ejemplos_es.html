@@ -1,0 +1,47 @@
+<style>
+.demo-note{border-left:4px solid var(--coral);background:var(--cream);padding:16px 20px;border-radius:0 14px 14px 0;margin:0 0 32px;max-width:78ch}
+.demo-tabs{display:none;gap:10px;flex-wrap:wrap;margin:0 0 24px}.js .demo-tabs{display:flex}
+.demo-tabs button{font:600 15.5px Poppins,sans-serif;min-height:48px;padding:0 20px;border-radius:999px;border:1px solid #d9cbc1;background:#fff;color:#111;cursor:pointer}
+.demo-tabs button[aria-selected=true]{background:#111;color:#fff;border-color:#111}
+.demo-p{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:20px;align-items:start;margin:0 0 32px}.demo-p[hidden]{display:none}
+@media(max-width:900px){.demo-p{grid-template-columns:1fr}}
+.demo-b{border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,34px);background:#fff}
+.demo-b h2{font-size:24px;margin:0 0 6px;letter-spacing:-.01em}.demo-b .co{font-size:14px;color:var(--muted);margin:0 0 18px}
+.demo-in{background:var(--cream);border:0}.demo-msg{background:#fff;border-radius:4px 18px 18px 18px;padding:18px 20px;margin:0 0 20px}.demo-msg p:last-child{margin:0}
+.demo-b dl{display:grid;grid-template-columns:minmax(110px,.4fr) 1fr;margin:0 0 22px}.demo-b dt,.demo-b dd{padding:11px 0;margin:0;border-bottom:1px solid var(--line)}.demo-b dt{color:var(--muted);font-size:15px}.demo-b dd{font-weight:500}
+.demo-d{border-left:3px solid var(--coral);padding:2px 0 2px 18px;margin:0 0 22px}
+.demo-h{background:#111;color:#fff;border-radius:16px;padding:16px 20px;margin:0}.demo-h b{color:var(--coral);display:block;font-size:14px}
+.demo-out:focus{outline:none}.demo-d b{display:block;font-size:14px;color:var(--coral-d)}
+.demo-go{display:none}.js .demo-go{display:inline-flex}.js .demo-p.on .demo-go{display:none}
+.js .demo-out{opacity:.0;visibility:hidden}.js .demo-p.on .demo-out{opacity:1;visibility:visible;transition:opacity .4s}
+@media(max-width:900px){.js .demo-p:not(.on) .demo-out{display:none}}
+@media(prefers-reduced-motion:reduce){.js .demo-p.on .demo-out{transition:none}}
+</style>
+<section class="page-hero"><div class="wrap"><p class="eyebrow">Ejemplos de IA</p><h1>Mira lo que puede preparar la IA</h1><p class="lead">Cuatro tareas habituales en cuatro empresas distintas. Elige una y verás qué entra, qué deja listo la IA y qué sigue decidiendo una persona.</p></div></section>
+<section id="demo"><div class="wrap">
+<p class="demo-note"><b>Es una simulación.</b> Las empresas, las personas y los datos son inventados, y los resultados están escritos de antemano: no hay una IA respondiendo en directo ni son trabajos de clientes.</p>
+<div class="demo-tabs" role="tablist" aria-label="Elige una tarea"><button type="button" role="tab" id="tab-mensajes" aria-controls="mensajes">Ordenar mensajes</button><button type="button" role="tab" id="tab-consultas" aria-controls="consultas">Preparar consultas</button><button type="button" role="tab" id="tab-respuestas" aria-controls="respuestas">Responder a tiempo</button><button type="button" role="tab" id="tab-informes" aria-controls="informes">Entender los datos</button></div>
+<div class="demo-p" role="tabpanel" id="mensajes" aria-labelledby="tab-mensajes">
+<div class="demo-b demo-in"><h2>Lo que llega</h2><p class="co">Comunidades Ejemplo · administración de fincas (empresa ficticia)</p><div class="demo-msg"><p>Buenos días. Desde ayer cae agua en el techo del garaje, al lado de la plaza 14. Ya hay un charco grande. ¿Pueden mandar a alguien? Marta, del 3.º B.</p></div><button type="button" class="btn coral demo-go">Ver qué prepara la IA</button></div>
+<div class="demo-b demo-out" tabindex="-1"><h2>Lo que prepara la IA</h2><dl><dt>Tema</dt><dd>Fuga de agua en el garaje</dd><dt>Prioridad</dt><dd>Alta: avisar ahora</dd><dt>Zona</dt><dd>Techo, junto a la plaza 14</dd><dt>Falta</dt><dd>La dirección de la comunidad y una foto</dd></dl><p class="demo-d"><b>Borrador de respuesta</b>Hola, Marta. Gracias por avisar. Hemos recibido tu mensaje sobre el agua en el garaje, junto a la plaza 14. ¿Nos confirmas la dirección del edificio y nos mandas una foto? Una persona del equipo lo va a revisar.</p><p class="demo-h"><b>Lo que decide una persona</b>Si es una urgencia, a qué fontanero se avisa y si el mensaje se envía tal cual.</p></div>
+</div>
+<div class="demo-p" role="tabpanel" id="consultas" aria-labelledby="tab-consultas">
+<div class="demo-b demo-in"><h2>Lo que llega</h2><p class="co">Reformas Ejemplo · empresa de reformas (empresa ficticia)</p><div class="demo-msg"><p>Hola, queremos reformar la cocina y un baño de un piso de 80 m². Nos gustaría tener una idea del precio. Gracias, Andrés.</p></div><button type="button" class="btn coral demo-go">Ver qué prepara la IA</button></div>
+<div class="demo-b demo-out" tabindex="-1"><h2>Lo que prepara la IA</h2><dl><dt>Trabajo</dt><dd>Cocina y un baño</dd><dt>Vivienda</dt><dd>Piso de 80 m²</dd><dt>Falta</dt><dd>Zona, fecha prevista, fotos y presupuesto aproximado</dd><dt>Siguiente paso</dt><dd>Pedir los datos antes de la visita</dd></dl><p class="demo-d"><b>Borrador de respuesta</b>Hola, Andrés. Gracias por escribirnos. Para orientarte mejor, ¿nos dices en qué zona está el piso, cuándo os gustaría empezar y qué presupuesto habéis pensado? Si puedes, añade unas fotos de la cocina y del baño.</p><p class="demo-h"><b>Lo que decide una persona</b>Si el proyecto encaja, qué precio se da y cuándo se hace la visita.</p></div>
+</div>
+<div class="demo-p" role="tabpanel" id="respuestas" aria-labelledby="tab-respuestas">
+<div class="demo-b demo-in"><h2>Lo que llega</h2><p class="co">Inmobiliaria Ejemplo · agencia inmobiliaria (empresa ficticia)</p><div class="demo-msg"><p>Me interesa el piso de dos habitaciones con terraza, la referencia E-102. ¿Sigue disponible? ¿Se puede visitar por la tarde? Lucía.</p></div><button type="button" class="btn coral demo-go">Ver qué prepara la IA</button></div>
+<div class="demo-b demo-out" tabindex="-1"><h2>Lo que prepara la IA</h2><dl><dt>Interés</dt><dd>Piso E-102, dos habitaciones</dd><dt>Disponible</dt><dd>Sí, según la ficha de hoy</dd><dt>Preferencia</dt><dd>Visita por la tarde</dd><dt>Huecos en la agenda</dt><dd>Martes a las 17:00 y jueves a las 18:30</dd></dl><p class="demo-d"><b>Borrador de respuesta</b>Hola, Lucía. El piso E-102 sigue disponible. Podríamos enseñártelo el martes a las 17:00 o el jueves a las 18:30. ¿Cuál te viene mejor?</p><p class="demo-h"><b>Lo que decide una persona</b>Si se confirma la visita y cualquier conversación sobre precio o condiciones.</p></div>
+</div>
+<div class="demo-p" role="tabpanel" id="informes" aria-labelledby="tab-informes">
+<div class="demo-b demo-in"><h2>Lo que llega</h2><p class="co">Tienda Ejemplo · tienda online (empresa ficticia)</p><div class="demo-msg"><p><b>Visitas:</b> 2.400 la semana pasada, 2.520 esta semana</p><p><b>Pedidos en móvil:</b> 30 la semana pasada, 18 esta semana</p><p><b>Pedidos en ordenador:</b> 18 la semana pasada, 18 esta semana</p></div><button type="button" class="btn coral demo-go">Ver qué prepara la IA</button></div>
+<div class="demo-b demo-out" tabindex="-1"><h2>Lo que prepara la IA</h2><dl><dt>Visitas</dt><dd>Suben un 5 %</dd><dt>Pedidos</dt><dd>Bajan de 48 a 36, un 25 % menos</dd><dt>Dónde</dt><dd>Solo en móvil: un 40 % menos</dd><dt>Qué revisar primero</dt><dd>El proceso de pago en móvil</dd></dl><p class="demo-d"><b>Resumen</b>Esta semana ha entrado más gente, pero ha comprado menos. La caída está solo en el móvil, así que conviene probar hoy el pago desde un teléfono. Con estos datos no se puede saber todavía la causa.</p><p class="demo-h"><b>Lo que decide una persona</b>Qué se cambia en la tienda, después de comprobar qué ha pasado.</p></div>
+</div>
+</div></section>
+<section class="cream"><div class="wrap two"><div><h2>¿Tu empresa no se parece a ninguna?</h2></div><div><p class="lead">No importa el sector. Si una tarea se repite, sigue unas reglas y empieza con un texto o unos datos, probablemente se puede preparar con IA. Cuéntanos cuál es y te decimos si merece la pena.</p><p><a class="btn" href="/contacto/">Cuéntanos tu proceso</a></p><p><a href="/ia-y-automatizacion/">Ver todo lo que se puede automatizar</a></p></div></div></section>
+<script>{const d=document.getElementById('demo'),t=[...d.querySelectorAll('[role=tab]')],p=[...d.querySelectorAll('.demo-p')];
+const show=(i,f)=>{t.forEach((b,j)=>{b.setAttribute('aria-selected',i===j);b.tabIndex=i===j?0:-1});p.forEach((x,j)=>x.hidden=i!==j);if(f)t[i].focus()};
+t.forEach((b,i)=>{b.addEventListener('click',()=>show(i));b.addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();show((i+k+t.length)%t.length,true)}})});
+d.querySelectorAll('.demo-go').forEach(b=>b.addEventListener('click',()=>{const x=b.closest('.demo-p');x.classList.add('on');const o=x.querySelector('.demo-out');o.focus({preventScroll:true});if(innerWidth<901)o.scrollIntoView({behavior:'smooth',block:'start'})}));
+const h=()=>{const i=p.findIndex(x=>'#'+x.id===location.hash);if(i>=0){show(i);p[i].classList.add('on');d.scrollIntoView()}return i>=0};
+if(!h())show(0);addEventListener('hashchange',h)}</script>

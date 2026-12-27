@@ -1,0 +1,47 @@
+<style>
+.demo-note{border-left:4px solid var(--coral);background:var(--cream);padding:16px 20px;border-radius:0 14px 14px 0;margin:0 0 32px;max-width:78ch}
+.demo-tabs{display:none;gap:10px;flex-wrap:wrap;margin:0 0 24px}.js .demo-tabs{display:flex}
+.demo-tabs button{font:600 15.5px Poppins,sans-serif;min-height:48px;padding:0 20px;border-radius:999px;border:1px solid #d9cbc1;background:#fff;color:#111;cursor:pointer}
+.demo-tabs button[aria-selected=true]{background:#111;color:#fff;border-color:#111}
+.demo-p{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:20px;align-items:start;margin:0 0 32px}.demo-p[hidden]{display:none}
+@media(max-width:900px){.demo-p{grid-template-columns:1fr}}
+.demo-b{border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,34px);background:#fff}
+.demo-b h2{font-size:24px;margin:0 0 6px;letter-spacing:-.01em}.demo-b .co{font-size:14px;color:var(--muted);margin:0 0 18px}
+.demo-in{background:var(--cream);border:0}.demo-msg{background:#fff;border-radius:4px 18px 18px 18px;padding:18px 20px;margin:0 0 20px}.demo-msg p:last-child{margin:0}
+.demo-b dl{display:grid;grid-template-columns:minmax(110px,.4fr) 1fr;margin:0 0 22px}.demo-b dt,.demo-b dd{padding:11px 0;margin:0;border-bottom:1px solid var(--line)}.demo-b dt{color:var(--muted);font-size:15px}.demo-b dd{font-weight:500}
+.demo-d{border-left:3px solid var(--coral);padding:2px 0 2px 18px;margin:0 0 22px}
+.demo-h{background:#111;color:#fff;border-radius:16px;padding:16px 20px;margin:0}.demo-h b{color:var(--coral);display:block;font-size:14px}
+.demo-out:focus{outline:none}.demo-d b{display:block;font-size:14px;color:var(--coral-d)}
+.demo-go{display:none}.js .demo-go{display:inline-flex}.js .demo-p.on .demo-go{display:none}
+.js .demo-out{opacity:.0;visibility:hidden}.js .demo-p.on .demo-out{opacity:1;visibility:visible;transition:opacity .4s}
+@media(max-width:900px){.js .demo-p:not(.on) .demo-out{display:none}}
+@media(prefers-reduced-motion:reduce){.js .demo-p.on .demo-out{transition:none}}
+</style>
+<section class="page-hero"><div class="wrap"><p class="eyebrow">AI examples</p><h1>See what AI can prepare for you</h1><p class="lead">Four everyday tasks in four different businesses. Pick one to see what comes in, what the AI gets ready and what a person still decides.</p></div></section>
+<section id="demo"><div class="wrap">
+<p class="demo-note"><b>This is a simulation.</b> The businesses, people and figures are made up and the results were written in advance: there is no live AI replying, and this is not client work.</p>
+<div class="demo-tabs" role="tablist" aria-label="Choose a task"><button type="button" role="tab" id="tab-messages" aria-controls="messages">Sorting messages</button><button type="button" role="tab" id="tab-enquiries" aria-controls="enquiries">Preparing enquiries</button><button type="button" role="tab" id="tab-replies" aria-controls="replies">Replying in time</button><button type="button" role="tab" id="tab-reports" aria-controls="reports">Making sense of data</button></div>
+<div class="demo-p" role="tabpanel" id="messages" aria-labelledby="tab-messages">
+<div class="demo-b demo-in"><h2>What comes in</h2><p class="co">Example Property Management · property management (fictional business)</p><div class="demo-msg"><p>Good morning. Water has been dripping from the garage ceiling since yesterday, next to space 14. There is already a big puddle. Can you send someone? Marta, flat 3B.</p></div><button type="button" class="btn coral demo-go">See what the AI prepares</button></div>
+<div class="demo-b demo-out" tabindex="-1"><h2>What the AI prepares</h2><dl><dt>Topic</dt><dd>Water leak in the garage</dd><dt>Priority</dt><dd>High: alert someone now</dd><dt>Location</dt><dd>Ceiling, next to space 14</dd><dt>Missing</dt><dd>Building address and a photo</dd></dl><p class="demo-d"><b>Draft reply</b>Hi Marta, thanks for letting us know. We have your message about the water in the garage, next to space 14. Could you confirm the building address and send us a photo? Someone on the team will look into it.</p><p class="demo-h"><b>What a person decides</b>Whether it is an emergency, which plumber to call and whether the message goes out as it is.</p></div>
+</div>
+<div class="demo-p" role="tabpanel" id="enquiries" aria-labelledby="tab-enquiries">
+<div class="demo-b demo-in"><h2>What comes in</h2><p class="co">Example Renovations · renovation company (fictional business)</p><div class="demo-msg"><p>Hello, we want to renovate the kitchen and one bathroom in an 80 m² flat. We would like a rough idea of the price. Thanks, Andrés.</p></div><button type="button" class="btn coral demo-go">See what the AI prepares</button></div>
+<div class="demo-b demo-out" tabindex="-1"><h2>What the AI prepares</h2><dl><dt>Work</dt><dd>Kitchen and one bathroom</dd><dt>Property</dt><dd>80 m² flat</dd><dt>Missing</dt><dd>Area, start date, photos and rough budget</dd><dt>Next step</dt><dd>Ask for the details before visiting</dd></dl><p class="demo-d"><b>Draft reply</b>Hi Andrés, thanks for getting in touch. To give you a better idea, could you tell us where the flat is, when you would like to start and what budget you have in mind? If you can, add a few photos of the kitchen and bathroom.</p><p class="demo-h"><b>What a person decides</b>Whether the project is a good fit, what price to give and when to visit.</p></div>
+</div>
+<div class="demo-p" role="tabpanel" id="replies" aria-labelledby="tab-replies">
+<div class="demo-b demo-in"><h2>What comes in</h2><p class="co">Example Estate Agents · estate agency (fictional business)</p><div class="demo-msg"><p>I am interested in the two-bedroom flat with a terrace, reference E-102. Is it still available? Could I see it in the afternoon? Lucía.</p></div><button type="button" class="btn coral demo-go">See what the AI prepares</button></div>
+<div class="demo-b demo-out" tabindex="-1"><h2>What the AI prepares</h2><dl><dt>Interest</dt><dd>Flat E-102, two bedrooms</dd><dt>Available</dt><dd>Yes, according to today's listing</dd><dt>Preference</dt><dd>Afternoon viewing</dd><dt>Free slots</dt><dd>Tuesday at 17:00 and Thursday at 18:30</dd></dl><p class="demo-d"><b>Draft reply</b>Hi Lucía, flat E-102 is still available. We could show it to you on Tuesday at 17:00 or Thursday at 18:30. Which suits you better?</p><p class="demo-h"><b>What a person decides</b>Whether the viewing is confirmed, and any conversation about price or terms.</p></div>
+</div>
+<div class="demo-p" role="tabpanel" id="reports" aria-labelledby="tab-reports">
+<div class="demo-b demo-in"><h2>What comes in</h2><p class="co">Example Shop · online shop (fictional business)</p><div class="demo-msg"><p><b>Visits:</b> 2,400 last week, 2,520 this week</p><p><b>Mobile orders:</b> 30 last week, 18 this week</p><p><b>Desktop orders:</b> 18 last week, 18 this week</p></div><button type="button" class="btn coral demo-go">See what the AI prepares</button></div>
+<div class="demo-b demo-out" tabindex="-1"><h2>What the AI prepares</h2><dl><dt>Visits</dt><dd>Up 5%</dd><dt>Orders</dt><dd>Down from 48 to 36, a 25% drop</dd><dt>Where</dt><dd>Mobile only: down 40%</dd><dt>Check first</dt><dd>The mobile checkout</dd></dl><p class="demo-d"><b>Summary</b>More people visited this week, but fewer bought. The drop is only on mobile, so it is worth testing the checkout on a phone today. These figures alone cannot tell us the cause yet.</p><p class="demo-h"><b>What a person decides</b>What to change in the shop, once someone has checked what happened.</p></div>
+</div>
+</div></section>
+<section class="cream"><div class="wrap two"><div><h2>Nothing like your business?</h2></div><div><p class="lead">The sector doesn't matter. If a task is repeated, follows some rules and starts with text or data, AI can probably prepare it. Tell us which one and we'll tell you whether it is worth it.</p><p><a class="btn" href="/en/contact/">Tell us about your process</a></p><p><a href="/en/ai-automation/">See everything that can be automated</a></p></div></div></section>
+<script>{const d=document.getElementById('demo'),t=[...d.querySelectorAll('[role=tab]')],p=[...d.querySelectorAll('.demo-p')];
+const show=(i,f)=>{t.forEach((b,j)=>{b.setAttribute('aria-selected',i===j);b.tabIndex=i===j?0:-1});p.forEach((x,j)=>x.hidden=i!==j);if(f)t[i].focus()};
+t.forEach((b,i)=>{b.addEventListener('click',()=>show(i));b.addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();show((i+k+t.length)%t.length,true)}})});
+d.querySelectorAll('.demo-go').forEach(b=>b.addEventListener('click',()=>{const x=b.closest('.demo-p');x.classList.add('on');const o=x.querySelector('.demo-out');o.focus({preventScroll:true});if(innerWidth<901)o.scrollIntoView({behavior:'smooth',block:'start'})}));
+const h=()=>{const i=p.findIndex(x=>'#'+x.id===location.hash);if(i>=0){show(i);p[i].classList.add('on');d.scrollIntoView()}return i>=0};
+if(!h())show(0);addEventListener('hashchange',h)}</script>

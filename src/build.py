@@ -49,6 +49,7 @@ ALTS = {
  "/blog/ia-para-administradores-de-fincas/": "/en/blog/ai-for-property-managers/",
  "/blog/filtrar-consultas-empresa-de-reformas/": "/en/blog/qualify-renovation-enquiries-with-ai/",
 }
+ALTS["/ia-y-automatizacion/ejemplos/"] = "/en/ai-automation/examples/"
 import sys; sys.path.insert(0, HERE)
 from subpaginas import SUBS, PARENT_NAMES
 for _sp in SUBS: ALTS[_sp["path"]] = _sp["alt"]
@@ -60,7 +61,7 @@ UI = {
             band_h="¿Tienes un proyecto en mente? Hablemos.", band_p="Cuéntanos qué necesitas y te respondemos en un máximo de 48 horas laborables.",
             band_btn="Cuéntanos tu proyecto",
             foot_p="Agencia de diseño, marketing e IA.<br>Diseño con intención y marketing con resultados.",
-            foot_svc="Servicios", foot_links=[("/branding/", "Diseño de marca"), ("/diseno-grafico/", "Diseño gráfico"), ("/marketing-digital/", "Marketing digital"), ("/estudios-de-mercado/", "Estudios de mercado"), ("/ia-y-automatizacion/", "IA y automatización"), ("/academia/", "Academia")],
+            foot_svc="Servicios", foot_links=[("/branding/", "Diseño de marca"), ("/diseno-grafico/", "Diseño gráfico"), ("/marketing-digital/", "Marketing digital"), ("/estudios-de-mercado/", "Estudios de mercado"), ("/ia-y-automatizacion/", "IA y automatización"), ("/ia-y-automatizacion/ejemplos/", "Ejemplos de IA"), ("/academia/", "Academia")],
             foot_more=[("/agencia/", "La agencia"), ("/blog/", "Blog"), ("/contacto/", "Contacto"), ("/aviso-legal/", "Aviso legal y privacidad")],
             switch="EN", switch_label="Read in English", faq="Dudas",
             proc_eyebrow="Proceso", proc_title="Así trabajamos contigo", proc_lead="Un método claro, en cinco pasos y sin sorpresas.",
@@ -78,7 +79,7 @@ UI = {
             band_h="Got a project in mind? Let's talk.", band_p="Tell us what you need and we'll get back to you within two working days.",
             band_btn="Tell us about your project",
             foot_p="Design, marketing and AI agency.<br>Design with intent, marketing with results.",
-            foot_svc="Services", foot_links=[("/en/branding/", "Brand design"), ("/en/graphic-design/", "Graphic design"), ("/en/digital-marketing/", "Digital marketing"), ("/en/market-research/", "Market research"), ("/en/ai-automation/", "AI and automation"), ("/en/academy/", "Academy")],
+            foot_svc="Services", foot_links=[("/en/branding/", "Brand design"), ("/en/graphic-design/", "Graphic design"), ("/en/digital-marketing/", "Digital marketing"), ("/en/market-research/", "Market research"), ("/en/ai-automation/", "AI and automation"), ("/en/ai-automation/examples/", "AI examples"), ("/en/academy/", "Academy")],
             foot_more=[("/en/agency/", "The agency"), ("/en/blog/", "Blog"), ("/en/contact/", "Contact"), ("/en/legal-notice/", "Legal notice and privacy")],
             switch="ES", switch_label="Leer en español", faq="FAQ",
             proc_eyebrow="Process", proc_title="How we work with you", proc_lead="A clear method in five steps, with no surprises.",
@@ -104,6 +105,16 @@ def _social_name(u):
     return None
 SOCIAL = "".join(f'<a href="{u}" rel="me noopener" target="_blank">{_social_name(u)}</a>' for u in PERFILES if _social_name(u) in ("LinkedIn", "Instagram", "Behance"))
 SOCIAL = f'<p class="social">{SOCIAL}</p>' if SOCIAL else ""
+
+def _leer(nombre):
+    ruta = os.path.join(HERE, nombre)
+    return open(ruta, encoding="utf-8").read() if os.path.exists(ruta) else ""
+
+# Chat de WhatsApp: solo aparece si src/whatsapp.txt contiene el número con prefijo (por ejemplo 34600000000)
+WHATSAPP = "".join(c for c in _leer("whatsapp.txt") if c.isdigit())
+CHAT = {l: _leer(f"chat_{l}.html").replace("__NUM__", WHATSAPP) if WHATSAPP else "" for l in ("es", "en")}
+WA_LEGAL = {"es": " Si nos escribes por WhatsApp, la conversación pasa por ese servicio y se aplican también sus condiciones de privacidad." if WHATSAPP else "",
+            "en": " If you message us on WhatsApp, the conversation goes through that service and its privacy terms also apply." if WHATSAPP else ""}
 
 def org(lang):
     u = UI[lang]
@@ -205,6 +216,7 @@ def page(path, title, desc, body, schema=None, crumbs=None, kind="website"):
 <script>{{const b=document.getElementById('menu-btn'),n=document.getElementById('nav');b.addEventListener('click',()=>{{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)}});
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{{if(e.isIntersecting){{e.target.classList.add('in');io.unobserve(e.target)}}}}),{{threshold:.12}}):null;
 document.querySelectorAll('.reveal').forEach(el=>io?io.observe(el):el.classList.add('in'))}}</script>
+{CHAT[lang]}
 </body>
 </html>
 """
@@ -557,6 +569,8 @@ add("/ia-y-automatizacion/", "Automatización con IA para empresas: agentes a me
 <p class="lead">Cada automatización se diseña para tu empresa. Estos son algunos de los procesos que más tiempo ahorran.</p></div>
 {ia_groups_html(IA_GROUPS, "Automatizaciones")}
 </div></section>
+<section class="cream"><div class="wrap two"><div><h2>Míralo con un ejemplo</h2></div>
+<div class="reveal"><p class="lead">Hemos preparado una demostración con cuatro empresas ficticias: qué llega, qué deja listo la IA y qué decide una persona.</p><p><a class="btn" href="/ia-y-automatizacion/ejemplos/">Ver los ejemplos</a></p></div></div></section>
 <section class="dark"><div class="wrap">
 <div class="sec-head"><div><p class="eyebrow">Por qué con Trazzo</p><h2>Sabemos de IA y sabemos de marketing</h2></div>
 <p class="lead">Una automatización solo es útil si entiende tu negocio. Unimos el conocimiento técnico de la IA con el trabajo en marca, marketing y análisis de datos.</p></div>
@@ -660,7 +674,7 @@ add("/aviso-legal/", "Aviso legal y privacidad | Trazzo",
 <h1>Aviso legal y privacidad</h1>
 <p><b>Titular:</b> Eva Moreno Castillo, que opera con la marca Trazzo. <b>NIF:</b> 47581108L. <b>Correo:</b> {MAIL}.</p>
 <h2>Uso de la web</h2><p>Esta web informa sobre los servicios de Trazzo. Los textos, imágenes y diseños son propiedad de Trazzo y no pueden reproducirse sin permiso.</p>
-<h2>Datos personales</h2><p>Si nos escribes por correo, usamos tus datos solo para responderte y, si llegamos a trabajar juntos, para gestionar el proyecto. No los cedemos a terceros ni los usamos para enviarte publicidad. Puedes pedir que los borremos escribiendo al correo de contacto.</p>
+<h2>Datos personales</h2><p>Si nos escribes por correo, usamos tus datos solo para responderte y, si llegamos a trabajar juntos, para gestionar el proyecto. No los cedemos a terceros ni los usamos para enviarte publicidad. Puedes pedir que los borremos escribiendo al correo de contacto.{WA_LEGAL["es"]}</p>
 <h2>Cookies</h2><p>Esta web no usa cookies propias de seguimiento ni publicidad. Las tipografías se cargan desde Google Fonts.</p>
 </div></div></section>
 """, crumbs=[("Inicio", "/"), ("Aviso legal", "/aviso-legal/")], priority="0.2")
@@ -1117,6 +1131,8 @@ add("/en/ai-automation/", "AI automation for businesses: custom AI agents | Traz
 <p class="lead">Every automation is designed for your business. These are some of the processes that save the most time.</p></div>
 {ia_groups_html(IA_GROUPS_EN, "Automations")}
 </div></section>
+<section class="cream"><div class="wrap two"><div><h2>See it with an example</h2></div>
+<div class="reveal"><p class="lead">We have prepared a demonstration with four fictional businesses: what comes in, what the AI gets ready and what a person decides.</p><p><a class="btn" href="/en/ai-automation/examples/">See the examples</a></p></div></div></section>
 <section class="dark"><div class="wrap">
 <div class="sec-head"><div><p class="eyebrow">Why Trazzo</p><h2>We know AI and we know marketing</h2></div>
 <p class="lead">An automation is only useful if it understands your business. We combine technical AI know-how with hands-on experience in branding, marketing and data analysis.</p></div>
@@ -1220,7 +1236,7 @@ add("/en/legal-notice/", "Legal notice and privacy | Trazzo",
 <h1>Legal notice and privacy</h1>
 <p><b>Owner:</b> Eva Moreno Castillo, trading as Trazzo. <b>Tax ID (NIF):</b> 47581108L. <b>Email:</b> {MAIL}.</p>
 <h2>Use of this website</h2><p>This website provides information about Trazzo's services. Its text, images and designs belong to Trazzo and may not be reproduced without permission.</p>
-<h2>Personal data</h2><p>If you email us, we use your details only to reply and, if we end up working together, to manage the project. We don't share them with third parties or use them to send you advertising. You can ask us to delete them by writing to the contact email.</p>
+<h2>Personal data</h2><p>If you email us, we use your details only to reply and, if we end up working together, to manage the project. We don't share them with third parties or use them to send you advertising. You can ask us to delete them by writing to the contact email.{WA_LEGAL["en"]}</p>
 <h2>Cookies</h2><p>This website does not use its own tracking or advertising cookies. Fonts are loaded from Google Fonts.</p>
 <p>The Spanish version of this notice is the legally binding one.</p>
 </div></div></section>
@@ -1480,6 +1496,47 @@ for _lang in ("es", "en"):
         add(me, sp[_lang]["title"], sp[_lang]["desc"], body, schema=schema, crumbs=crumbs, priority="0.7")
 LANG = "es"
 
+# ---------- Ejemplos de IA (textos en src/ejemplos_es.html y src/ejemplos_en.html)
+add("/ia-y-automatizacion/ejemplos/", "Ejemplos de agentes de IA para empresas | Trazzo",
+    "Cuatro ejemplos con empresas ficticias: ordenar mensajes, preparar consultas, responder a tiempo y entender los datos con ayuda de la IA.",
+    _leer("ejemplos_es.html"), crumbs=[("Inicio", "/"), ("IA y automatización", "/ia-y-automatizacion/"), ("Ejemplos de IA", "/ia-y-automatizacion/ejemplos/")], lastmod="2026-12-27", priority="0.7")
+add("/en/ai-automation/examples/", "Examples of AI agents for businesses | Trazzo",
+    "Four examples with fictional businesses: sorting messages, preparing enquiries, replying in time and making sense of data with the help of AI.",
+    _leer("ejemplos_en.html"), crumbs=[("Home", "/en/"), ("AI and automation", "/en/ai-automation/"), ("AI examples", "/en/ai-automation/examples/")], lastmod="2026-12-27", priority="0.6")
+
+# ---------- Enlaces entre servicios y artículos (servicio: artículos relacionados, en español; el inglés sale de ALTS)
+_IA, _B = "/ia-y-automatizacion/", "/blog/"
+RELACION = {
+ _IA: ["ia-para-administradores-de-fincas", "filtrar-consultas-empresa-de-reformas", "automatizar-redes-sociales-con-ia"],
+ _IA + "ejemplos/": ["ia-para-administradores-de-fincas", "filtrar-consultas-empresa-de-reformas"],
+ _IA + "informes-automaticos/": ["ia-para-administradores-de-fincas"],
+ _IA + "agente-ia-redes-sociales/": ["automatizar-redes-sociales-con-ia"],
+ "/marketing-digital/": ["seo-o-google-ads", "automatizar-redes-sociales-con-ia"],
+ "/marketing-digital/google-ads/": ["seo-o-google-ads"],
+ "/marketing-digital/seo-para-pymes/": ["seo-o-google-ads"],
+ "/branding/": ["como-preparar-un-brief-de-marca", "que-incluye-un-manual-de-marca", "cuanto-cuesta-disenar-una-marca"],
+ "/branding/diseno-de-logotipo/": ["cuanto-cuesta-disenar-una-marca", "como-preparar-un-brief-de-marca"],
+ "/branding/manual-de-marca/": ["que-incluye-un-manual-de-marca"],
+ "/estudios-de-mercado/": ["estudio-de-mercado-para-abrir-un-negocio"],
+}
+def related_section(path):
+    lang = lang_of(path)
+    es_path = path if lang == "es" else ALTS.get(path)
+    if es_path in RELACION:
+        destinos = [_B + s + "/" for s in RELACION[es_path]]
+        titulo, boton = ("Para saber más", "Leer") if lang == "es" else ("Learn more", "Read")
+    elif es_path and es_path.startswith(_B) and es_path != _B:
+        slug = es_path[len(_B):-1]
+        destinos = [k for k, v in RELACION.items() if slug in v][:3]
+        titulo, boton = ("Cómo podemos ayudarte", "Ver más") if lang == "es" else ("How we can help", "See more")
+    else:
+        return ""
+    if not destinos: return ""
+    if lang == "en": destinos = [ALTS[d] for d in destinos]
+    por_ruta = {p["path"]: p for p in PAGES}
+    cards = "".join(f'<div class="card reveal"><h3>{por_ruta[d]["crumbs"][-1][0]}</h3><p>{por_ruta[d]["desc"]}</p><a class="more" href="{d}">{boton}</a></div>' for d in destinos)
+    return f'<section class="cream"><div class="wrap"><div class="sec-head"><h2>{titulo}</h2></div><div class="cards">{cards}</div></div></section>'
+
 def subs_section(path):
     lang = lang_of(path)
     parent_es = path if lang == "es" else next((k for k, v in PARENT_NAMES.items() if v[1] == path), None)
@@ -1508,6 +1565,10 @@ for p in PAGES:
     if extra:
         k = body.index("</section>") + len("</section>")
         body = body[:k] + extra + body[k:]
+    rel = related_section(p["path"])
+    if rel:
+        body += rel
+        p["lastmod"] = "2026-12-27"
     write(p["path"], page(p["path"], p["title"], p["desc"], body, p["schema"], p["crumbs"], p["kind"]))
 write("/404.html", NOTFOUND)
 def sm_alt(path):
